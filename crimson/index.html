@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>诡秘之主 · 绯月档案</title>
+<meta name="theme-color" content="#090f1b"><link rel="icon" href="data:,">
+<style>
+
+/* Correspondence, society records, and the Tarot table */
+#world{color:#e7c089}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;position:sticky;top:-18px;background:#101a2a;z-index:2;padding-block:6px}
+.tabs button{min-height:42px;border-bottom:2px solid #93734477;font-size:14px;white-space:nowrap;color:#c2c6d2;justify-content:center}
+.tabs .active{background:#51333a66;border-color:var(--gold);color:var(--gold)}
+.seal-head{margin:14px 0 12px;display:flex;gap:14px;padding:16px;align-items:center;color:var(--gold);background:linear-gradient(115deg,#462332aa,#1c2c41);border:1px solid #b3996866;border-radius:4px}
+.seal-head>.ico{height:38px;width:38px;flex:none}
+.seal-head b{font:600 21px/1.4 var(--serif);letter-spacing:.08em}
+.seal-head small{color:#d6c6bc;display:block;padding-top:6px;font-size:14px}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.contacts button,.contacts button b,.contacts small{display:block;text-align:left}
+.contacts button{border-radius:5px;border:1px solid #9b865e88;padding:10px 12px;background:linear-gradient(120deg,#1c2d42,#151f32)}
+.contacts button:hover{border-color:var(--gold);background:#2c3548}
+.contacts button b{color:var(--gold);font:600 calc(var(--sz) + 1px)/1.4 var(--serif)}
+.contacts small{font-size:14px;color:#afbed0;padding-top:5px}
+[data-event="circlePick"] .contacts{max-height:340px;overflow:auto;padding-right:5px;scrollbar-color:#a8835c #0e1626}
+[data-event="circlePick"] #choices:before{content:"共 16 卷 · 上下滚动浏览";color:#c5b498;font-size:13px}
+.tarot-art{display:flex;justify-content:center;align-items:center;height:165px;background:radial-gradient(closest-side,#8f566047,transparent);margin:6px auto 18px}
+.tarot-art>div{width:82px;height:130px;position:relative;display:grid;place-items:center;background:repeating-radial-gradient(circle at center,#c2a57522 0 1px,transparent 2px 8px),linear-gradient(135deg,#59343e,#161e35);box-shadow:0 7px 17px #060914cf,inset 0 0 0 4px #091124,inset 0 0 0 5px #bb9960;border:1px solid var(--gold);border-radius:6px;color:#efd095}
+.tarot-art>div .ico{width:35px;height:35px}
+.tarot-art>div:first-child{transform:translate(4px,9px) rotate(-16deg)}
+.tarot-art>div:nth-child(2){z-index:1;background-color:#182b44}
+.tarot-art>div:last-child{transform:translate(-4px,9px) rotate(16deg)}
+[data-event="trade"] #reading,[data-event="settle"] #reading{border-color:#d4a96699}
+@media(max-width:880px){
+ nav{gap:clamp(6px,1.9vw,15px)}
+ .contacts button{padding:9px}
+ .contacts button b{font-size:15px}
+ .contacts small{font-size:13px}
+ [data-event="circlePick"] .contacts{max-height:none;overflow:visible;padding-right:0}
+ [data-event="circlePick"] #choices:before{display:none}
+}
+@media(max-width:570px){
+ .tabs{top:-14px}
+ .tabs button{font-size:12px;letter-spacing:0}
+ #setup span{display:block}
+ .seal-head b{font-size:18px}
+}
+@media(max-width:374px){.brand>svg{display:none}.mast{gap:4px}nav{gap:4.5px}.tabs{gap:2px}.tabs button{font-size:11px}}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090f1b;--paper:#111d2c;--text:#f7efdc;--muted:#a3b3c8;--gold:#e5c08a;--edge:#99815c75;--serif:"STSong","Songti SC","Noto Serif CJK SC",SimSun,serif;--sz:16px;--width:1190px;--dial:min(44vw,61svh,585px)}
+body{margin:0;min-height:100svh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse at 25% 34%,#1e335066,transparent 48%),radial-gradient(ellipse at 85% 55%,#3e202c36,transparent 51%),linear-gradient(135deg,#0d1725 0%,var(--bg) 50%,#080d17);color:var(--text);font:var(--sz)/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+body.large{--sz:18px}
+[hidden]{display:none!important}
+button,a{color:inherit}button{font:inherit;background:transparent;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button:disabled{cursor:default}button:active{filter:brightness(1.14)}
+a{color:var(--gold);text-underline-offset:3px}
+button i{display:grid;place-items:center}
+svg.ico{display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:1.3em;height:1.3em}
+h1,h2,h3,p{margin:0}h1,h2,h3,.brand b{font-family:var(--serif)}
+.dust{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle at 28px 19px,#ffe3ae50 .6px,transparent 1px),radial-gradient(circle at 47px 66px,#afcffa59 .7px,transparent 1px),radial-gradient(circle at 130px 78px,#eed19455 .7px,transparent 1.4px);background-size:81px 109px,117px 137px,205px 153px;opacity:.72;z-index:-1}
+header{border-bottom:1px solid #b9985a4a;background:#080e19aa}
+.mast,.brand,nav,.kicker,.bar,footer,#last button,.pair,.prob,.btnRow,.tagline,.pick b{display:flex;align-items:center}
+.mast{margin:auto;max-width:calc(var(--width) + 88px);padding:0 34px;height:85px;justify-content:space-between;gap:12px}
+.brand{gap:15px;color:var(--gold)}
+.brand>svg{fill:none;width:44px;height:54px;stroke:currentColor;stroke-width:1.1}
+.brand b{color:#f3dfba;font-size:30px;letter-spacing:.12em;line-height:1.3}
+.brand span{font:17px/1.2 var(--serif);color:#c7a979;letter-spacing:.19em;border-left:1px solid #806845;padding-left:18px}
+nav{gap:clamp(15px,2.1vw,33px);font-size:15px;color:#dfdfdf}
+nav button{min-height:40px}
+nav i,footer i{color:#c9a777}#speed{font-size:14px;color:var(--gold);padding-right:24px;border-right:1px solid var(--edge);min-height:26px}
+#speed[aria-pressed="true"]{color:#ffe1a2}
+main{width:min(92%,var(--width));margin:auto;min-height:calc(100svh - 85px);display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4.4svh,62px) 0 18px}
+.play{display:grid;align-items:stretch;grid-template-columns:1.08fr 1fr;grid-template-rows:1fr auto;grid-template-areas:"dial reading" "dial cmd";column-gap:clamp(40px,5.5vw,87px)}
+#dial,#desk{grid-area:dial;align-self:center;min-width:0}
+#dial{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;position:relative;isolation:isolate}
+#dial:before{content:"";position:absolute;width:106%;aspect-ratio:1;z-index:-1;background:radial-gradient(circle,#b2803a13 38%,#b5803d21 51%,transparent 71%)}
+#wheel{position:relative;width:min(100%,var(--dial));aspect-ratio:1;display:block;border-radius:50%;filter:drop-shadow(0 13px 24px #000a);isolation:isolate}
+#wheel:after,#wheel:before{content:"";position:absolute;border:1px solid #dfc08b2e;inset:-1%;pointer-events:none;border-radius:50%;z-index:-1}
+#wheel:after{inset:-3%;border-style:dashed;opacity:.7}
+#face{width:100%;height:100%;display:block;overflow:visible}
+#spinning{transform-origin:300px 300px}
+#face text{font-family:var(--serif);font-weight:700;fill:#fff3da;paint-order:stroke;stroke:#0a101938;stroke-width:2.2;letter-spacing:.035em}
+.sigil{stroke:#f8d695;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.axis{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:bold clamp(18px,2.2vw,30px)/1.4 var(--serif);letter-spacing:.11em;padding-left:.11em;color:#ffda9b;text-shadow:0 0 14px #ffc98261;pointer-events:none}
+#segments{display:flex;align-items:center;gap:16px;color:#c4a574;letter-spacing:.17em;font-size:13px;margin-top:7px}
+#segments span{height:1px;background:linear-gradient(90deg,transparent,#ad8953);width:65px}
+#segments span:last-child{transform:scaleX(-1)}
+#reading,#commands,#desk{position:relative;background:linear-gradient(114deg,#172437e6,#101a29de 72%);border:1px solid var(--edge)}
+#reading{grid-area:reading;min-width:0;border-radius:9px 9px 0 0;border-bottom:none;align-self:stretch;display:flex;flex-direction:column;box-shadow:0 14px 35px #0002}
+.picture{position:relative;overflow:hidden;border-bottom:1px solid var(--edge);border-radius:8px 8px 0 0;isolation:isolate}
+#town{width:100%;height:auto;display:block;aspect-ratio:2.5;object-fit:cover}
+.picture:after{content:"";position:absolute;inset:0;box-shadow:inset 0 -20px 34px #08101c80;pointer-events:none}
+.place{position:absolute;bottom:13px;left:22px;display:flex;align-items:center;gap:6px;font-size:14px;color:#ffecd0;letter-spacing:.1em;text-shadow:0 1px 4px #000;z-index:2}
+.place .ico{width:16px}
+#map{display:flex;position:absolute;bottom:19px;right:24px;gap:6px;z-index:2}
+#map i{width:12px;height:3px;background:#f9ebd674}
+#map i.past{background:#e7b67c}#map i.here{background:#ffda96;width:25px;box-shadow:0 0 10px #ffc66abb}
+.transcript{padding:clamp(20px,2vw,32px) clamp(22px,2.5vw,36px) 19px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.kicker,.tagline{color:var(--gold);font-size:14px;font-weight:500;letter-spacing:.09em;line-height:1.65;gap:14px}
+.kicker em{height:1px;background:linear-gradient(90deg,#bc986767,#bc986720);flex:1;min-width:10px}
+.kicker small{font:14px/1.4 Georgia,serif;letter-spacing:.1em;color:#c7ad86;white-space:nowrap}
+h1{font-weight:700;font-size:clamp(30px,2.9vw,42px);letter-spacing:.085em;line-height:1.35;margin:12px 0 13px;text-wrap:balance}
+#prompt{color:#d2d7de;font-size:calc(var(--sz) + 1px);line-height:1.95;letter-spacing:.043em}
+#commands{grid-area:cmd;display:flex;border-top:0;border-radius:0 0 9px 9px;gap:12px;padding:8px clamp(22px,2.5vw,36px) 30px;background:#111c2b}
+.gold,.lineBtn,.pick,.catalog button{border:1px solid #8c7b5a91;border-radius:5px;min-height:45px;padding:10px 16px;font-size:15px;line-height:1.5}
+.gold{background:linear-gradient(110deg,#dbaf72,#ffe1a6 48%,#d6a361);box-shadow:inset 0 0 0 3px #e6c28b,inset 0 0 0 4px #98703a87,0 5px 19px #07091240;color:#322414;font-weight:700}
+.lineBtn{color:#e3c597;background:#0d1725}
+#go{min-height:54px;flex:1;font:700 20px/1.5 var(--serif);letter-spacing:.13em}
+#odds{min-width:34%}
+#hud{width:100%;display:grid;grid-template-columns:1.15fr 1.45fr repeat(4,1fr);gap:0;margin-top:clamp(24px,4.5svh,54px);padding:19px 0;border:1px solid #a892694d;background:#0e1929ba;border-radius:7px;text-align:left}
+.stat{display:flex;gap:15px;align-items:center;justify-content:center;border-left:1px solid #bc99533b}
+.stat:first-child{border:0}.stat>.ico{width:25px;height:25px;color:#d6b27d}
+.stat small,.stat strong{display:block}
+.stat small{font-size:13px;color:var(--muted);letter-spacing:.12em}
+.stat strong{font-size:16px;letter-spacing:.02em;font-weight:500}
+.stat.bad strong,.danger #title{color:#fda390}
+footer{font-size:13px;color:#94a6bc;justify-content:space-between;gap:10px;margin:10px 0 0}
+footer button{min-height:40px}
+#last{margin-bottom:21px}
+#last button{background:#18233496;border-block:1px solid #81745d65;padding:11px 18px;width:100%;gap:16px;font-size:15px;line-height:1.65;text-align:left}
+#last span{color:#a9bacd;font-size:13px}#last b{color:#f2cd91;font-weight:600}
+#last em{font-style:normal;flex:1;color:#d3dce3}#last i{color:var(--gold)}
+.opened main{padding-top:20px}
+.opened #hud{margin-top:22px}
+.opened #town{max-height:180px;object-position:center 45%}
+#extra small,.summaryline{display:block;color:var(--gold);margin-top:10px}
+.pills{font-size:14px;line-height:1.4;margin-top:15px;display:flex;color:var(--muted);gap:11px;flex-wrap:wrap;text-align:left}
+.pills b{color:var(--gold);font-weight:500}
+#choices{display:grid;gap:9px}
+#choices:not(:empty){margin-top:20px}
+.choosing #reading{border-radius:9px;border:1px solid var(--edge)}
+.choosing .play{grid-template-columns:.87fr 1.13fr;column-gap:6vw;align-items:start}
+.choosing .transcript{padding-bottom:27px}
+.choosing #town{max-height:137px}
+.pick{width:100%;text-align:left;flex-direction:column;align-items:stretch;gap:3px;background:#1b2a3d;border-color:#8d9fb846;padding:12px 16px}
+.pick b{color:#f9dfb3;justify-content:space-between;font-size:var(--sz);font-weight:600}
+.pick small,.note small,#inside small{color:#afbed0;font-size:calc(var(--sz) - 2px)}
+.pick em{color:#ffd1bc;font-style:normal;font-size:14px}.pick .safe{color:#88dbbb}
+#desk{border-radius:6px;padding:32px;align-self:start;margin-top:34px;background:linear-gradient(120deg,#182337,#0d1724);outline:1px solid #8e755947;outline-offset:-8px}
+#desk h3{font-size:27px}#desk .tagline:before,.kicker span:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;transform:rotate(45deg);margin:0 10px 2px 2px}
+.field-notes{display:none}
+.meter{height:4px;background:#465065;margin:0 0 7px}.meter i{display:block;height:100%;background:var(--gold)}
+.hint{color:var(--muted)}body:has(dialog[open]){overflow:hidden}
+dialog{background:#111d2e;color:#e9e9e8;width:min(570px,94vw);max-width:96vw;max-height:87svh;border:1px solid #b59564a8;border-radius:9px;box-shadow:0 25px 100px #0009;padding:0;overflow:hidden}
+dialog::backdrop{background:#020814bf;backdrop-filter:blur(6px)}
+.bar{border-bottom:1px solid var(--edge);justify-content:space-between;padding:14px 21px;gap:10px}
+.bar h2{color:var(--text);font-size:22px;letter-spacing:.08em}
+#close{font-size:28px;color:#d7bc96;width:39px;line-height:1.3}
+#inside{padding:20px 24px 29px;overflow:auto;max-height:calc(87svh - 70px);overscroll-behavior:contain}
+#inside p,.note p{font-size:calc(var(--sz) - 1px);line-height:1.85;color:#c2d0df}
+h3{font-size:21px;letter-spacing:.055em;margin:16px 0 10px;color:var(--text)}
+.btnRow{gap:9px;margin:14px 0;flex-wrap:wrap}
+.btnRow button{flex:auto}
+.pair,.prob{justify-content:space-between;gap:15px;padding:8px 0;border-bottom:1px solid #94afc326;font-size:calc(var(--sz) - 1px)}
+.pair b{color:var(--muted);font-weight:400;white-space:nowrap}
+.pair span{text-align:right}.prob b{display:flex;align-items:center;gap:10px}
+.prob em{color:var(--gold);font-style:normal}.prob i{width:12px;height:12px;border:1px solid #e3bf8977;border-radius:2px}
+#inside .dim{color:var(--muted);margin:4px 0 12px;font-size:14px}
+.note{margin:12px 0;padding:12px 14px;background:#1c2a3d;border-left:2px solid #9e835c}
+.note b,.catalog b,summary{color:var(--gold);font-weight:500}
+.note p:empty,.note small:empty{display:none}
+.catalog{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.catalog button{justify-content:space-between;padding:10px;font-size:15px;flex-wrap:wrap}
+.catalog .current{background:#28414b}
+summary{cursor:pointer;padding:10px 0}
+details{margin-top:10px;border-top:1px solid var(--edge)}
+.rolling #commands,.rolling #wheel{pointer-events:none;cursor:wait}.rolling .axis span{opacity:.58}
+@media(hover:hover){button:hover{color:#ffdb9f}.pick:hover,.lineBtn:hover,.catalog button:hover,#hud:hover{border-color:var(--gold);background:#21314a}.gold:hover{color:#2c1f11;filter:brightness(1.08)}#wheel:hover .axis{color:#fff2c6}#wheel:hover{filter:drop-shadow(0 10px 28px #b8873730)}}
+@media(min-width:881px) and (max-height:820px){:root{--dial:min(43vw,60vh,500px)}.mast{height:67px}main{min-height:calc(100svh - 67px);padding-top:24px;padding-bottom:7px}.transcript{padding-block:19px 14px}#commands{padding-bottom:22px}#hud{padding:12px 0;margin-top:24px}#town{max-height:194px}h1{font-size:32px;margin:8px 0}#prompt{font-size:var(--sz);line-height:1.76}#go{min-height:48px}}
+@media(max-width:1050px){.mast{padding-inline:24px}.brand span{display:none}.stat{gap:8px}.stat>.ico{width:21px}.stat strong{font-size:15px}}
+@media(max-width:880px){
+ :root{--dial:min(72vw,40svh,380px)}
+ .mast{height:63px;padding:0 5vw}.brand{gap:8px}.brand b{font-size:23px}.brand>svg{width:31px;height:40px}
+ nav{gap:20px;font-size:14px}
+ main,.opened main{max-width:590px;min-height:auto;width:92%;padding-top:18px}
+ .play,.choosing .play{display:flex;flex-direction:column;gap:0}
+ #reading{order:0;border:1px solid var(--edge);border-radius:9px;box-shadow:none}
+ #dial{order:1;margin:20px auto 19px;width:100%}
+ #segments,#desk{display:none}
+ #commands{order:2;border:0;padding:0;background:none}
+ .field-notes{display:block}
+ #town{height:clamp(102px,16svh,169px);object-position:center 47%}
+ .opened #town,.choosing #town{height:95px}
+ .transcript,.choosing .transcript{padding:16px 21px}
+ h1{font-size:28px;margin:6px 0}#prompt{font-size:var(--sz);line-height:1.72;letter-spacing:.015em}
+ #hud,.opened #hud{grid-template-columns:1fr 1.35fr 1fr;row-gap:14px;margin-top:18px;padding:14px 0}
+ .stat:nth-child(4){border:0}.stat>.ico{width:19px}.stat small{font-size:12px}.stat strong{font-size:14px}
+ #last{margin-bottom:10px}#last button{font-size:14px;gap:7px;padding:7px 12px}
+ .axis{font-size:clamp(16px,4.5vw,21px)}
+ #go{font-size:17px;min-height:49px}
+}
+@media(max-width:600px){
+ .mast{padding:0 4%;height:61px}
+ .brand b{font-size:21px;letter-spacing:.055em;white-space:nowrap}
+ nav{gap:12px}nav button,#speed{font-size:11px;line-height:1.2;min-width:26px;gap:4px;flex-direction:column}
+ nav button .ico{width:18px;height:18px}#speed{border:0;padding:0}#setup span{display:none}
+ .kicker,.tagline{font-size:12px;letter-spacing:.04em;gap:5px}.kicker small{font-size:12px;letter-spacing:0}
+ .place{left:14px;bottom:7px;font-size:12px}.place .ico{width:14px}#map{bottom:14px;right:15px}#map i{width:9px}
+ main,.opened main{padding-top:13px}
+ h1{font-size:25px;letter-spacing:.05em}
+ .transcript{padding:12px 16px 15px}.choosing .transcript{padding:15px}
+ #prompt{font-size:calc(var(--sz) - 1px)}
+ #last button{display:grid;grid-template-columns:auto 1fr auto;gap:1px 9px}
+ #last span{grid-area:1/1}#last b{grid-area:1/2}#last i{grid-area:1/3}
+ #last em{grid-area:2/1/3/4;font-size:13px;line-height:1.6}
+ #last em:empty{display:none}
+ #commands{gap:10px}#odds{font-size:14px;padding:8px 12px}
+ .stat{gap:5px}.stat strong{font-size:13px}.stat small{font-size:11px}.stat>.ico{width:16px}
+ footer{font-size:12px}footer button{gap:4px}
+ .pick,.lineBtn,.gold{padding:10px 13px;font-size:14px}.pick small{line-height:1.55;font-size:14px}
+ #inside{padding:13px 15px 22px}.bar{padding:12px 15px}.bar h2{font-size:20px}
+ .catalog button{flex-direction:column;align-items:start;gap:1px}
+}
+@media(max-width:365px){nav{gap:6px}.brand>svg{width:26px}.brand b{font-size:19px}.brand{gap:6px}.stat>.ico{display:none}footer{font-size:11px}#prompt{font-size:14px}}
+@media(max-height:740px) and (max-width:880px){.mast{height:54px}#dial{margin-block:14px}#town{height:99px}.opened #town{height:73px}h1{font-size:23px}.transcript{padding-block:10px}}
+
+</style></head>
+<body>
+<div class="dust" aria-hidden="true"></div>
+<header><div class="mast">
+ <div class="brand"><svg viewBox="0 0 60 66" aria-hidden="true"><path d="M30 1 56 17v32L30 65 4 49V17Z M30 7l20 13v25L30 58 10 45V20Z"/><path d="M30 5v9m0 38v10M1 33h8m42 0h8"/><circle cx="30" cy="33" r="17"/><path d="M35 20a13 13 0 1 0 7 18 12 12 0 0 1-7-18" fill="#cc9673"/><path d="M37 21l1.9 6L45 29l-6.1 1.9L37 37l-2-6-6-2 6-2Z" fill="#f6d496"/></svg><b>诡秘之主</b><span>绯月档案</span></div>
+ <nav><button id="speed" aria-label="切换轮盘速度"><i data-icon="fast"></i><span id="pace">常速</span></button>
+ <button id="people" aria-label="人物属性"><i data-icon="person"></i><span>人物</span></button>
+ <button id="codex" aria-label="途径图鉴"><i data-icon="cards"></i><span>途径</span></button>
+ <button id="world" aria-label="世界档案"><i data-icon="sun"></i><span>世界</span></button>
+ <button id="archive" aria-label="查看案件和经历"><i data-icon="book"></i><span>案卷</span></button>
+ <button id="setup" aria-label="设置、存档与帮助"><i data-icon="settings"></i><span>设置</span></button>
+ </nav></div></header>
+<main>
+ <div id="last" hidden aria-live="polite"></div>
+ <div class="play">
+  <section id="dial">
+   <button id="wheel" aria-label="转动命轮"><svg id="face" viewBox="0 0 600 600" aria-hidden="true"></svg><span class="axis"><span>转动</span></span></button>
+   <div id="segments"></div>
+  </section>
+  <section id="desk" hidden></section>
+  <section id="reading">
+   <div class="picture"><canvas id="town" aria-hidden="true"></canvas><span class="place"></span><div id="map"></div></div>
+   <div class="transcript">
+    <div class="kicker"><span id="vol"></span><em></em><small id="step"></small></div>
+    <h1 id="title"></h1>
+    <p id="prompt"></p>
+    <div id="extra"></div>
+    <div id="choices"></div>
+   </div>
+  </section>
+  <div id="commands"><button id="go" class="gold"><i data-icon="star"></i><span>转动命轮</span></button><button id="odds" class="lineBtn"><i data-icon="pie"></i>查看概率</button></div>
+ </div>
+ <button id="hud" aria-label="查看人物完整属性"></button>
+ <footer><button id="help"><i data-icon="info"></i>玩法与设定</button><span id="saveLabel"></span><button id="log"><i data-icon="feather"></i>人生记录</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="heading"><div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div><div id="inside"></div></dialog>
+<input type="file" id="upload" accept=".json,application/json" hidden>
+<noscript>请在支持 JavaScript 的浏览器中打开此文件。</noscript>
+<script>(()=>{'use strict';
+// Standard sequence names, descending from 9. The assignments and special benefits below are invented for the game.
+const paths=`占卜家 小丑 魔术师 无面人 秘偶大师 诡法师 古代学者 奇迹师 诡秘侍者 愚者|占卜|灵摆|在两种答案之间留给来客选择的余地|一张牌的背面出现委托人的明天。|牌上那个人正在寻找另一种未来。|你最后一次摊牌，桌上只有一张空白牌。|把牌还给来客|追查牌背的命运|不作预言的占卜师
+学徒 戏法大师 占星人 记录官 旅行家 秘法师 漫游者 旅法师 星之匙 门|穿行|黄铜钥匙|记下去路，也记下回程的标记|锁匠造出一把找不到对应门锁的钥匙。|你在一条没走过的街上听见钥匙转动。|门后是你动身那天的房间，茶仍然热着。|为归家人留门|绘制陌生的坐标|没有尽头的旅馆
+偷盗者 诈骗师 解密学者 盗火人 窃梦家 寄生者 欺瞒导师 命运木马 时之虫 错误|错位|银顶针|留意秩序中被忽略的那一小段空隙|一只空口袋里装着别人丢失的五分钟。|五分钟的主人想用一辈子交换它。|钟表匠指出，失窃的五分钟里你也曾在场。|归还这五分钟|在分针下寻找缺口|偷走黄昏的人
+观众 读心者 心理医生 催眠师 梦境行者 操纵师 织梦人 洞察者 作家 空想家|观察|戏院镜片|先看懂对方真正的愿望，分清自己的情绪|每晚末排都有个观众背对舞台坐着。|演员的梦里开始出现末排的空座。|谢幕时，所有人都转头看向你的座位。|请观众说出心事|读懂沉默的暗示|散场之后的观众
+歌颂者 祈光人 太阳神官 公证人 光之祭司 无暗者 正义导师 逐光者 纯白天使 太阳|净化|日晷碎片|让躲藏在阴影中的事物重新见光|合唱团唱到最后一节，总有一道暗影从谱上滑走。|暗影唱出了被删去的低音声部。|日出前，你收到了完整版的合唱谱。|请原作者领唱|照亮被抹去的词|长夜里的晨祷
+水手 暴怒之民 航海家 风眷者 海洋歌者 灾难主祭 海王 天灾 雷神 暴君|听潮|风向针|从潮水与风中辨认自己的方向|一个没见过海的孩子画出了深水航道。|老领航员认出了沉入海面的航标。|孩子的地图里出现一艘刚刚启程的船。|带迷途者返航|把空白海域画全|逆潮领航员
+阅读者 推理学员 侦探 博学者 秘术导师 预言家 洞悉者 智天使 全知之眼 白塔|推演|索引卡|寻找矛盾，并为猜测保留反证|一本案卷的索引多出一条还没发生的罪行。|你发现索引上同一页指向两人不同的回忆。|图书管理员把最后一个抽屉交给了你。|为无名者作证|重排整套索引|白塔下的编目人
+秘祈人 倾听者 隐修士 蔷薇主教 牧羊人 黑骑士 三首圣堂 秽语长老 暗天使 倒吊人|谛听|空白乐谱|听清祈求，也要识别混在其中的呓语|所有的祈祷都混进了一段童谣。|某个孩子能听见每一封没有被读过的信。|万千声音一齐停下，等候你的回答。|回应用尽力气的呼喊|辨别童谣的源头|寂静的听众
+不眠人 午夜诗人 梦魇 安魂师 灵巫 守夜人 恐惧主教 隐秘之仆 厄难骑士 黑暗|安眠|夜香花|在他人沉睡时守住清醒|城南的工人们在同一个梦里醒来做工。|厂长也在梦里排队等着领工钱。|梦里最后一盏灯挂在你家的窗前。|替他们守一夜|到梦中找出工头|守到天明的人
+收尸人 掘墓人 通灵者 死灵导师 看门人 不死者 摆渡人 死亡执政官 苍白皇帝 死神|安魂|石楠枝|妥善安放逝者最后的牵挂|墓园里有一块墓碑每天换一个名字。|花店送来了一束寄给所有名字的白花。|碑下安葬着一整座镇子的纪念册。|把名字送还故乡|查出所有碑文|无名者的墓园
+战士 格斗家 武器大师 黎明骑士 守护者 猎魔者 银骑士 荣耀者 神明之手 黄昏巨人|守护|旧勋章|在危险与托付给你的人之间站稳|退伍的老人在空无一人的街道列队。|他在等待当年走散的同袍。|最后一名归队的人把名册放在你手中。|陪老人等到黄昏|找齐名册上的人|黄昏的旗手
+刺客 教唆者 女巫 欢愉魔女 痛苦魔女 绝望魔女 不老魔女 灾难魔女 末日魔女 魔女|镜影|银镜|在镜面里辨认灾祸的征兆，保留自己的名字|舞会上的镜子总比舞伴先动一步。|有人在镜面上写出一场未至的灾祸。|最后一支舞的邀约从镜子里传来。|让舞客先行离场|在倒影里找出口|镜厅的末支舞
+猎人 挑衅者 纵火家 阴谋家 收割者 铁血骑士 战争主教 天气术士 征服者 红祭司|追踪|红线轴|辨别猎物留下的痕迹，也要察觉诱饵|林场的兽迹绕着一口旧井打转。|井里传来一支失踪探险队的争论声。|被困的人正在等地面上的第一场雨。|带队走出林场|循足迹找出领队|风暴前的猎人
+窥秘人 格斗学者 巫师 卷轴教授 星象师 神秘学家 预言大师 贤者 知识皇帝 隐者|窥秘|旧星盘|把知识与灌入脑海的杂音分开|一颗不在星图上的星星叫出了你的名字。|城里所有孩子都画出了那颗星的位置。|星图翻到背面，竟是一张巨大的眼睑。|替学徒合上星图|记录异常的星轨|闭眼的观星者
+通识者 考古学家 鉴定师 机械专家 天文学家 炼金术士 奥秘学者 知识导师 启蒙者 完美者|鉴定|游丝盒|弄清器物的原理与用途|一台打字机在深夜写起了自己的使用说明。|说明书开始讲述前任主人的童年。|机器打出最后一句，请你帮它挑一个名字。|让工匠读完故事|解开机芯的秘密|有梦的机械师
+怪物 机器 幸运儿 灾祸教士 赢家 厄运法师 混乱行者 先知 巨蛇 命运之轮|预感|双面便士|感受偶然之间的联系，留心幸运的代价|有人每逢星期四必定捡到同一枚硬币。|另一条街上有人每逢这天刚好少一枚便士。|硬币直立在两个失主中间。|让两个人相识|试验第三种结果|立在边缘的便士
+耕种者 医师 丰收祭司 生物学家 德鲁伊 古代炼金师 抬棺人 荒芜主母 自然行者 母亲|培育|麦穗|顺着生长的周期等待结果|一株麦子在雪地里抽穗。|谷仓中每粒麦子都包着一句问候。|第一粒种子终于结出一封寄往来年的信。|分给挨饿的人|留下最后的种子|荒原上的第一场收获
+药师 驯兽师 吸血鬼 魔药教授 深红学者 巫王 召唤大师 创生者 美神 月亮|辨识|月光瓶|辨别材料的性状，记住每个求助者的不同|药铺里装月光的瓶子总是少一个。|每个失踪的瓶子都被流浪猫藏在阁楼。|满月时，阁楼里的病人认出了你。|留在阁楼守候|追寻瓶中的月相|绯月药铺
+罪犯 折翼天使 连环杀手 恶魔 欲望使徒 魔鬼 呓语者 鲜血大公 污秽君王 深渊|察欲|黑绒袋|在欲望与行动之间留出辨认自己的时间|有人兜售能实现一个愿望的空袋子。|所有买主醒来都说自己从没有过愿望。|商贩邀你接手那些无人认领的愿望。|把愿望归还原主|追问交易的价码|从深渊回头
+囚犯 疯子 狼人 活尸 怨魂 木偶 沉默门徒 古代邪物 神孽 被缚者|节制|布绳结|分清冲动与意志，为自己划下一道界线|一位木偶师每天给自己系上一根线。|剪下的线自己打成结，爬回窗台。|木偶师托你保管最后一根没有打结的线。|陪他等到月落|循线找出提线者|不再牵线的木偶
+律师 野蛮人 贿赂者 腐化男爵 混乱导师 堕落伯爵 狂乱法师 熵之公爵 弑序亲王 黑皇帝|辩护|契约笔|看清文字允许的范围与未说出口的代价|一份租约规定房子可以选择房客。|房子退回了所有人的租金，唯独留下一个孩子。|阁楼的墙纸下贴着一张写给房子的领养书。|替孩子争取住处|重新解释原契约|会说话的契约
+仲裁人 治安官 审讯者 法官 惩戒骑士 律令法师 混乱猎手 平衡者 秩序之手 审判者|裁定|天平砝码|让相同的规则也约束制定规则的人|两条街都声称自己拥有一场雨。|一边的屋檐滴水，另一边的土地却湿了。|一个孩子将两份地契拼成一张完整的纸。|请两方共同作证|重划界线|雨水的仲裁者`.split('\n').map((r,i)=>{
+ const [chain,power,item,rule,one,two,three,a,b,end]=r.split('|'),seq=chain.split(' ').reverse();
+ if(seq.length!==10||!end)throw Error(chain);
+ return {seq,power,item,rule,episodes:[one,two,three],a,b,end,style:[0,4,3,1,2,5,0,4,2,1,5,3,0,4,3,5,1,2,4,2,3,1][i]};
+});
+
+// The private case remembers the player's three decisions, even across reloads.
+const secondLetters=`灵摆|让来客自己切牌|比较两幅牌面的差异|把笔交给来客|替空牌找出暗纹|来客画的是一间小面包房。几年后，你终于吃上了牌里那只总烤焦的奶油卷。|空牌上显出一块烫伤的指印。你找到了印牌的人，和他一起取消了最后一批预言。
+黄铜钥匙|叫醒街上的门房|量出两扇门之间的距离|替迷路的人续茶|走进当年的房间|后来每个推门的人都说，那儿的茶有家里特有的味道。你替旅馆挂上了一盏长明灯。|你在门背画下新坐标，才发现整间旅馆一直在移动。下一站，钥匙自己指向了海面。
+银顶针|请他讲完离别的经过|拆开表盘比对刻度|把五分钟留给旧友|沿齿轮重返黄昏|他终于来得及道别。窗外的太阳落下去，他第一次自愿拨快了表针。|当年的你把五分钟藏进了自己的口袋。你把顶针放在针脚旁，给下一位寻路人留了暗号。
+戏院镜片|陪演员坐一回末排|复原梦里的座次|起身向观众谢幕|回头看向放映室|灯亮起，那个背身坐着的人终于转过来。整晚他都在为一个看不见舞台的孩子复述剧情。|放映室里有另一座袖珍戏院。你挪开镜片，看见末排也坐着一个正要回头的自己。
+日晷碎片|找回离团的低音歌者|将影子的音符誊在纸上|给缺席者留一个位置|在日出时反向读谱|最后一排沉默了七年的老人唱完低音，合唱团第一次在同一刻换气。|低音谱背后藏着被人抹去的作者名字。天亮以后，所有的歌本都多了一行署名。
+风向针|陪领航员回一趟故港|测出沉没航标的方位|把地图送到船长手上|追上新航道的尽头|多年后，那孩子成了引航员。你每次入港，都能看到他在岸上挥动一面旧旗。|航道尽头，海水把一座沉没的灯塔送回了水面。你画下第一张标明归途的海图。
+索引卡|让两位证人分别口述|核验被抽走的页码|为两份证词各留一格|找出写索引的人|两人各自保留了记忆。那些彼此抵触的证词让一个本该无人认识的人重新有了姓名。|抽屉里有张你明天才会写的索引卡。你在它后面添了一张勘误表，那件罪行再没有发生。
+空白乐谱|陪孩子念完一封家信|抄下只有孩子能听见的音节|轻声唱完最后一句|寻找声音停下的地方|童谣唱完，孩子第一次睡了个没有人说话的好觉。从此你每个星期四都替他读信。|声音止于一只塞满退信的旧邮筒。你逐封填好地址，合唱终于分成了许多普通的嗓音。
+夜香花|替工人核对欠薪|翻查梦里的工时簿|熄灯让大家睡下|跟着灯影找到源头|第二天工厂迟了整整一小时开工。工人们为终于做了一个无关工作的梦而互相道贺。|工时簿里夹着一张没有下班时刻的考勤卡。你签上最后一个名字，梦里的汽笛终于响了。
+石楠枝|请花店为每人留一枝花|核对订单上的笔迹|向后人念出纪念册|寻找镇子原来的位置|那一年的纪念日，墓园挤满了从外地回来的人。换名的墓碑旁立起了很长一排新碑。|你在旧铁路尽头找到了镇子的地基。每当翻过纪念册的一页，石阶上就盛开一朵白花。
+旧勋章|替老人唤回旧友|按行军日记重走一遍|为他们念出最后一次点名|解读名册边上的地图|点名结束，每个人都应了声到。老人把旗交给你，拄着拐杖去赴一场迟到的晚宴。|地图指向一片无人看管的旧营地。你找到了每一封家书，带着它们走完了最后一程。
+银镜|把警告递给领舞人|比较镜面内外的钟点|请镜中的舞伴先出来|踏入镜面倒数舞步|舞伴向你行礼，提起裙摆走下镜框。灾祸到来的那一刻，舞厅里只剩下一地彩纸。|倒数到第一步时，你用银镜接住了将要坠落的灯影。现实中的吊灯轻轻晃了晃。
+红线轴|放下绳子带回伤员|分辨井底重叠的回声|让大家沿着红线撤离|追查雨水的去向|雨落下时，最后一名队员顺着红线爬出井口。此后每年雨季，林场总有人来更换那段绳子。|雨水沿井壁倒流。你找到了藏在树冠中的第二个井口，带着领队从那里走了出来。
+旧星盘|把孩子们的画锁好|拼接孩子们画下的天空|合上图册陪孩子看日出|记下它眨眼的时刻|孩子们逐渐忘了那颗星。多年后，一位长大的学徒送来一张画，只有太阳和一所小房子。|在它闭眼的一瞬，你看见星图上的空白。后来观测站每晚都会特意熄灯一分钟。
+游丝盒|把打出的信寄给旧主人|拆读反复出现的错字|让旧主人为它取名|让机器自己写下名字|旧主人写下童年好友的名字。打字机轻响了两声，在信纸上打出一句迟到了半生的问候。|机器选了那个反复出现的错字当名字。它往后写了许多本故事，每本都署着相同的笔误。
+双面便士|替失主补上一枚硬币|跟踪便士每周的去向|邀两人共饮一杯茶|等硬币自己倒下|两个人轮流请客。过了很久，他们才想起口袋里再没有凭空多出或少掉一枚便士。|你等到下一个星期四。硬币仍旧站着，路面却翻了个身，露出一座和这里相反的城。
+麦穗|把问候读给村人听|按字迹给麦子分类|把信带回原来的村子|将信埋进试验田|次年收获时，故乡的长桌上摆满了面包。第一只掰开的面包里飘出一句好久不见。|信封长出麦穗，每一粒都封着来年的天气。你在荒地上建起了第一座会回信的谷仓。
+月光瓶|替猫送完剩下的瓶子|比对瓶底的月牙印|在阁楼开一间夜诊室|找出最初装月光的人|阁楼的窗灯终夜亮着。每逢满月，来求助的人都会替那只领路的猫留一碟牛奶。|你在旧账簿上认出了自己的笔迹。第一只空瓶原来是多年前的你留给如今自己的。
+黑绒袋|请买主重述昨天的生活|翻查交易前的收据|逐一送回那些心愿|在袋子里许下最后一愿|一个人想起他想学琴，另一个想回家。往后经过那条街，你总能听到生涩的琴声。|你许愿让所有交易到期。袋底裂开，数百个被遗忘的愿望沿街追上了原来的主人。
+布绳结|替木偶师解开腕上的线|查找绳结的另一端|让他亲手剪断最后的线|把线拴在空舞台上|木偶师走下台阶，第一次没有人在他头顶拉动绳索。他又走了一遍，只因为自己愿意。|幕布升起时，所有的线都指向观众席。你点亮灯，观众纷纷松开了自己的手。
+契约笔|陪孩子读完墙上的字|查验每一次退租记录|替双方签下见证书|让房子自己补完条款|孩子在阁楼住了许多年。搬走那天，房子轻轻开合窗扇，像送别一个长大的亲人。|墙纸上浮出一行新字，离开的人永远有权回来。此后每逢下雨，门前都会多出一把干伞。
+天平砝码|请两条街一起收集雨水|沿着屋檐追踪水流|在纸上画一口共用的井|把地契举到雨中|两条街的人合力打了一口井。后来再没有人争雨，倒是常有人来争谁该先打水。|雨冲掉了界线，留下两条街共同的旧名。那天的判决书只有一张重新绘过的地图。`.split('\n').map(row=>row.split('|'));
+paths.forEach((p,i)=>{
+ const [item,a2,b2,a3,b3,home,away]=secondLetters[i];
+ if(item!==p.item||!away)throw Error('私案不匹配 '+p.item);
+ p.options=[[p.a,p.b],[a2,b2],[a3,b3]];
+ p.resolution=[home,away];
+});
+
+const gifts=[
+ ['灵感','深入追索时多得 1 线索',{clue:1}],
+ ['共情','照应他人时多得 1 牵挂',{bond:1}],
+ ['清醒','危机前再降 3 污染',{cor:-3}],
+ ['经营','每次领酬多得 1 镑',{coin:1}],
+ ['感知','扮演命轮的基础消化 +6',{dig:6}],
+ ['幸运','初始失控率减 2 个百分点，受最低风险限制',{}]
+];
+const origins=[
+ ['钟表学徒','师父留给你一只总在周四停摆的表。','clock',18,{coin:4,clue:2}],
+ ['报社校对','你校过数百封讣告，今天头一次看到自己的名字。','pen',16,{coin:3,clue:3}],
+ ['夜班护士','病房里有人在睡梦中反复念一个地址。','cross',14,{coin:3,bond:3}],
+ ['码头搬运工','最后一船货里有只封着红蜡的空信箱。','anchor',14,{coin:5,sp:2}],
+ ['旧书商','一本没有作者的小说替你写好了明天的行程。','book',12,{coin:6,clue:1}],
+ ['剧院替角','演出结束，观众朝一张空椅鼓掌。','mask',11,{coin:3,bond:2,sp:2}],
+ ['教堂司事','你在告解室门下拾到半张车票。','sun',9,{coin:4,cor:-5,bond:1}],
+ ['没落贵族','家族只留下欠账和一枚无法辨认的印章。','crown',6,{coin:9}]
+];
+const relics=[
+ ['重转一刻','调查额外得到线索',{clue:3,sp:-2}],
+ ['替身署名','清除污染，也模糊一段回忆',{cor:-11,clue:-1}],
+ ['收听远音','加速消化，听见海底的低语',{dig:28,cor:5}],
+ ['镜面密道','得到魔药材料，付出灵性',{mat:1,sp:-2}],
+ ['借走一日','恢复灵性，失去部分积蓄',{sp:5,coin:-2}],
+ ['印契见证','凝聚牵挂，但增加污染',{bond:3,cor:5}],
+ ['重认旧名','净化自身，消耗灵性',{cor:-15,sp:-3}],
+ ['补全齿轮','稳定自身，失去线索',{cor:-12,sp:3,clue:-2}]
+];
+
+// Eight linked original investigations. The fourth scene closes each volume.
+const volumes=`廷根|明日退信|雾邮局|缺齿怀表|信件究竟从哪里进入邮路？|车站失物室|河畔邮筒|钟楼顶层|那只磨掉一个齿的邮戳只在失物室用过。一张去往贝克兰德的旧票从印柄里掉了出来。|怀表在你口袋里停了。秒针最后指着一个并不存在的刻度。
+明天的邮戳|一个左手戴白手套的女孩把信塞给你。信封印着明天的日期，里面是你今天才写下一半的辞呈。|陪她去找监护人|用铅笔拓下邮戳|邮戳的外圈缺了一颗小齿。
+拒收的房客|收件人的住址是一家洗衣店。店主记得每张洗衣单，却说每逢星期四，楼上就会少一扇门。|替房客垫付房钱|核对楼梯上的脚印|所有脚印都沾着铁轨旁的红砂。
+走错路的邮差|邮差推来一车退信。有人把整条街写成了同一个房号。车底还卡着一小截蓝漆木片。|替邮差分拣退信|查蓝漆木片的来处|木片上印着车站的失物编号。
+没有站名的票|老站长打开失物室。封存多年的邮戳少了一齿，戳垫上的蓝墨水还没干。门外的列车鸣笛了。|带站长走到月台|检查缺齿的邮戳|河畔和钟楼用的都是新戳，只有这枚是旧式的。
+
+贝克兰德|第七码头的讣告|午报社|反印铅字|谁在从报纸上带走名字？|排字房的空字模|码头报童|印刷机的滚筒|空字模下藏着一整版没有名字的讣告。背面印着一条驶向普利兹港的航线。|灯灭以前，你看见排字架上有一枚铅字，正在一点点长成你的脸。
+加急号外|到达贝克兰德的清晨，报童卖给你一份明天的讣告。照片里的人还在街角冲你挥手。|提醒照片里的木匠|买下未裁开的校样|早在机器开动以前，校样上的姓名就已经空了。
+被涂掉的姓|木匠认得自己的照片，女儿却想不起他的姓。每有人读一遍报纸，她就少记得父亲一件事。|把木匠的故事录下来|逐字比对两版讣告|所有消失的姓氏都恰好占一个字模。
+深夜排字房|排字工翻出一格空模。它没有字面，压在纸上却能吸走墨迹。窗边放着一只左手白手套。|送排字工回家|让空模靠近旧票|字模吸走票上的字，票纸没有受损。
+借来的姓名|你把报童的名字写在三张纸上。一张过滚筒，一张留在码头，第三张放回字架。半夜只剩两张有字。|将真名缝进报童衣领|标记那格空模|留在字架上的一张变成了白纸。
+
+普利兹港|从海底来的电报|雾笛台|盐花电键|电报里重复的三短一长代表什么？|提醒换班|请求救援|报告潮位|报务员从柜子里取出旧值班表。你已经替一个失踪的人签到了四个星期四。|海水爬过报务台。最后一行电文里，有人一直替你按着回车。
+倒流的电文|港口下着盐粒般的雨。报务员把一条倒着收到的电文交给你，落款是早已停航的白雀号。|帮值夜人读完电文|拆分长短音之间的空隙|每次电文都恰好在整点前一分钟发出。
+潮水没有涨|潮汐簿每天的记录相差很大，三短一长的声音却总在同一时刻响起。一个学徒匆匆去接替前辈。|替学徒值一阵夜班|抄下码头的时刻表|潮位变了，信号始终没变。
+空椅子|值班室共有四把椅子，每八小时只有一把是热的。第四把椅背套着印有星期四的白布。|给前任值班人写信|把三班名单叠在一起|新一班坐下后，那串电码就会停止。
+轮到你了|整点前一分钟，椅子自己向你滑来。你坐下，三短一长停了。门外的人摘下帽子，说总算能回家了。|送他回家|索取上一班电文|台上从没有发过求救电码。
+
+拜亚姆|雨里多出一条街|无名照相馆|双影底片|哪一件东西能让消失的小街重新显形？|没有曝光的底片|白手套|教堂的钟声|底片冲洗出来，街上挤满了之前失去姓名的人。他们都在排队寄信。|你在玻璃里看见了自己的背影，却再也等不到它回头。
+被雨洗出的门|拜亚姆午后骤雨。旅店与药房之间多了一条街，照相师递给你一片没拍过的底片，请你替他数门牌。|帮他挨家敲门|透过底片看那条街|隔着空白底片，晴天也能看见那扇门。
+雨停之前|街上每户人家都留着一张空椅。一个小女孩正在把自己的名字反写在玻璃上。她的左手光着。|教她正写自己的名字|对照相馆的镜面字迹|没有白手套，门依然开着。
+不响的钟|教堂修钟停了三日，游客照旧在这条街上迷路。照相师说他们都买过同一种东西。|领游客走出雨巷|查找照相馆的收据|每位游客都带着一盒未曝光的底片。
+第十三张合照|照相师让你按下快门。曝光的一瞬，整条街从镜头里消失了。你抽出最后一张空片，门又回来了。|把底片还给街坊|留下门框的反像|已经显影的底片只能留下照片。
+
+苏尼亚海|白雀号的空舱|巡回邮船|回声船票|白雀号实际载走了什么？|乘客空出来的那一天|整船金镑|被海水泡坏的邮件|你把那一天从行李簿上划掉。甲板上响起八十七个人同时醒来的声音。|船头掠过一页日历。你以后的每个星期四都留在了海上。
+无票之人|一艘名为白雀的邮船来接你。乘客都在舱门口撕日历，把同一页折成船票。|帮老人找好座位|检查撕剩的日历|所有日历都从星期三跳到了星期五。
+木箱的重量|大副把一只铅封木箱放上秤盘。它重二十四小时。旁边的金库从未开封，邮件也原封不动。|帮大副扶稳天平|再称一页日历|铜秤的刻度用小时标识。
+远处的生日|有位母亲记得女儿出生的年月，却记不得那一天。她的票背面画着一枚小手印。|替她整理回忆|将船票贴近舷窗|手印在舷窗上变成一个星期四。
+空舱来客|货舱里没有人。你听见里面的市集开张、钟楼报时，然后下起一场已经过去的雨。|请乘客认领自己的回忆|翻查大副的行李簿|每张船票只登记了一日，没有重量和邮资。
+
+贝克兰德|从未开庭的公证处|遗嘱保管行|无声印戒|原契约规定，谁有权撤回交付？|写下姓名的寄件人|第一位公证员|最后一名见证人|书记员把原件转向你。寄件人一栏写着你的名字，字迹比你现在的苍老许多。|你在一份不存在的文书上签了字。从此每个签名都缺最后一笔。
+遗嘱里的空行|遗嘱保管行收到一箱没有寄件人的信。柜员说里面存着人们最愿意忘记的那一天。|陪遗属拆开信箱|寻找契约的小字|契约留了三处签名，只有第一处用蓝墨水。
+证人的椅子|第一位公证员已去世多年，档案显示此后仍有人成功撤回交付。见证席上从来没人坐过。|拜访公证员的家人|查阅最后的撤回记录|两位见证人都未在撤回书上签名。
+蓝色指印|保管行地下室传来翻页声。每个打算领回记忆的人都要念出自己的名字，按下一枚蓝色指印。|陪一位老人念出姓名|辨认印泥的成分|蓝色印泥只归寄件人使用。
+未寄出的撤回书|你打开最后一只信匣。内页上写着一行小字，原寄件人承认其名，所交付之日即应归还。|抄录条款交给家属|核对签名顺序|唯一必要的签名在寄件人一栏。
+
+灵界回声|迟到七年的回信|倒悬的候车厅|褪色袖扣|白手套女孩为什么一直用左手？|她在照着镜外的人做动作|她的右手受了伤|邮局要求她这样做|你把右手按上玻璃。女孩笑了。你认出了七年前，过早长大的自己曾经答应去救的那个人。|镜中的人循着你的脚印回了家，家门外再也没有第二个人敲门。
+倒着走的月亮|通往灵界的门只打开一线。女孩隔着玻璃向你招手。你举起右手，她就举起左手。|停下来陪她比手势|以硬币标记玻璃左右|你换手时，她也立刻换手。
+镜像信封|每封信上的字左右颠倒。隔着玻璃，女孩却读得流利。她用右手轻巧地折好信纸。|试着同她对话|把信封移到镜前|她的右手并未受伤。
+七年前的答复|你终于收到自己写的回信。那年的你正准备抛下一天记忆，以换来一次逃脱灾祸的机会。|向女孩说出当年的真相|追查交换生效的瞬间|回信上的字必须对镜才能看清。
+两只手套|无人值守的候车厅里，你戴上一只右手手套。镜内的人立刻戴上左手那只。门外没有邮局。|把玻璃擦得更亮|在两侧画出同一条线|两条线彼此对称。
+
+廷根|缺席的星期四|旧车站|第十三枚齿轮|要让所有人领回失去的一天，最后还缺什么？|每位寄件人承认自己的名字|让钟楼再敲一次|烧掉所有原件|人们依次叫出姓名。女孩将那封日期写错的信递回给你，这一次，邮戳印着今天。|车站里的人在下一个清晨读到了你的讣告。姓名一栏干干净净。
+旧站重开|你回到廷根。失物室已经拆掉，墙上却还挂着那只缺齿邮戳。人们排起了长队。|把找回的名字念给众人|拼合所有信件的日期|叫出自己姓名的人都能看见门。
+第十三声钟|钟响了十三次。门开了一瞬又合上。女孩摇摇头，指着大伙藏在口袋里的撤回书。|逐一交回撤回书|比对齿轮缺口和邮戳|多出来的钟声只能打开门，不能解除契约。
+被退回的人|一位陌生人想要撕碎原件。他害怕领回的那一天，也害怕自己再度被人遗忘。|陪他坐到天亮|在契约上查找退出条款|毁掉原件会让所有人失去撤回的机会。
+今天的落款|镜中的你问，忘记一件事，是不是就能逃开这件事。站台上每个人都握着一支笔。|把决定权还给每一个人|找出最先被藏起的那封信|七年前的契约仍然有效，只有署名的人能取回自己的一天。`.split('\n\n').map(b=>{
+ const [head,...scenes]=b.split('\n').map(x=>x.split('|'));
+ const [place,name,site,seal,q,answer,bad1,bad2,good,lost]=head;
+ if(head.length!==10||scenes.length!==4||scenes.some(r=>r.length!==5))throw Error(name);
+ return {place,name,site,seal,q,answer,bad1,bad2,good,lost,scenes:scenes.map(([name,text,a,b,clue])=>({name,text,a,b,clue}))};
+});
+
+// Original cases in the setting of the first novel. The seven churches use their opening status.
+function rows(source,n){
+ return source.trim().split('\n').map((r,i)=>{const a=r.split('|');if(a.length!==n||a.some(v=>!v))throw Error('档案字段有误 '+i+' '+r);return a});
+}
+const era=rows(`廷根夜雨|廷根的非凡案件接连发生。黑荆棘安保公司的灯熄了，隔街邮局却多出一摞阵亡通知。|一位印刷学徒把母亲的名字圈给你看。她就站在玻璃门外，纸上的日期是明天。|把母子送到夜班诊所|留下底版寻找排字工|诊所多备了一张床，女人熬过了第二天。|印工交出了同一版上的七个住址。
+东区的大雾霾|贝克兰德的雾里传来教堂钟声。东区救济点的寻人纸条盖住了一整面墙。|学徒在雨棚里认出廷根的铅字。他得在换班前决定最后一车纸印什么。|印认亲单，逐户派送|印出失踪街区图|多年以后，这些单子仍夹在家人的相册里。|几条从地图上抹去的小巷重新出现了。
+海神的遗物|罗思德群岛传来海神信仰变动的消息，往返普利兹港的船员收到两份互相矛盾的航告。|学徒从一只茶叶箱里找出了原稿。重叠的航线尽头有家小小的孤儿院。|替孩子抄一份亲属簿|把两份航告套印比对|下一班船捎来了岛上的回信。|原稿上多了一处没有灯塔的暗港。
+慈善晚会的请柬|贝克兰德的慈善晚会和南大陆的变故同时见报。拜亚姆的汇兑行截下一笔寄往无名学校的款子。|学徒认得收款人的花体字。那所学校曾替东区孩子保管姓名，账上却连学生都没有。|为学生补办入学凭据|沿汇票追到南大陆|第一班孩子写下了入学日期。|空白支票背后的印记属于另一座城。
+王国的演说|鲁恩与弗萨克的战争蔓延到海上。王室演说出事的急电抵达，邮船改为运送伤员。|船上多出三十张无名铺位。旧报作废前，学徒只够排最后一版。|把甲板让给失散者|留下遇袭前后的两版号外|挤在甲板上的人依次喊出家乡。|改版的一刻，九个人名从讣告变成了证词。
+破晓的消息|北大陆战局落定，战神陨落的消息只在少数人之间流传。远方有从未见过日光的旅人走到了海边。|一批新抵达者的地名无法录入鲁恩的表格。学徒问你，能否用一张白纸承认一座城。|为远来者保留原来的姓名|记录他们描述的日出|纸面终于容下故乡的两种写法。|这张素描让两队离散的向导认出了彼此。
+消失的乌托邦|一座叫乌托邦的小镇曾迎来滞留的旅客。如今地图上找不到它，旅行箱却不断抵达失物室。|学徒给你看一页小镇报纸。发行人、摄影师、排字工的签名，都有同一个小小的笔误。|把旅客的信送还家属|为消失的镇子编一册索引|没有人知道该怎么回答那句旅途愉快。|把页码连起来，纸背恰好是一条铁路。
+长眠之前|有关愚者的祈祷渐渐传开。信使把未结清的委托挨家送还，下一次聚会没有约定日期。|学徒带着七副字模回到廷根。最后一张纸上，他第一次以自己的名字署名。|把最后一页留给收信人|将这套字模交给后人|失散的人可以在这里写下归期。|后来的报人知道了那批退信的来处。`,7);
+const deals=rows(`无署名的配方|有人要核实一张低序列配方的流通范围，只收渠道和日期。|整理交易日期|入门材料|mat
+雾里的清单|一份东区公寓租册正被求购，对方说可以抹去租客姓名。|交出抹名的租册|安魂香囊|cor
+群岛航路|长桌上传出一项悬赏，有人想知道哪几座岛仍有旧祭台。|誊录海图边注|远航路费|coin
+寄往南方|一批旧日记残页标错了装订次序。委托人只请你核对页边的出版记号。|拼合残页|仪式图纸|rite
+停航的港口|封港前的最后一份船期表，被人用一小包灵性材料挂了价。|把船期译成短笺|提神熏香|sp
+白银城来信|纸上画着两种完全不同的谷物。远行者需要知道沿海的收获季节。|补上收获时节|丰收赠礼|bond
+遗失的客票|一位旅客愿意用扮演心得换一张印有乌托邦站名的票根。|核对剪票日期|扮演札记|dig
+末次封缄|一项早已成交的委托留下了尾款。若能找出无名收据的主人，余款可换一枚信物。|送回收据存根|庇护信物|shield`,5);
+const patrons=rows(`黑夜女神教会|值夜者、红手套与查尼斯门。鲁恩的黑夜信仰与安眠、隐秘相关。|值夜者的空床|教堂地窖的床每晚都会多睡一个人的梦。|入睡者梦见一扇门，守门人的影子却在门外。|梦里的人终于醒来，交给你一张被折成枕头的病历。|守在病床前|追查梦中门牌|夜间病历|安眠|cor|门后的最后一位病人睡了个好觉。清晨，夜班护士把那张床推回了阳光下。
+风暴之主教会|风暴、航海与海洋。代罚者追查港口和海上的非凡事件。|第九声雾笛|代罚者接到一份停在九点的航海日志。|水手说每次第九声雾笛响起，船就会多上一名乘客。|最后一张船票写着船的名字，船底的噪声还在报时。|先将船员送上岸|潜听船壳的回声|停航日志|顺风|sp|船上最后一位乘客是那艘船自己的记忆。潮水把它送上了沙滩。
+蒸汽与机械之神教会|机械之心负责处理非凡案件，教会与工业、工匠和发明密切相关。|差分机的星期八|修理工发现差分机每周会多结算一天工资。|领钱的人全在十年前同一天离职。|机芯中嵌着一张被作废的集体考勤卡，正缓慢吐出热气。|替工人追讨旧账|拆读额外的数位|黄铜打孔带|工坊|mat|工厂还清了拖欠的工资。机器从此学会了星期天停工。
+永恒烈阳教会|因蒂斯的主要教会，太阳、公证与净化是重要象征。|永昼公证书|一纸来自特里尔的契据规定，日落后买卖才算成交。|契纸上的太阳停在正午，卖家却已经老去十年。|一家人同时带来黑伞，想替这张纸造一次日落。|护送等待的卖家|重验公证印文|金箔副契|净光|cor|窗帘合拢，契据上终于印出傍晚的日期。等候多年的卖家拿到了他的钥匙。
+知识与智慧之神教会|在伦堡等地传播信仰，重视知识、教育和推理。|借走的页码|伦堡的图书馆寄来一封逾期通知，借出的是第八页。|读过这一页的人，全都忘记了自己最先学的字。|馆员找到那本书，夹页里有整整一班孩子的练习簿。|为孩子重新授课|逆查残缺目录|还书凭证|研习|dig|新书的第一课写着每个孩子的名字。此后没有人再为一个页码付逾期费。
+大地母神教会|费内波特的重要教会，与生命、丰收和耕种有关。|暖房里的秋天|丰收教堂的求助信说，同一棵树上挂着四季。|新移栽的幼苗只在有人讲童年往事时开花。|温室里的第一篮果子压着一张还没写完的家信。|把种子分给农户|记录反常的物候|初熟果核|丰饶|bond|孩子们把收来的故事埋在树下。来年，第一场雨带来了熟悉的乡音。
+战神教会|原著开篇的七神教会之一，根基在弗萨克。神战后仅沿旧档寻访幸存者。|黄昏的遗册|从圣密隆寄来的旧徽章只在黄昏显出编号。|档案员请你寻找一支早已解散的仪仗队。|神战之后旧地址已经无人应门。最后一位幸存者请你确认那串编号。|护送失散的家属|拓下黄昏编号|无主旧徽|余勇|rite|黄昏时，幸存者在雪中读完了最后一页。此后那本遗册由家属接管。`,12);
+const circles=rows(`密修会|占卜家途径与古老家族的笔记。|无脸戏班|戏单上六个人共用一张脸。|幕后提线的人正坐在你的观众席上。|散场时，戏班只留下七份不同笔迹的辞呈。|叫醒真正的演员|追查第七根线|旧戏单|换幕|dig|翌日的海报上，六个演员有了六张不同的脸。
+极光会|与真实造物主信仰、秘祈人途径有关。|抄经室的回音|一份祷词在留白处自行添字。|每位抄写员都听见有人在念自己还没写下的下一行。|钟声盖住低语时，纸上露出一串地址。|带走失眠的抄写员|比对三份异文|静默抄本|辨音|sp|那些地址属于无人签收的信。你把多出来的一行留在了封蜡下。
+心理炼金会|研究心灵与集体潜意识，与观众途径有关。|同一把椅子|三个病人梦见同一把空椅。|第四个人在椅背刻下了你的名字。|心理诊所的候诊簿里，病人一栏写着整座城。|陪病人重新入梦|画出重叠的梦境|候诊簿|静心|cor|椅子被搬到院子里。第一次，几个陌生人在清醒时相认了。
+魔女教派|与原初魔女信仰、刺客途径及灾祸相关。|雾中的试衣镜|一匹黑纱在镜里先于裁缝的手裂开。|布料上的破洞逐渐拼成整条街的轮廓。|街坊把每一扇窗都蒙上布，只有镜中还亮着一盏灯。|替裁缝带走客人|描下黑纱裂纹|裂纹样本|镜痕|mat|灯光下的最后一扇窗打开，失踪的裁缝带着针线走回了家。
+玫瑰学派|与囚犯途径相关，内部分为节制与放纵两派。|两面木偶|木偶的两张脸各向你许下一个相反的愿望。|来信者指控对方夺走了昨天，两封信却有相同的掌纹。|午夜，木偶把两份愿望交给你裁决。|守住原主的承诺|核对每一次冲动|木质面具|自持|cor|主人收起木偶，第一次在冲动过去之后自己做了决定。
+灵教团|南大陆的死神信仰和收尸人途径。|白花名册|一艘北上的船替亡者订了回程的舱位。|家属在船期表里找到从未收到的遗言。|回程日的钟声里，港务员递来一束没有凋谢的花。|代家属接回遗物|核验幽灵的船次|白花舱单|回响|rite|有人在返航表上写下已抵家乡。港口的白花一夜之间落尽。
+生命学派|牵涉命运之轮与月亮途径，亦研究命运和生命。|硬币与药瓶|两名求助者用同一枚硬币买了不同的药。|拿错药瓶的两人开始梦见对方的人生。|药师发现只要两人同时归还硬币，药瓶就会复原。|约他们同时见面|记录硬币落面|空心银币|转运|coin|两枚瓶塞同时弹开。那天以后，药房把找零改成了两枚半便士。
+摩斯苦修会|窥秘人途径与隐匿贤者的知识灌输。|灌入的第十课|夜校的黑板上突然多出一堂没人教过的课。|学生闭眼也能看见未完成的公式。|擦去最后一笔时，整间教室都响起翻页声。|让学徒离开教室|找出公式的断句|石板残角|辨识|dig|日出之后，学生们只记得自己真正学过的那九课。
+要素黎明|由窥秘人途径的非凡者建立，与摩斯苦修会对立。|失色的元素|一张来自因蒂斯的图纸在海上失去了颜色。|依次点亮工坊的灯，颜色就在不同的纸上重现。|将纸叠起时，一件本不该存在的发明出现了轮廓。|保留工匠的署名|复原最后一种颜色|透光蓝图|析材|mat|图纸被分开保存在三座工坊。只有最早的学徒还记得如何让颜色相逢。
+铁血十字会|主要活动于因蒂斯，和猎人途径关系密切。|不会散场的队列|车站遗失了一张整队人的团体票。|每到发车时刻，空站台都会响起整齐的脚步。|唯一到场的人递给你一张提前七年签发的退役证明。|替归乡者改签|循行军表查证|黄铜票夹|号令|sp|列车驶走了。站台上最后两行脚印终于分道而行。
+黄昏隐士会|隐秘地干预历史走势，极少留下公开痕迹。此线追查外围传闻。|没开过的沙龙|三国报纸刊登了字句完全一致的勘误。|刊登日期却都早于那场从未开过的沙龙。|你收到第四份勘误，要求删掉你自己的调查。|保护报馆的证人|保留下一个铅字|勘误底版|先见|rite|被删掉的文字留在空行之间。多年后，一个学生从行距读出了那场聚会。
+命运隐士会|由偷盗者途径的非凡者为躲避威胁而结成。|被借走的姓氏|一个家族每年都要换一次姓。|今年的新名字已经有人提前使用。|一张只有名字没有姓的请柬约你在旧宅见面。|帮助全家迁居|比对被替换的签名|无姓请柬|留白|cor|门牌换成了一串数字。旧宅第一次过了个无人来访的新年。
+拜血教|与恶魔家族及罪犯途径有关。|典当行的愿望|门牌消失的典当行只收尚未实现的愿望。|赎当者拿回一张写有别人名字的收据。|柜台后堆着一百个相同的愿望，主人却只剩一个。|陪赎当者离开|找出首张当票|空白当票|折价|coin|店门关上时，来客第一次想起自己真正想要的东西。
+灵知会|与魔女教派存在关联，涉及灵性知识的传播。|邮购夜校|一份廉价课程把陌生人的梦寄给学员。|停订的人仍能在枕下收到讲义。|最后一课要求学员把自己的名字写进别人的梦里。|逐户收回讲义|追查寄信地址|密封讲义|醒觉|dig|最后一封退订信寄出。学生们终于在梦里看见了自己的家。
+净光兄弟会|与灵界七光有关，向外传递神秘学知识。|第七种色彩|灵界信使带回一张只能读出六行的便笺。|每找来一个读者，就有一行字换成他的母语。|七位读者一同开口，便笺变成了一张门票。|替众人留下译文|标出消失的色带|七色便笺|译读|sp|门后是一间没有讲台的教室，每个人都能认出自己的座位。
+救赎蔷薇|第三纪的古老结社，涉及远古太阳神之死。此线只考证历史。|残缺的壁画|拓片上的宴席留着一排空椅。|不同年代的画匠都刻意盖住同一把椅子。|最底层的颜料里显出一枝与年代不合的蔷薇。|把拓片交给守馆人|勘验最早的颜料|蔷薇拓片|旧约|rite|守馆人没有为壁画补上一个名字。你们只在旁边写下了颜料的年代。`,12);
+const middleActs=rows(`替守门人换班|从门缝抄录梦话
+替水手守听雾笛|查找第九名来客
+为工人寻找家属|校验离职时刻
+替卖家撑起黑伞|检验纸上的太阳
+给馆员找回第一个字|解读缺页次序
+替街坊誊写回忆|测量花开的时差
+寄回仪仗队的旧照|比对队列编号
+请观众退场|调换舞台座次
+封存抄写员的笔|倒读尚未落笔的句子
+请梦中人起身|擦去椅背刻痕
+挨家传递警告|把裂纹套在街区图上
+替两人传话|比对来信的折痕
+陪家属念完遗言|核对当年船期
+约定两人同时醒来|抄下交换后的梦
+接学生回家|记录闭眼的图形
+请学徒挨个掌灯|透过色纸观察灯影
+为队伍留一节车厢|追踪月台上的脚步
+把主编送出城|倒查报纸的印期
+为家人暂借住址|观察新门牌的笔迹
+陪客人寻找失主|调查赎金的来源
+召集退订的学员|对照枕下的邮票
+请六位读者同桌|调换译文的顺序
+请画匠保留覆盖层|依年代排列拓印`,2);
+if(circles.length!==16||patrons.length!==7||middleActs.length!==23)throw Error('势力数目错误');
+// Three original chances per pathway. Each row names its own finds and the price of research.
+const chances=rows(`占卜家|悬停的灵摆|灵摆偏向一张根本没有写字的委托单。|试占空白处|无字牌|木偶的观众|提线木偶谢幕时，只向观众席的空位鞠躬。|检查线头|剧院断线|昨日的茶会|茶桌在镜子里多摆了一年，杯沿还带着昨天的热气。|复原席次|旧日茶匙|逆向占卜|dig
+学徒|墙里的门铃|一间没有入口的阁楼每晚都会响铃。|绘下门框|门铃铜舌|没有出口的地图|一位旅客在地图边缘画出两个相同的旅馆。|折叠两页|双城路标|星空的回邮|从未寄出的包裹带回一枚陌生星图。|标注归途|星纹邮票|近路|sp
+偷盗者|钟楼里的空拍|报时钟在第六下漏了一拍，路人却听见七下。|借走空拍|缺刻分针|失窃的梦|银行职员典当了一场自己没做过的梦。|索回梦境|梦中收据|重复的今天|卖报人卖给你两份同一天的晚报，结局不同。|比对错版|错时铅字|捡漏|coin
+观众|落幕前的掌声|观众在同一秒钟抢先鼓掌，只有一人没动。|观察那人|反光镜片|陌生人的花园|不同病人的梦里长出一株相同的树。|记下花期|共享花枝|最后一个标点|一份未写完的剧本预言了读者的反应。|删去句号|空白尾页|自省|cor
+歌颂者|避光的歌谱|歌词只在日光照不到的地方显现。|隔纸传唱|薄金音符|无人公证|两人同时起誓，地上却只落下一道影子。|重述诺言|日轮蜡封|永昼的暗室|地下室的灯火熄灭后，墙上仍有朝阳。|折射余光|晨光棱镜|净光|cor
+水手|倒行的潮汐|退潮时一条小船独自驶上岸来。|辨认涡纹|海盐罗盘|逆风的帆|四面风帆同时向不同方向鼓起。|记录风向|蓝帆碎片|暴雨的中心|雨水绕开一座无人值守的灯塔。|攀至塔顶|风眼水珠|顺潮|sp
+阅读者|抄错的脚注|一份脚注引用了还没出版的下册。|校核出处|明日书签|两种解法|课堂上两个相反的结论都得到了验证。|寻找反例|推演纸页|消失的词条|全城辞典里同一个词正在慢慢变淡。|重写释义|词典残页|旁证|dig
+秘祈人|重复的低语|许愿箱里传出一句没有人说过的愿望。|辨明来声|无名祷笺|饥饿的影子|一个影子只肯吞下放凉的食物。|跟随影子|暗色餐巾|沉默的合唱|合唱谱上每个停顿都挤满了旁注。|聆听间奏|无声音叉|余音|rite
+不眠人|最后一班夜车|一车工人都在睡梦中报出同一站名。|替人守夜|夜班车票|诗里的怪梦|病人在梦中续写同一首午夜诗。|补全末句|安眠诗页|星光的隐处|房间里的每一道影子都指向同一片夜空。|合拢窗帘|黑绒星图|宁夜|cor
+收尸人|陌生人的挽联|墓园收到写给一座早已拆除的桥的悼词。|读出旧名|挽歌残片|等候的渡船|摆渡人说今晚只载无处安放的告别。|递上遗书|冥河船铃|石碑的回音|石碑背面传出七种方言讲述的往事。|整理口述|石碑拓本|安葬|bond
+战士|无人举起的旗|操场空无一人，旗杆却投下整排人影。|辨认旗语|褪色旗角|守护的誓言|孤儿院看门人每天都为一位不再归来的人开门。|接替值守|门卫徽记|黄昏的长桥|夕阳每落下一寸，桥面就短一尺。|护送末班车|暮光石片|坚守|sp
+刺客|倒影先行|街角玻璃倒映出一名尚未转弯的舞者。|追看倒影|预兆镜砂|藏起的诅咒|每张被退回的请柬都系着不同的发带。|比对结扣|黑缎绳结|灾前一刻|一场灾难被停在镜中，钟摆仍在摇动。|记下钟点|银色钟摆|镜面|mat
+猎人|两行足迹|雪地上的两行脚印来自同一双鞋。|辨认步幅|猎场石膏|无声的指令|两支走散的探险队打出了相同的暗号。|分辨真信号|折角地图|风雪的边界|山口的暴风雪在路标前整齐停住。|追踪雪线|无霜路标|协同|bond
+窥秘人|不肯闭合的眼|画册上的眼睛总朝着上一位读者。|调换画页|黄铜眼扣|星图的裂缝|两份星图的重叠处出现一行批语。|拓下批语|夹层星图|预言的空行|所有预言都在同一天空出一行。|验算日期|空行石板|辨秘|dig
+通识者|永动的玩具|没有发条的锡鸟每天准时歌唱。|记录节拍|锡鸟簧片|工坊的旧梦|一台蒸汽机在梦里说出停机的原因。|复查图纸|齿轮母版|逆行的差分机|运算结果沿纸带返回尚未拨动的手柄。|交换进位|逆算机芯|巧作|mat
+怪物|恰好落下的雨|每滴雨都落在同一枚硬币上。|赌下一滴|斑驳铜币|转手的好运|同一张彩券先后为三个人带来好运。|追查转手|三色票根|圆环的尽头|你沿一条直路走回了昨天摔倒的地方。|跨过原点|环形刻度|偶得|coin
+耕种者|没有根的花|一株花从账簿夹页开出来，找不到根。|辨认花种|书中种子|不会结束的秋天|果园每天早上都会重新挂满昨天收走的果子。|标记果枝|双季果核|石头的胎动|废弃的田垄上，石块随歌声一起一伏。|静待萌发|新土结晶|丰收|mat
+药师|瓶底的月牙|同一排空瓶映出八种月相。|按月相排列|月牙瓶塞|失踪的访客|猫头鹰每天送来一份没有署名的求助单。|追寻来路|夜羽便笺|月下的双影|诊所的花园在满月时映出另一座花园。|循影找人|双影花瓣|照料|bond
+罪犯|失效的交易|客人典当了贪念，隔天却来索求双倍报酬。|记下原价|铜质筹码|欲望的橱窗|每个路人都说里面只陈列自己想要的东西。|背对玻璃|反光票签|谷底的回声|谷底传来的许诺总比你的问题早一秒。|停下发问|寂静黑石|识价|coin
+囚犯|空牢的脚步|空房里的脚步与你的呼吸完全同步。|稳住呼吸|门边刻痕|沉默木偶|木偶只重复你忍住没说出口的话。|抄下对白|木偶线扣|无形的栏杆|通向出口的楼梯在每次冲动时多长一级。|耐心等候|台阶碎片|收束|cor
+律师|倒写的合同|合同背面自动补全了双方故意遗漏的条件。|补上例外|倒印副本|失衡的判词|法庭记录里同一个被告有两份互斥的判决。|重读定义|双印判词|倒悬的王冠|一间空屋要求所有来客承认它是一个国家。|起草条文|纸质王冠|协商|coin
+仲裁人|街上的界线|两座房子同时主张同一扇门的归属。|共同测量|界桩标记|公平的代价|天平只有在两边都放上判词时才会平衡。|复核证据|刻字砝码|秩序的例外|镇规中唯一的例外只允许制定镇规的人使用。|重审条款|修订印章|公议|rite`,15);
+const perks={coin:{coin:2},sp:{sp:2},cor:{cor:-5},bond:{bond:1},dig:{dig:9},mat:{mat:1},rite:{rite:1},shield:{shield:1}};
+if(chances.length!==22||paths.some((q,j)=>q.seq[9]!==chances[j][0]||!perks[chances[j][14]]))throw Error('途径机缘不完整');
+
+
+const extraTypes=new Set(['witness','trade','settle','churchPick','church','circlePick','circle','find','treasure']);
+const findOdds=(s,r)=>[31,57,72][r]+[7,13,18][r]+Math.min(6,s.finds.length*3);
+const monthMarks={2:'church',14:'church',22:'church',6:'circle',18:'circle',26:'circle',3:'find',15:'find',27:'find'};
+const extraKind=c=>c%4===0?'witness':c%4===1?'trade':monthMarks[c];
+const affiliation=(s,key)=>key==='church'?patrons[s.church]:circles[s.circle];
+const bonus=(s,key)=>key==='church'?s.parish:s.secretWork;
+const eraLabel=(s)=>s.letters.filter(e=>e.j===0).length>=4?'寻人栏的春天':'没有删节的那一版';
+const eraEnd=s=>eraLabel(s)==='寻人栏的春天'?'印刷学徒开了家小报馆。寻人栏终年免费，第一位从外地赶来的母亲带着一张泛黄的纸条，正是你们当年印的那张。':'你和学徒把八次见闻装订成册。图书馆里，第一页没有王国的纹章，只有送信人、工匠和码头搬运工的签名。';
+function extraScene(s,v,ask,roll){
+ const o=option,g=s.step,op=chances[s.path],at=s.c===22?2:Math.floor(s.c/12),cost=1+Math.floor(v/2);
+ switch(g){
+ case 'witness':{
+  const x=era[v],last=s.letters.at(-1);
+  return ask(x[0],x[1]+x[2],[
+   o(x[3],{bond:1,sp:-1,trail:1},1,'帮助当事人，增加目击者',{after:x[5]}),
+   o(x[4],{coin:1,clue:2,trail:2},1,'保留更多证据，容易暴露',{after:x[6]})
+  ],'时代来信 · '+(v+1)+'/8',s.sp<3||s.clue<cost||last?.j===0&&s.trail<4?1:0);
+ }
+ case 'trade':{
+  const x=deals[v],pay=perks[x[4]],can=s.clue>=cost,sub=s.coin>=3;
+  const opts=[
+   can&&o(x[2],{clue:-cost},1,'换取「'+x[3]+'」的交割机会',{deal:1}),
+   sub&&o('委托中间人补齐凭证',{coin:-3,trail:-1},1,'换取同一报酬，另抹去一处行踪',{deal:1}),
+   o('传回一则匿名消息',{trail:-1,cor:2},1,'留下一次往来，信誉 +1，放弃本单报酬',{info:1}),
+   o('暂时断联',{trail:-2},1,'降低暴露，本次不积累信誉')
+  ].filter(Boolean);
+  const best=s.trail>=7?opts.length-1:sub&&s.coin>=7&&s.trail>2?opts.findIndex(y=>y.dx.coin):can||sub?0:opts.length-2;
+  return ask(x[0],(v===0?'贝克兰德时间周一下午三点，灰雾之上的聚会以塔罗牌大牌为代号。你从现实中的中间人接到一份转委托。':v===7?'中间人送来最后一封转委托。':'一份塔罗会的委托经人辗转送来。')+x[1]+' 报酬为'+desc(pay)+'。',opts,'塔罗会 · 现实转委托',best);
+ }
+ case 'settle':{
+  const x=deals[v],good=53+Math.min(18,3*s.trust)-s.trail;
+  return roll('灰雾下的回执','转交「'+x[0]+'」。信誉越高，往来就越顺利。暴露会降低顺利交割的机会。',[
+   o(x[3],add(perks[x[4]],{trust:1}),good,'报酬如约送达。'),
+   o('双份谢礼',add(perks[x[4]],{trust:2,coin:1,trail:1}),14,'收到了额外的酬金，也引来旁人的注意。'),
+   o('转手交割',add(perks[x[4]],{cor:4,trust:1,trail:1}),12,'陌生信使替你送来了报酬。'),
+   o('退回原件',{trail:1,clue:1},74-good,'凭证有误，只保留一条线索。')
+  ],'塔罗会 · 等价交换');
+ }
+ case 'churchPick':case 'circlePick':{
+  const law=g==='churchPick',list=law?patrons:circles;
+  return ask(law?'选一封教会来函':'选择要追查的密卷',law?'选择一方通信协作，不改变信仰或途径。各教会的三次委托贯穿到神战后的回信。':'选定一个组织，追查三次线索。你会接触外围传闻和历史档案，不直接成为成员。',list.map((x,n)=>o(x[0],{},1,x[2]+' · '+x[9]+'（'+desc(perks[x[10]])+'）',{pick:n})),law?'七神教会 · 选一方':'隐秘组织 · 选一卷',Math.floor(random(s,586)*list.length));
+ }
+ case 'church':case 'circle':{
+  const law=g==='church',x=affiliation(s,g),track=bonus(s,g),n=law?s.church:s.circle+7;
+  const acts=at===0?x.slice(6,8):at===1?middleActs[n]:['送回'+x[8],'留下'+x[8]+'的副本'];
+  const first=track.length>0&&track.at(-1).j===0;
+  const a=add({trail:-1,cor:-3},first?{bond:1}:{}),b=add({trail:2,clue:1},perks[x[10]]);
+  return ask(x[2]+' · '+['来函','追索','归档'][at],x[3+at]+(track.length?' 上一封信记载你曾「'+track.at(-1).label+'」。':' '+x[1]),[
+   o(acts[0],a,1,first?'旧友再次出面':'保护证人，减少暴露'),
+   o(acts[1],b,1,'取得「'+x[9]+'」机缘')
+  ],x[0]+' · '+(at+1)+'/3',s.trail>=3||s.cor>20?0:1);
+ }
+ case 'find':{
+  const offset=at*4;
+  const list=[
+   o('远观留证',{trail:-1},1,'寻获 '+findOdds(s,0)+'%，降低暴露',{stake:0}),
+   s.clue>=2&&o(op[offset+3],{clue:-2,trail:1},1,'寻获 '+findOdds(s,1)+'%，深入调查',{stake:1}),
+   o('承受回响',{cor:6,trail:2},1,'寻获 '+findOdds(s,2)+'%，风险较高',{stake:2})].filter(Boolean);
+  return ask(op[offset+1],op[offset+2]+' 你认出了「'+op[offset+4]+'」的痕迹。',list,op[0]+'途径 · 机缘 '+(at+1)+'/3',list.length===3&&s.trail<=6?1:0);
+ }
+ case 'treasure':{
+  const found=op[4+at*4],cost=[7,13,18][s.stake],rate=findOdds(s,s.stake)-cost;
+  return roll('寻获 · '+found,'记下「'+found+'」可得'+desc(perks[op[14]])+'。收齐任意两件后解锁「'+op[13]+'」，余下每卷首次使用专长时额外生效。',[
+   o(found,perks[op[14]],rate,'存入途径收藏',{find:found}),
+   o('带伤寻回',add(perks[op[14]],{cor:5,trail:1}),cost,'存入途径收藏，留下痕迹',{find:found}),
+   o('仅余拓本',{dig:6},100-rate-cost,'拓本有助消化，未计入收藏。')
+  ],op[0]+'途径 · 专属机缘');
+ }
+ default:throw Error(g);
+ }
+}
+function chapterEntry(s){
+ const key=extraKind(s.c);
+ return ((key==='church'||key==='circle')&&s[key]===-1)?key+'Pick':key||'lead';
+}
+function expandedEnding(s){
+ const o=option,z=[];
+ if(s.letters.length===8)z.push(o('和学徒再印一版',{},1,'八封时代来信 · 由此前的取舍决定',{end:'press'}));
+ if(s.trust>=6)z.push(o('守着那张回执',{},1,'塔罗会 · 现实联络人',{end:'tarot'}));
+ for(const key of ['church','circle']){
+  const x=affiliation(s,key);
+  if(x&&bonus(s,key).length===3)z.push(o('结案 · '+x[2],{},1,x[0]+' · '+x[8],{end:key}));
+ }
+ if(s.finds.length===3)z.push(o('封存途径珍藏',{},1,'全部三件独有机缘',{end:'collection'}));
+ return z;
+}
+function settleExpansion(s,it,finish){
+ const path=chances[s.path];
+ if(it.end==='press')finish(eraLabel(s),eraEnd(s));
+ if(it.end==='tarot')finish('长桌之外的信使','再没有约好的星期一。你仍把每次交换写在小本上，末页是最后一位寄信人的托付。你答应等到下一封信送来。');
+ if(it.end==='collection')finish(path[0]+' · '+path[13],'你把'+s.finds.join('、')+'留在一只铜匣里。多年后，一名刚刚服下「'+path[0]+'」魔药的年轻人带着你的手记敲响了门。');
+ if(['church','circle'].includes(it.end)){
+  const a=affiliation(s,it.end),trust=bonus(s,it.end).filter(x=>x.j===0).length;
+  finish(a[0]+' · '+a[2],a[11]+(trust>=2?'证人的姓名依然保密。有人在门前留下一束花。':'那份副本收进了你的私人档案。多年后才有人来向你求证。'));
+ }
+}
+
+
+const funds={trail:'暴露',trust:'信誉',coin:'金镑',sp:'灵性',cor:'污染',bond:'牵挂',clue:'线索',mat:'主材',rite:'仪式',dig:'消化',shield:'庇护'};
+const limits={trail:12,trust:16,sp:12,cor:100,dig:100,shield:2};
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const add=(...ds)=>{let r={};for(const d of ds)for(const k in d)r[k]=(r[k]||0)+d[k];return r};
+const desc=d=>Object.entries(d).filter(([k,n])=>n).map(([k,n])=>funds[k]+(n>0?' +':' −')+Math.abs(n)+(k==='dig'?'%':'')).join(' · ');
+function initial(seed,join=0){
+ return {seed,join,letters:[],trades:[],finds:[],church:-1,circle:-1,parish:[],secretWork:[],trail:0,trust:0,n:0,step:'birth',c:0,coin:0,sp:9,cor:7,bond:0,clue:0,mat:0,rite:0,dig:0,shield:0,
+  origin:-1,gift:-1,path:-1,seq:10,group:-1,pass:0,side:[],seals:[],solved:[],verdicts:[],style:0,safe:0,tries:0,fails:0,wards:0,clear:0,ending:'',epitaph:'',dead:false,ascended:false};
+}
+function random(s,salt=0){
+ let t=(s.seed+Math.imul(s.n+1,0x6D2B79F5)+Math.imul(salt,0x9E3779B9))>>>0;
+ t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);
+ return ((t^(t>>>14))>>>0)/4294967296;
+}
+function sample(s,len,salt=1){
+ const a=Array.from({length:len},(_,i)=>i);
+ for(let i=len-1;i>0;i--){let k=Math.floor(random(s,salt+i)*(i+1));[a[i],a[k]]=[a[k],a[i]]}
+ return a;
+}
+const vIndex=s=>Math.min(7,Math.floor(s.c/4)),stage=s=>s.c%4;
+const pathOf=s=>paths[s.path],rank=s=>s.path<0?(s.origin<0?'身份未定':'普通人'):s.seq===10?'尚未服药':'序列 '+s.seq+' · '+pathOf(s).seq[s.seq];
+const agents=[
+ ['教会档案室','登记异闻，卷末额外净化 4 点污染。','档案员','归档时你发现一卷不存在的洗礼簿。','一名年迈的司铎记得簿上每个人的初生。','最后一页留着一枚幼童的指印。','为家属保留记录','将密卷送回教堂','未署名的守档人'],
+ ['地下聚会','以物易物，卷末额外获 2 线索。','联络人','蒙面买家用你母亲的旧信换取一瓶墨水。','你从交易记录认出七年前的字迹。','聚会最后一位客人摘下面具，露出一张陌生的脸。','匿名归还信件','查明收信人的真名','最后一名见证人'],
+ ['独立报社','为报社撰稿，卷末额外获 3 金镑。','通讯员','你写的报道被主编退回，理由是新闻尚未发生。','报童悄悄为你保存了一份没有删节的原稿。','一整版空白头条在等你写下真相。','保护消息来源','发表署名报道','明日头版']
+];
+const jobsByGroup=[
+ [['把证词带给家属','追查司铎的旧档案'],['替孩子保留洗礼名','为这卷簿册编目']],
+ [['请买家帮忙寻找亲属','比对墨水与旧信'],['为来客保守秘密','核对买家交出的姓名']],
+ [['护送报童离开报社','拿原件质询主编'],['将头版留给家属','把调查经过写上头版']]
+];
+const effects=[
+ {clue:2,cor:-2},{mat:1,cor:2},{coin:2,clue:1},{bond:2,clue:1},{cor:-9},{sp:1,coin:2,dig:6},{clue:3},{dig:22,cor:3},{cor:-6,bond:1},{rite:1,cor:2},{shield:1},{clue:2,dig:9},{mat:1,clue:1},{rite:1,clue:1,cor:4},{mat:1,coin:1},{shield:1,dig:6},{bond:2,cor:-4},{dig:16,cor:-3},{coin:3,dig:12,cor:4},{cor:-7,sp:1},{coin:3,clue:1},{rite:1,bond:1}
+];
+const cityEvents=[
+ ['煤气灯下','送回遗失的皮箱','钟楼余音','红月后的脚印','酒馆酬劳'],
+ ['蒸汽列车','列车员的善意','旧书批注','空车厢低语','校样稿费'],
+ ['港湾夜市','修表铺的茶','潮汐残页','雾笛失调','搬运委托'],
+ ['海风集市','果商赠礼','褪色海图','海市蜃楼','翻译船信'],
+ ['甲板暮色','同舱人夜谈','水手日记','海面幻音','整理货单'],
+ ['西区沙龙','久别重逢','遗失的副本','客人的假面','契约报酬'],
+ ['灵界残景','家人的呼唤','漂流的书页','陌生注视','遗落钱夹'],
+ ['旧站钟声','回家的路','失物清单','午夜来客','末班车票']
+];
+const work=[
+ ['抄录口供','给证人写信','翻阅旧报'],
+ ['整理索引','探望病友','核对账册'],
+ ['誊写航海志','和引航人谈心','辨认潮纹'],
+ ['绘制雨巷','给孩子读书','调查明信片'],
+ ['记录星位','与旅人守夜','查验票根'],
+ ['重印条款','替老人代笔','交叉核对'],
+ ['记下梦境','写信给过去','追踪旧物'],
+ ['修复卷宗','重温故乡的歌','补全时间线']
+];
+const minChapter=[0,0,27,24,20,16,12,8,5,3];
+function nextCost(s){
+ return {clue:s.seq<=4?3:2,mat:1,rite:s.seq<=6?1:0};
+}
+function canAdvance(s){
+ const cost=nextCost(s);return s.seq>1&&s.seq<=9&&s.c+1>=minChapter[s.seq]&&s.dig>=100&&s.clue>=cost.clue&&s.mat>=cost.mat&&s.rite>=cost.rite;
+}
+function hazard(s){
+ const v=vIndex(s),field=stage(s)!==3;
+ return clamp(3+v*3+Math.ceil(s.trail*1.3)+(field?-3:0)+Math.floor(s.cor/7)+(s.sp<3?4:0)
+   +Math.max(0,s.seq-(9-v))*2-Math.min(4,Math.floor(s.bond/5))-(s.gift===5?2:0)-(field?0:s.solved[v]?2:-3),
+  1+Math.floor(1.5*v),58);
+}
+const eligible=s=>s.seq===1&&s.dig>=100&&s.pass>=7&&s.bond>=14&&s.side.length===3&&s.cor<=42;
+const option=(label,dx={},w=1,note='',extra={})=>({label,dx,w,note,...extra});
+const skillCost=s=>add({sp:-2},effects[s.path],s.finds.length>=2?perks[chances[s.path][14]]:{});
+function scene(s){
+ const v=vIndex(s),book=volumes[v],i=stage(s),t=book.scenes[i],path=pathOf(s),r=s.seq,o=option;
+ const card=(title,txt,items,manual=false,type='调查',best=0)=>({id:s.step,title,txt,items:items.filter(Boolean),manual,type,best});
+ const ask=(title,txt,items,type,best=0)=>card(title,txt,items,true,type,best);
+ const roll=(title,txt,items,type)=>card(title,txt,items,false,type);
+ const safe=s.style===0,low=s.sp<4;
+ switch(s.step){
+ case 'birth':return roll('雾都的来信','廷根的煤气灯刚刚亮起。邮差递来一封盖着明日邮戳的信。信上有你的名字，还有一行被雨水洇开的职业。',origins.map(([n,d,icon,w,g])=>o(n,g,w,d,{icon})),'序章 · 出身');
+ case 'gift':return roll('与生俱来的征兆',origins[s.origin][1]+' 信封内侧映出六种符号，其中一个正随你的呼吸明灭。',gifts.map(([n,d],i)=>o(n,{},[19,18,20,15,16,12][i],d,{icon:['eye','heart','sun','coin','star','moon'][i]})),'序章 · 天赋');
+ case 'offer':return roll('密会的六只药瓶','二十二条途径中，有六份配方在今晚的聚会流通。转出一份邀约后，你仍可以翻开图鉴，改选其他途径。',sample(s,22).slice(0,6).map((n,j)=>o(paths[n].seq[9],{},[20,18,18,16,15,13][j],paths[n].rule,{idx:n,icon:['moon','eye','star','key','book','sun'][j]})),'序章 · 途径');
+ case 'choose':{
+  const a=paths[s.offer];
+  return ask('接受哪份配方？','聚会的主人愿意资助你第一份魔药。接受邀约可多领一份后续主材。选定之后，本局沿同一途径晋升。',[
+    o('接受 · '+a.seq[9],{mat:1},1,a.rule,{idx:s.offer}),
+    ...paths.map((p,j)=>j!==s.offer&&o(p.seq[9],{},1,p.rule,{idx:j}))
+  ],'选择途径');
+ }
+ case 'drink':return roll('第一口魔药','你饮下「'+path.seq[9]+'」魔药。桌上的灯火拉成细线。一个念头比其他声音更清晰——记住自己的名字。',[
+  o('平稳融合',{dig:12},48),o('灵性涌动',{sp:3,dig:8},24),o('耳畔低语',{cor:7,dig:8},18),o('意外领悟',{dig:24,clue:1},10)],'序列 9 · 觉醒');
+ case 'lead':{
+  const ability=s.sp>=2&&s.usedAt!==v;
+  return ask(t.name,t.text,[
+   o(t.a,add({bond:1},s.gift===1?gifts[1][2]:{}),1,'照应他人，调查更稳妥'),
+   o(t.b,add({clue:1},s.gift===0?gifts[0][2]:{}),1,'深入追索，消化更快'),
+   ability&&o('借助'+path.power,skillCost(s),1,'本卷限一次，提高取得关键证据的机会')
+  ],book.place+' · 现场抉择',ability&&s.sp>=5?2:s.clue<3?1:s.cor>42?0:s.c%2);
+ }
+ case 'probe':{
+  const power=s.style===2,miss=clamp(11+2*v+Math.floor(s.cor/7)+(low?5:0)-(safe?5:power?8:0),5,48),bonus=power?30:safe?12:22;
+  return roll(s.focus,'循着选择继续调查。'+(power?'途径的力量让细节无处藏身。':safe?'有人愿意与你一同作证。':'纸页边缘仍有血色的余光。'),[
+   o('取得证词',{clue:1,dig:safe?5:9},100-miss-bonus-17,t.clue,{found:true}),
+   o('隐秘证据',{clue:2,dig:12,coin:1},bonus,t.clue,{found:true}),
+   o('付出代价',{sp:-2,cor:4,clue:1,dig:6},17,t.clue,{found:true}),
+   o('线索中断',{cor:8,dig:4},miss,'没有取得证词。可在本章休整时补查。')
+  ],'调查结果');
+ }
+ case 'act':{
+  const job=path.seq[r],b=s.gift===4?6:0;
+  return roll('扮演 · '+job,'以「'+job+'」的身份返回日常。'+path.rule+'。记得在扮演结束后回到自己。',[
+   o('恰如其分',{dig:24+b},39,'你逐渐理解魔药的含义。'),
+   o('意外共鸣',{dig:32+b,sp:1},17,'有人认出了你真正想做的事。'),
+   o('日常积累',{dig:17+b,coin:1},28,work[v][0]),
+   o('入戏过深',{dig:15+b,cor:6},clamp(12+v+(low?6:0),9,30),'记忆和角色短暂混淆。'),
+   o('找回自我',{dig:20+b,cor:-7,bond:1},8+Math.min(12,s.bond),'一封家书叫你想起了自己的名字。')
+  ],'扮演与消化');
+ }
+ case 'street':{
+  const [name,help,paper,bad,pay]=cityEvents[v],has=s.seals.includes(v);
+  return roll(name,book.site+'附近，'+(has?'你带着「'+book.seal+'」再次经过这里。':'有人见过一件奇怪的东西，名叫「'+book.seal+'」。')+' 本卷四次机缘都可能发现封印物。',[
+   o(help,{sp:3,cor:-5},19),o(paper,{clue:2},14),o('魔药主材',{mat:1},s.mat?13:23,'可抵用下一阶的一份主材。'),
+   o(pay,{coin:s.gift===3?4:3},20),o(bad,{sp:-2,cor:5},12+v),
+   has?o('旧物回应',{dig:9,cor:-3},14):o(book.seal,{},14+(s.found?4:0),'封印物 · '+relics[v][1],{relic:v})
+  ],'街巷机缘');
+ }
+ case 'prep':{
+  const actions=[
+   o('回住所休息',{sp:4,cor:-9},1,work[v][1]),
+   o('领取委托酬金',{coin:s.gift===3?5:4,sp:1},1,work[v][0]),
+   o('整理配方笔记',{clue:2,dig:12},1,work[v][2]),
+   !s.found&&o('补查现场',{clue:1,sp:-1},1,'找回本章证词，记入案卷',{recover:true}),
+   s.coin>=3&&o('购入魔药主材',{coin:-3,mat:1},1,'留作晋升'),
+   s.coin>=2&&o('筹备仪式',{coin:-2,rite:1,cor:-3},1,'序列 5 起每次晋升使用 1 份'),
+   s.sp>=2&&s.dig<100&&o('专心扮演',{dig:21,sp:-2},1,path.rule),
+   s.trail>=2&&s.clue>=3&&o('重排联络地址',{trail:-5,clue:-3},1,'花费线索，降低生死命轮上的失控风险'),
+   ...s.seals.filter(a=>!s.expended.includes(a)).map(a=>{
+    const [title,hint,cost]=relics[a];
+    return Object.entries(cost).every(([k,n])=>n>=0||k==='cor'||s[k]>=-n)&&o('启用 · '+volumes[a].seal,cost,1,title+' · 本局仅一次',{seal:a});
+   })
+  ].filter(Boolean);
+  const want=low||s.cor>=28?0:s.trail>=6&&s.clue>=6?actions.findIndex(o=>o.dx.trail===-5):s.seq<=6&&!s.rite&&s.coin>=2?actions.findIndex(x=>x.dx.rite):!s.found?3:!s.mat&&s.coin>=3?actions.findIndex(x=>x.dx.mat):s.coin<4?1:s.dig<90?2:0;
+  return ask('今夜的安排',(s.found?'线索已入卷。':'本次调查受挫，补查能找回遗失的证词。')+' 选择一件事，明早继续。'+requirements(s),actions,'休整 · 只能选一项',want);
+ }
+ case 'side':{
+  const j=s.side.length;
+  return ask(path.item+' · '+['初见','重逢','告别'][j],(j?'上次你选择了「'+s.side.at(-1)+'」。':'')+path.episodes[j],[
+   o(path.options[j][0],{bond:2,cor:-5},1,'留住这段羁绊'),
+   o(path.options[j][1],{clue:2,dig:20},1,'沿着疑问追寻下去')
+  ],path.seq[9]+'途径 · 私案 '+(j+1)+'/3',s.bond<8||s.cor>22?0:1);
+ }
+ case 'group':return ask('谁愿意替你保管原件？','三封聘书一齐送到。此后每次结卷，你都会收到所属机构的援助。',agents.map(a=>o(a[0],{},1,a[1])),'选择归属',0);
+ case 'job':{
+  const a=agents[s.group],j=s.jobs.length,opts=j===0?a.slice(6,8):jobsByGroup[s.group][j-1];
+  return ask(a[0]+' · '+a[2],a[j+3]+(j?' 还记得你上次的决定吗？你曾选择「'+s.jobs.at(-1)+'」。':''),[o(opts[0],{bond:2,sp:2},1,'维系同伴'),o(opts[1],{coin:2,mat:1},1,'留下记录')],'机构委托',s.mat?0:1);
+ }
+ case 'solve':{
+  const set=[book.answer,book.bad1,book.bad2],order=sample(s,3,86);
+  return ask('卷末推理',book.q+' 你可以翻看已收集的证词。答错也会继续，但将带着疑点面对危险。',order.map(n=>o(set[n],{},1,'',{correct:n===0})),'合卷 · '+book.name,order.indexOf(0));
+ }
+ case 'aftermath':return roll(s.solved[v]?'证词吻合':'遗漏的细节',(s.solved[v]?'推理正确，获得一份仪式筹备。':'推理有误，污染 +8。')+book.good,[
+   o('委托结清',{coin:4},35),o('配方入手',{clue:3,mat:1},30),o('有人记得你',{bond:2,cor:-5},23),o('庇护信物',{shield:1},12)
+  ],'卷末 · 余波');
+ case 'guard':{
+  const d=hazard(s);
+  const choices=[];
+  const protect=(label,risk,cost,note)=>choices.push(o(label,cost,1,note,{risk}));
+  protect('直面低语',d,{},'保留资源');
+  if(s.sp>=3)protect('冥想稳定',Math.max(1,d-4),{sp:-3},'集中灵性');
+  if(s.coin>=4)protect('求助安抚',Math.max(1,Math.floor(d*.68)),{coin:-4,cor:-6},'请同伴唤回意识');
+  if(s.trust>=4)protect('请联络人接应',Math.max(1,d-8),{trust:-4,trail:-3},'动用塔罗会交易信誉');
+  if(s.shield)protect('用掉庇护',0,{shield:-1},'本次免于失控，仍可能受创');
+  protect('逆听回声',d+6,{},'脱险后额外获得主材、仪式与消化');
+  const best=choices.reduce((p,x,j)=>x.risk<choices[p].risk&&(x.risk!==0||d>=9||v===7)?j:p,0);
+  return ask('有人在喊你的名字',stage(s)===3?'你看完最后一行，背后的声音却还在念。暴露、污染、灵性、序列与牵挂会改变失控率。':'你带着过多的污染或未解的疑问深入了异常。必须先稳住自己。',choices,'失控危机 · 失败将结束人生',best);
+ }
+ case 'peril':{
+  const risk=s.risk,hurt=15+v+(s.sp<3?6:0),gain=s.brave?{mat:1,rite:1,dig:12}:{};
+  return roll('雾里有第二个你','你选择了「'+s.guard+'」。本次失控率 '+risk+'%。'+(risk?'一旦失控，这一生便在此结束。':'庇护生效，你的名字暂时安全。'),[
+   o('守住自我',add(gain,{cor:-5}),100-hurt-risk),
+   o('精神受创',add(gain,{cor:9,sp:-2}),hurt),
+   risk&&o('彻底失控',{},risk,'此生终止',{fatal:true})
+  ],'生死命轮');
+ }
+ case 'hunt':{
+  const chance=clamp([0,0,3,8,25][r]+Math.min(9,s.pass)+Math.min(8,s.seals.length)+(s.sp>=6?3:0)-Math.min(6,Math.floor(s.cor/10)),3,78);
+  return roll('寻访 · '+path.seq[r-1],'卷宗里出现了一份高阶特性的去向。当前获得机会 '+chance+'%。破案、珍藏及充沛的灵性有帮助。错过仍可在后续章节寻找。',[
+    o('特性现世',{},chance,'获得晋升必需的高阶特性'),o('留下踪迹',{clue:1},Math.ceil((100-chance)*.55),'继续调查，下章再寻'),
+    o('虚假线索',{cor:4},Math.floor((100-chance)*.45),'材料仍然保留')
+  ],'高序列 · 非凡特性');
+ }
+ case 'promote':{
+  const name=path.seq[r-1],cost=nextCost(s),price={clue:-cost.clue,mat:-1,rite:-cost.rite},chance=promotion(s);
+  return ask('晋升 · '+name,'消化已完成。配方线索、主材'+(r<=6?'与仪式':'')+'已经齐备。'+(s.c===31?'这是最后一次晋升机会。':'可暂缓到下一章。')+(r===5?' 成功后将跨入半神。':r===3?' 成功后将进入天使层次。':''),[
+   o('按配方服用',price,1,'成功率 '+chance+'%',{chance}),
+   s.coin>=3&&o('请同伴见证',add(price,{coin:-3}),1,'成功率 '+Math.min(97,chance+10)+'%',{chance:Math.min(97,chance+10)}),
+   o('暂缓晋升',{cor:-4},1,s.c===31?'保留现有序列进入终局':'不消耗材料，下一章仍可尝试',{wait:true})
+  ],'序列 '+r+' → '+(r-1),s.coin>=6&&chance<88?1:0);
+ }
+ case 'advance':return roll('服下魔药','目标为序列 '+(r-1)+'「'+path.seq[r-1]+'」。晋升失败会增加污染，保留消化进度并返还主材，下一次尝试得到加成。',[
+   o('晋升成功',{sp:3,cor:-3},s.pct,'序列 '+(r-1)+' · '+path.seq[r-1]),
+   o('暂时排斥',{cor:7,mat:1},100-s.pct,'下次晋升 +12 个百分点')
+  ],'晋升命轮');
+ case 'final':return ask('信的最后一行','所有退信都已送达。你可以把自己的名字也写上去。'+(eligible(s)?' 你也找到了另一条通往神位的历史。':' 你解开了 '+s.pass+' 卷谜案。'),[
+   o('让每个人记得',{ },1,'依据推理成绩与牵挂收束案件',{end:'case'}),
+   o('留下自己的私案',{},1,path.item+' · 回到你的途径故事',{end:'path'}),
+   o('留在'+agents[s.group][0],{},1,'与同伴继续调查异常',{end:'org'}),
+   s.pass===8&&s.seals.length>=4&&o('寄给七年前的自己',{},1,'隐藏归宿 · 回信',{end:'secret'}),
+   eligible(s)&&o('推开另一段历史',{},1,'同人分歧 · 神位空缺，尝试序列 0',{end:'ascend'}),
+   ...expandedEnding(s)
+  ],'终章 · 归宿',eligible(s)?(s.pass===8&&s.seals.length>=4?4:3):s.pass===8&&s.seals.length>=4?3:0);
+ case 'divine':{
+  const p=clamp(9+s.pass+Math.floor(s.bond/4)-Math.floor(s.cor/4),5,35);
+  return roll('神位空缺的历史','仅在这条架空支线，你已集齐本途径唯一性与三份序列 1 特性，完成成神仪式。成功率 '+p+'%。不改写原著神位。',[
+   o(path.seq[0],{},p,'成为序列 0'),o('天使留世',{},86-p,'保留序列 1'),o('迷失神性',{},14,'此生终止',{fatal:true})
+  ],'隐藏终局 · 同人假设');
+ }
+ default:return extraScene(s,v,ask,roll);
+ }
+}
+function requirements(s){
+ if(s.seq<2||s.seq>9)return s.seq===1?'积累消化、牵挂与完整证词，寻找另一段历史。':'';
+ const cost=nextCost(s);
+ return '晋升需消化 100%、线索 '+cost.clue+'、主材 1'+(cost.rite?'、仪式 1':'')+(s.seq<=4?'、高阶特性':'')+'，最早第 '+minChapter[s.seq]+' 章末。';
+}
+function promotion(s){return clamp(54+s.seq*4+Math.min(7,Math.floor(s.bond/3))-Math.floor(s.cor/3)+(s.sp<3?-7:0)+12*s.tries,38,94)}
+function land(s,p){
+ const total=p.items.reduce((t,x)=>t+x.w,0);let hit=random(s)*total;
+ return p.items.findIndex(x=>(hit-=x.w)<0);
+}
+function commit(s,p,j){
+ const it=p.items[j];
+ if(!it||s.ending||p.id!==s.step)throw Error('选择无效');
+ let delta={};
+ function apply(d){
+  for(const k in d){
+   const old=s[k];
+   s[k]=clamp(old+d[k],0,limits[k]??9999);delta[k]=(delta[k]||0)+s[k]-old;
+  }
+ }
+ const oldChapter=s.c,v=vIndex(s),book=volumes[v],i=stage(s);
+ const finish=(name,body,fatal=false)=>{s.ending=name;s.epitaph=body;s.dead=fatal;s.step='end'};
+ const next=()=>{if(s.c===31)s.step='final';else{s.c++;s.step='lead'}};
+ const check=()=>{if(canAdvance(s))s.step=s.seq<=4&&!s.essence?'hunt':'promote';else next()};
+ const after=()=>{if(i===3)s.step='solve';else if(i===2&&v>=1&&(s.cor>=35||!s.found||s.sp<=2))guard();else check()};
+ const guard=()=>{if(s.gift===2)apply({cor:-3});s.step='guard'};
+ let note=it.note||'';
+ apply(it.dx);
+ switch(p.id){
+  case 'witness':s.letters.push({v,j,label:it.label});note=it.after;s.step='lead';break;
+  case 'trade':s.trades.push({v,order:it.label});
+   if(it.info)apply({trust:1});s.step=it.deal?'settle':'lead';break;
+  case 'settle':s.trades.at(-1).receipt=it.label;s.step='lead';break;
+  case 'churchPick':s.church=it.pick;s.step='church';break;
+  case 'circlePick':s.circle=it.pick;s.step='circle';break;
+  case 'church':case 'circle':{
+    const trace=bonus(s,p.id),x=affiliation(s,p.id);
+    trace.push({label:it.label,j,c:s.c});s.step='lead';
+    if(s.c>=22)note=x[11];break;
+  }
+  case 'find':s.stake=it.stake;s.step='treasure';break;
+  case 'treasure':if(it.find){s.finds.push(it.find);if(s.finds.length===2)note+='。专长获得「'+chances[s.path][13]+'」加成。'}s.step='lead';break;
+  case 'birth':s.origin=j;s.step='gift';break;
+  case 'gift':s.gift=j;s.step='offer';break;
+  case 'offer':s.offer=it.idx;s.step='choose';break;
+  case 'choose':s.path=it.idx;s.step='drink';break;
+  case 'drink':s.seq=9;s.expended=[];s.step='lead';break;
+  case 'lead':s.focus=it.label;s.style=j;if(j===2)s.usedAt=v;s.step='probe';break;
+  case 'probe':s.found=!!it.found;s.verdicts.push(s.found);s.step='act';break;
+  case 'act':s.step='street';break;
+  case 'street':if(it.relic!==undefined)s.seals.push(v);s.step='prep';break;
+  case 'prep':
+   if(it.recover){s.verdicts[s.c]=s.found=true;note=book.scenes[i].clue}
+   if(it.seal!==undefined)s.expended.push(it.seal);
+   if([1,13,25].includes(s.c))s.step='side';
+   else if(s.c===3)s.step='group';
+   else if([6,18,29].includes(s.c))s.step='job';
+   else after();
+   break;
+  case 'side':s.side.push(it.label);after();break;
+  case 'group':s.group=j;s.jobs=[];after();break;
+  case 'job':s.jobs.push(it.label);after();break;
+  case 'solve':
+   s.solved.push(it.correct);if(it.correct)s.pass++;
+   apply(it.correct?{rite:1}:{cor:8});
+   apply([{cor:-4},{clue:2},{coin:3}][s.group]);
+   note=(it.correct?'推理正确。':'正确答案为「'+book.answer+'」。')+agents[s.group][0]+'提供了援助。';
+   s.step='aftermath';break;
+  case 'aftermath':guard();break;
+  case 'guard':s.risk=it.risk;s.guard=it.label;s.brave=it.label==='逆听回声';s.step='peril';break;
+  case 'peril':
+   if(it.fatal){finish('失控 · '+book.name,book.lost,true);break}
+   s.safe++;if(i===3)s.clear=v+1;check();break;
+  case 'hunt':if(j===0){s.essence=true;s.step='promote'}else next();break;
+  case 'promote':if(it.wait)next();else{s.pct=it.chance;s.step='advance'}break;
+  case 'advance':
+   if(j===0){s.seq--;s.dig=0;s.tries=0;s.essence=false}
+   else{s.fails++;s.tries++}
+   next();break;
+  case 'final':{
+   const path=pathOf(s),home=s.side.filter((x,n)=>x===path.options[n][0]).length>=2;
+   if(it.end==='case')finish(s.pass>=6&&s.bond>=12?'星期四，晴':s.pass>=4?'昨日仍有人记得':'失物室的新主人',
+    s.pass>=6&&s.bond>=12?'每个人都领回了那一天。早餐铺开张，女孩第一次脱掉白手套，用自己的手写下了姓名。':s.pass>=4?'你把想得起的名字交给印刷厂。清晨，第一批寻找家人的人已经等在门外。':'还有许多寄件人没能回来。你搬进旧车站，替迟到的人守着那枚邮戳。');
+   if(it.end==='path')finish(path.end,path.resolution[home?0:1]);
+   if(it.end==='org')finish(agents[s.group][8],s.jobs.join('，')+'。下一件失物送来时，你把新案卷递给了刚入行的年轻人。');
+   if(it.end==='secret')finish('未寄出的第九封信','你在七年前的邮筒里留下这样一句话——明天一早，请去车站等一个戴白手套的女孩。命运终于绕开了那个缺口。');
+   if(it.end==='ascend')s.step='divine';
+   settleExpansion(s,it,finish);
+   break;
+  }
+  case 'divine':
+   if(j===0){s.seq=0;finish('序列 0 · '+pathOf(s).seq[0],'另一个世界的人开始呼唤你的尊名。可在最后一封信里，你仍只签了当年那个普通人的名字。')}
+   if(j===1)finish('仍有归处的天使','仪式没有完成。你仍认得爱你的人，也仍记得回家的路。');
+   if(j===2)finish('无人应答的尊名','神性覆盖了你的记忆。没有人还记得这位调查员如何称呼自己。',true);
+   break;
+ }
+ if(s.n>=s.join&&(p.id==='drink'||s.c!==oldChapter)&&s.step==='lead')s.step=chapterEntry(s);
+ s.n++;
+ return {title:p.title,scene:p.txt,label:it.label,fx:desc(delta),note,chapter:p.id==='lead'?s.c+1:p.ch,seq:s.seq};
+}
+function draw(s){
+ const p=scene(s);p.ch=s.seq<=9?s.c+1:0;
+ if(s.seq<=4)for(const it of p.items){
+  if(it.dx.dig>0)it.dx={...it.dx,dig:Math.ceil(it.dx.dig*(s.seq===4?.82:.72))};
+ }
+ p.total=p.items.reduce((t,x)=>t+x.w,0);
+ return p;
+}
+function replay(rec){
+ if(!Number.isInteger(rec.seed)||rec.seed<0||rec.seed>4294967295||!Array.isArray(rec.log)||rec.log.length>360)throw Error('档案格式无效');
+ const join=rec.join??0;
+ if(!Number.isInteger(join)||join<0||join>rec.log.length)throw Error('存档版本错误');
+ const s=initial(rec.seed,join),history=[];
+ for(const j of rec.log){
+  if(!Number.isInteger(j)||s.ending)throw Error('档案顺序异常');
+  const p=draw(s);if(!p.manual&&land(s,p)!==j)throw Error('落点不符');
+  history.push(commit(s,p,j));
+ }
+ return {s,history};
+}
+
+
+// Original miniature. All noise here is decorative and independent from the story seed.
+function engrave(cnv,vol){
+ const c=cnv.getContext('2d'),W=1200,H=480,sea=vol===2||vol===3||vol===4;
+ cnv.width=W;cnv.height=H;
+ let seed=4761+vol*313;
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const fill=(color,x,y,w,h)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ const line=(a,b,x,y,col,w=1)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke()};
+ const round=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()};
+ function poly(p,col){
+  c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fillStyle=col;c.fill();
+ }
+ function grad(points,stops){
+  const g=points.length===4?c.createLinearGradient(...points):c.createRadialGradient(...points);
+  stops.forEach((x,i)=>g.addColorStop(i/(stops.length-1),x));return g;
+ }
+ function glow(x,y,r,col){round(x,y,r,grad([x,y,0,x,y,r],[col,col.slice(0,7)+'00']))}
+ const ink='#070f1e',gold='#f9b164',moon=sea?443:686,my=sea?148:151,R=vol===6?111:95;
+ fill(grad([0,0,0,480],['#0a122b','#243756','#774e60','#b0756b','#202c43']),0,0,W,H);
+ for(let i=0;i<320;i++){
+  let x=rand()*W,y=rand()*210,r=rand();
+  round(x,y,r*1.7,'#f7ead5a1');
+  if(r>.975){line(x-6,y,x+6,y,'#fff4cf6b');line(x,y-6,x,y+6,'#fff4cf6b')}
+ }
+ glow(moon,my,350,'#e43944b5');glow(moon,my,175,'#ff5c53cc');
+ round(moon,my,R,grad([moon+31,my-28,1,moon,my,R],['#ffb177','#f76553','#cf3941','#ff8a6d']));
+ c.save();c.beginPath();c.arc(moon,my,R-1,0,2*Math.PI);c.clip();
+ for(let i=0;i<125;i++){
+  const x=moon+(rand()-.5)*204,y=my+(rand()-.5)*203,d=3+rand()*21;
+  for(let j=0;j<45;j++)round(x+(rand()-.5)*d*1.8,y+(rand()-.5)*d,d*rand()*.42,i%3?'#8e123309':'#fff5990e');
+ }
+ c.restore();
+ function bank(x,y,w,h,clr){
+  for(let j=0;j<24;j++){
+   const u=rand()-.5,r=(1-Math.abs(u)*1.9)*h*(.3+rand());
+   c.beginPath();c.ellipse(x+u*w,y+u*h*.5+r*.1,r*2.8,r*.54,0,0,Math.PI*2);c.fillStyle=clr;c.fill();
+  }
+ }
+ for(let j=0;j<24;j++)bank(rand()*1250,rand()*195+24,200+rand()*410,6+rand()*25,j%2?'#ffc7a612':'#111c3333');
+ bank(moon-92,my+42,465,16,'#5e355f33');
+ for(let j=0;j<7;j++){
+  const x=moon-165+rand()*97,y=90+rand()*85,d=rand()*9+4;
+  poly([x-d,y-d*.4,x-2,y-1,x,y,x+3,y-d*.44,x+d,y-d*.6,x+4,y-d*.25,x,y+3,x-3,y+1],ink);
+ }
+ function roof(x,y,w,style,color,side){
+  if(style===0){
+   poly([x-3,y+1,x+w*.46,y-w*.67,x+w+3,y+1],color);
+   poly([x+w*.46,y-w*.67,x+w*.32,y,x-3,y],side);
+  }else if(style===1){
+   poly([x-2,y,x+w*.18,y-18,x+w*.78,y-18,x+w+2,y],color);
+   fill(side,x+w*.2,y-18,w*.5,2);
+  }else fill(color,x-3,y-5,w+6,6);
+  for(let j=0;j<2;j++){
+   const k=rand()*w*.65+3;let h=rand()*34+12;
+   fill(color,x+k,y-h,4,h);fill(color,x+k-1.5,y-h,7,3);
+  }
+ }
+ function tower(x,y,d,clock,col){
+  c.save();c.translate(x,y);c.scale(d,d);
+  fill(col,-28,-122,56,124);fill('#afa2a427',4,-122,20,121);
+  for(const k of [-27,-20,18,25])fill(col,k,-142,5,144);
+  for(let l=0;l<6;l++)for(let m=-2;m<=2;m++)fill(rand()>.7?'#f5b069c9':'#71708a51',m*7-2,-l*16-16,3.5,9);
+  fill(col,-32,-193,64,77);
+  for(let j=0;j<7;j++)fill('#99879044',j*8-25,-188,3,63);
+  for(const dy of [-203,-197,-134,-127]){fill(col,-36,dy,72,5);fill('#ebba854f',-35,dy,70,1.5)}
+  poly([-27,-200,0,-302,27,-200],col);
+  poly([-26,-201,0,-298,-7,-202],'#72586977');
+  fill(col,-1.6,-325,3.2,81);round(0,-308,4,col);
+  for(let k of [-32,-23,23,32]){
+   poly([k-6,-193,k,-241,k+6,-193],col);fill(col,k-3,-202,6,77);
+   fill('#eec99744',k-2,-198,1,60);
+  }
+  if(clock){
+   glow(0,-164,50,'#ffb25675');
+   round(0,-164,23,col);round(0,-164,20,'#da9b62');round(0,-164,18,'#ffdf9d');
+   c.save();c.translate(0,-164);
+   for(let i=0;i<12;i++){c.rotate(Math.PI/6);fill(col,-.8,13,1.6,4)}
+   line(0,0,-10,-6,col,2);line(0,0,1,-13,col,2);round(0,0,2.5,col);c.restore();
+  }
+  c.restore();
+ }
+ for(let l=0;l<3;l++){
+  const col=['#54465a','#30334b','#191f33'][l],edge=sea?356:399;
+  for(let x=-20;x<W;){
+   const w=14+rand()*(20+l*13),y=218+rand()*62+l*46+Math.sin((x+l*100)*.009)*20;
+   if(sea&&l===2&&x>184&&x<849){x+=w;continue}
+   if(rand()<.12)tower(x+10,y+38,rand()*.29+.22,false,col);
+   fill(col,x,y,w+2,edge-y);roof(x,y,w,Math.floor(rand()*3),col,'#b4919327');
+   for(let j=x+6;j<x+w-4;j+=9)for(let k=y+9;k<edge-9;k+=13){
+    if(rand()<.34)fill(rand()<.35?gold:'#d47d50aa',j,k,2+rand()*2,6);
+   }
+   x+=w;
+  }
+  fill(grad([0,264+l*35,0,edge],['#f5b19300','#eeb4ac4a']),0,264+l*35,W,edge-264-l*35);
+ }
+ if(!sea){
+  tower(335,389,.68,false,'#1f263a');tower(392,396,.51,false,'#1f263a');
+  tower(902,425,1.26,true,'#10182a');
+  tower(985,398,.8,false,'#11182b');
+  poly([815,420,815,327,863,280,945,331,1025,274,1088,337,1088,430],'#0c1526');
+  for(let k=0;k<23;k++){const x=828+k*11;fill(rand()>.4?gold:'#30506a',x,346,3,17)}
+  // The envelope, rigging and gondola of a postal airship.
+  c.save();c.translate(252,128);c.rotate(-.14);
+  c.beginPath();c.ellipse(0,0,105,27,0,0,Math.PI*2);c.fillStyle='#14243a';c.fill();
+  for(const q of [0,1,2]){c.beginPath();c.ellipse(0,-q*2,103,6+q*8,0,Math.PI,2*Math.PI);c.strokeStyle='#75809663';c.stroke()}
+  poly([-68,-13,-121,-31,-111,-6,-114,18,-72,6],ink);
+  for(let x=-53;x<58;x+=24)line(x,19,x*.65,44,ink,1.5);
+  poly([-44,40,42,40,27,49,-36,49],ink);
+  for(let x=-33;x<27;x+=10)fill(gold,x,42,6,2);
+  c.restore();
+ }
+ const water=sea?335:391;
+ fill(grad([0,water,0,H],['#613e54','#162437','#0b1627']),0,water,W,H-water);
+ for(let i=0;i<930;i++){
+  const x=rand()*1200,y=water+rand()*(H-water),r=rand()*55;
+  fill(Math.abs(x-moon)<(y-water)*.55+30?'#f9987180':rand()>.54?'#f5d4b425':'#10132387',x,y,r,rand()*2.6);
+ }
+ if(sea){
+  c.save();c.translate(718,378);
+  poly([-163,-30,128,-30,94,0,-97,5],ink);
+  for(const [x,y] of [[-71,-183],[8,-242],[78,-148]]){
+   fill(ink,x-2,y,5,-y-27);
+   for(let t=0;t<3;t++){
+    const yy=y+t*38+10,d=22+t*6;
+    poly([x-d,yy,x+d,yy,x+d+7,yy+35,x-3,yy+31,x-d-10,yy+35],t===1?'#202736':'#171e30');
+    line(x,y,x+54,0,ink);line(x,y,x-70,-25,ink);
+   }
+  }
+  for(let i=-100;i<91;i+=14)fill('#fac083',i,-19,5,4);
+  c.restore();
+ }else{
+  for(let j=0;j<9;j++){
+   const x=j*158-30;
+   c.beginPath();c.moveTo(x,368);c.lineTo(x+160,368);c.lineTo(x+160,454);c.lineTo(x+150,454);c.bezierCurveTo(x+150,360,x+8,360,x+8,454);c.lineTo(x,454);c.fillStyle='#0c1625';c.fill();
+   if(j<7){fill(ink,x+3,337,3,34);glow(x+4,336,21,'#ff9b3da3');round(x+4,336,3.6,'#ffe2a7')}
+  }
+ }
+ for(const x of [0,1095]){
+  for(let m=-2;m<5;m++){
+   const xp=x+m*47,y=310+rand()*80;fill(ink,xp,y,50,230);roof(xp,y,50,0,ink,'#212841');
+   for(let k=0;k<4;k++)fill(rand()>.6?gold:'#33344b',xp+7+k*10,y+10,3,8);
+  }
+ }
+ const shadow=grad([0,0,0,H],['#00102253','#00102200','#00102200','#040a1499']);fill(shadow,0,0,W,H);
+ for(let j=0;j<72000;j++){fill(j%2?'#ffe9aa12':'#03132d24',rand()*W,rand()*H,1.3,1.5)}
+}
+
+
+const glyphs={
+ person:'M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21c0-9 16-9 16 0M5 5C7 1 17 1 19 5',
+ clock:'M10 2h4m-2 0v3m6 2 2-2M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-8-5v5l3 2',
+ feather:'M3 21 16 8M5 18C5 4 14 3 21 3c0 8-1 12-6 14l1-4-4 5z',
+ pen:'M3 21l4-11 8-5 5 5-5 8-12 3 8-8m3-7 3-3 5 5-3 3M13 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+ mask:'M2 5q8 5 10 2 5 3 10-2c0 13-6 13-10 9C8 18 2 18 2 5Zm4 5q2 3 4 0m4 0q2 3 4 0M9 19l3 2 3-2',
+ anchor:'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0m-3 3v13m-5-10h10M2 13c0 8 19 12 20 0m-20 0 4 2m16-2-4 2',
+ crown:'M3 6l5 5 4-8 4 8 5-5-2 11H5L3 6Zm3 14h12M12 11v3',
+ book:'M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5Q17 2 12 6v14M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1',
+ heart:'M12 21S2 14 2 8a5 5 0 0 1 10 0A5 5 0 0 1 22 8c0 6-10 13-10 13ZM8 12h3l1-3 1 6 1-3h2',
+ cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6ZM12 5v14M5 12h14',
+ star:'M12 1l2.4 8.6L23 12l-8.6 2.5L12 23l-2.5-8.5L1 12l8.5-2.4L12 1ZM4 4l3 3M17 7l3-3M4 20l3-3m10 0 3 3',
+ sun:'M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3m0 8a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+ moon:'M21 15A10 10 0 0 1 9 3a9.5 9.5 0 1 0 12 12ZM17 2v8m-4-4h8',
+ pie:'M10 3a9 9 0 1 0 11 11H10V3Zm4-1v8h8a9 9 0 0 0-8-8Z',
+ fast:'M3 5l7 7-7 7m10-14 7 7-7 7',
+ cards:'M6 17 3 6l5-1m2-2 11 2-3 16-11-2L10 3Zm4 4-3 4 2 5 4-4Z',
+ eye:'M1 12q11-15 22 0Q12 27 1 12Zm15 0a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm-4-9v2m0 14v2',
+ coin:'M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0ZM15 9c0-5-6-3-5 1l1 4-2 3h7M8 12h6',
+ settings:'M3 6h9m4 0h5M3 12h3m4 0h11M3 18h11m4 0h3M16 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m-6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m8 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v6m0-10v1',
+ key:'M10 13a5 5 0 1 1 2 2l-7 7-3-3 2-2 2 2m9-11 1 1',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+ pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Zm3-13a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ vial:'M9 3h6m-5 0v6L4 19l1 2h14l1-2-6-10V3M8 14q3-2 8 0M11 17h.3',
+ shield:'M12 2l8 3v7q-1 6-8 10-7-4-8-10V5Zm-3 9 2 3 5-6',
+ letter:'M2 5h20v14H2ZM2 6l10 8L22 6M3 18l6-6m6 0 6 6'
+};
+const icon=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(glyphs[k]||glyphs.star)+'"/></svg>';
+const palette=['#37577d','#78354b','#235e63','#58477c','#774932','#24476b','#653957','#2e615a'];
+const emblems=['star','moon','eye','clock','feather','key','heart','vial'];
+const brass='url(#metal)';
+const pct=(p,x)=>{const v=x.w/p.total*100;return (Math.abs(Math.round(v)-v)<1e-7?Math.round(v):v<1?v.toFixed(2):v.toFixed(1))+'%'};
+function segments(p){
+ let start=-180*p.items[0].w/p.total;
+ return p.items.map((o,i)=>{
+  const a=start,span=360*o.w/p.total;start+=span;
+  return {o,a,span,mid:a+span/2,i};
+ });
+}
+function dial(p,hit=-1){
+ const point=(a,r)=>{const t=a*Math.PI/180;return [300+r*Math.sin(t),300-r*Math.cos(t)]};
+ const parts=segments(p),offset=hit>=0?-parts[hit].mid:0;
+ const ring=(r,w=1,color='#bc9256',bg='none',extra='')=>'<circle cx="300" cy="300" r="'+r+'" fill="'+bg+'" stroke="'+color+'" stroke-width="'+w+'" '+extra+'/>';
+ let field='',labels='',marks='';
+ parts.forEach(({o,a,span,mid,i})=>{
+  const visible=span>=17&&o.label.length<=7,name=visible?o.label:String(i+1),angle=mid+offset;
+  const [x,y]=point(angle,span<27?201:181);
+  const [tx,ty]=point(a+offset,250),size=Math.max(15,Math.min(24,Math.floor(3.15*span/Math.max(name.length,2)),Math.floor(131/name.length)));
+  const lit=i===hit,arc='M300 300L'+[tx,ty]+'A250 250 0 '+(span>180?1:0)+' 1 '+point(a+span+offset,250)+'Z';
+  field+='<path d="'+arc+'" fill="'+palette[i]+'" stroke="#b79763" stroke-width="1.6"/>';
+  if(lit)field+='<path d="'+arc+'" fill="#f6c97544" stroke="#ffda89" stroke-width="3"/>';
+  if(span>14){
+   const g=o.icon||emblems[i],scale=span<27?1.18:1.54;
+   labels+='<g transform="translate('+x+' '+y+')"><path d="'+glyphs[g]+'" transform="translate('+(-scale*12)+' '+(-scale*12-17)+') scale('+scale+')" class="sigil"/><text y="23" font-size="'+size+'">'+name+'</text></g>';
+  }else if(span>=6)labels+='<text x="'+x+'" y="'+(y+7)+'" font-size="20">'+name+'</text>';
+  labels+='<circle cx="'+tx+'" cy="'+ty+'" r="3.6" fill="#edcb8a"/>';
+ });
+ for(let j=0;j<144;j++){
+  const a=j*2.5,k=j%6===0,r=k?275:268;
+  marks+='<path d="M'+point(a,259)+'L'+point(a,r)+'" stroke="'+(k?'#f9d69a':'#96754d')+'" stroke-width="'+(k?2:1.5)+'"/>';
+  if(j%12===0)marks+='<path d="M300 5 308 19 300 34 292 19Z" transform="rotate('+a+' 300 300)" fill="#172038" stroke="#d1ac72"/><circle cx="'+point(a,281)[0]+'" cy="'+point(a,281)[1]+'" r="3.3" fill="#f2d297"/>';
+ }
+ const defs='<defs><linearGradient id="metal" x2=".4" y2="1"><stop stop-color="#fff0bd"/><stop offset=".25" stop-color="#ab7138"/><stop offset=".52" stop-color="#f8d495"/><stop offset=".79" stop-color="#92612f"/><stop offset="1" stop-color="#e4be79"/></linearGradient><radialGradient id="vignette"><stop offset=".24" stop-color="#030911" stop-opacity=".79"/><stop offset=".7" stop-color="#0b0f1b" stop-opacity=".1"/><stop offset=".96" stop-color="#0a1124" stop-opacity=".43"/><stop offset="1" stop-color="#050b17" stop-opacity=".72"/></radialGradient></defs>';
+ let star='';for(let k=0;k<16;k++)star+='<path d="M289 221 300 '+(k%2?197:182)+' 311 221Z" transform="rotate('+(k*22.5)+' 300 300)" stroke="#c39959" fill="#172238" stroke-width="1.4"/>';
+ by('face').innerHTML=defs+'<g id="spinning">'+ring(290,3,brass,'#091220')+ring(282,1)+marks+ring(255,4,brass)+field+ring(250,1.6,'#ffde99','url(#vignette)')+ring(240,.9,'#f4da9699')+ring(234,2,'#f7da9570','none','stroke-dasharray="1 8"')+'<g text-anchor="middle">'+labels+'</g>'+star+ring(87,3,brass,'#10182a')+ring(78,1)+ring(69,4,brass,'#151c2a')+ring(60,1,'#b69358')+'</g><path d="M274 8Q300 17 326 8L300 75Z" fill="#5e262d" stroke="url(#metal)" stroke-width="3"/><path d="M300 4L313 21 300 44 287 21Z" fill="#e26256" stroke="#ffdc96" stroke-width="2"/><path d="M300 8L300 38 290 21Z" fill="#ffa98b"/>';
+}
+
+
+// The world book is read-only, except for the explicit contact confirmation at a selection step.
+function findSheet(n){
+ const q=chances[n];
+ return '<h3>途径机缘 · '+q[13]+'</h3>'+[0,1,2].map((i)=>{
+  const name=q[4+i*4],mark=s.path===n&&s.finds.includes(name);
+  return stamp('第 '+[4,16,28][i]+' 章 · '+q[1+i*4],(mark?'已获得 · ':'')+name);
+ }).join('')+item('藏品加成',desc(perks[q[14]]),'每次寻获时结算。集齐两件后，每卷施展专长时再获得一次。集齐三件可选专属终局。');
+}
+function lineSeal(name,subtitle,iconName){
+ return '<div class="seal-head">'+icon(iconName)+'<div><b>'+name+'</b><small>'+subtitle+'</small></div></div>';
+}
+const switcher=(k,label,i)=>'<button data-tab="'+k+'" class="'+(k===i?'active':'')+'">'+label+'</button>';
+function worldBook(tab='days'){
+ const nav='<div class="tabs">'+[['days','时代来信'],['tarot','塔罗会'],['church','七神教会'],['circle','隐秘组织']].map(([k,name])=>switcher(k,name,tab)).join('')+'</div>';
+ let body='';
+ if(tab==='days'){
+  body=lineSeal('第五纪 · 时代来信','每卷开篇，跟随一位印刷学徒','feather')+'<p>以原著八卷为时代背景。你的调查、学徒与退信局是同人故事。见过的信可以在这里重读。</p>'+
+    era.map((x,v)=>{
+     const a=s.letters.find(z=>z.v===v),open=a&&v===s.letters.at(-1)?.v;
+     return a?'<details '+(open?'open':'')+'><summary>卷'+numeral[v]+'　'+x[0]+'</summary>'+item(x[1],x[2])+item(a.label,x[5+a.j])+'</details>':stamp('卷'+numeral[v],v<vIndex(s)?'此前未见':v===vIndex(s)&&p?.id==='witness'?x[0]:'尚未收到');
+    }).join('')+item('与时代合影','八卷来信全部经历后可选报馆终局。寻人和留证的次数会改变最后一版报纸。');
+ }else if(tab==='tarot'){
+  body=lineSeal('塔罗会 · 灰雾之上','贝克兰德时间　周一下午三点','cards')+
+   '<p>聚会以塔罗牌大牌为代号，交流消息并进行交易。你是现实中的调查员，每卷第二章可以通过中间人承接一笔原创转委托。</p>'+
+   stamp('交易信誉',s.trust+' / 16')+stamp('收到委托',s.trades.length+' / 8')+stamp('当前暴露',s.trail+' / 12')+
+   item('等价交换','用配方线索或金镑交割，也可交换消息、暂时断联。暴露越高，退件机会越大。危机时可花费 4 信誉换取接应，终局保有 6 信誉可接下最后一份托付。')+
+   s.trades.slice().reverse().map(t=>item('卷'+numeral[t.v]+' · '+deals[t.v][0],t.order,t.receipt||'未交割')).join('');
+ }else{
+  const law=tab==='church',list=law?patrons:circles,active=s[tab],trace=bonus(s,tab);
+  body=lineSeal(law?'七神教会':'隐秘组织',law?'第 3、15、23 章 · 通信协作':'第 7、19、27 章 · 追踪密卷',law?'sun':'mask')+
+    '<p>'+(law?'按第一部开篇的七神格局。选择一方作为通信对象，战神陨落后只处理旧档。':'每局选择一条线调查。古老结社仅留下历史线索，各组织与你的往来是原创私案。')+'</p>'+
+    (active>=0?item(list[active][0]+'　'+trace.length+' / 3',list[active][2],trace.map(x=>x.label).join(' → ')||'等待首次回信'):'')+
+   '<div class="catalog">'+list.map((x,i)=>'<button data-contact="'+tab+'" data-n="'+i+'" class="'+(active===i?'current':'')+'"><b>'+x[0]+'</b><small>'+x[2]+'</small></button>').join('')+'</div>';
+ }
+ show('世界档案',nav+body+group(action('codex','途径图鉴'),action('help','规则与出处')));
+}
+function contactInfo(k,n){
+ const row=(k==='church'?patrons:circles)[n],on=p?.id===k+'Pick';
+ show(row[0],lineSeal(row[2],k==='church'?'教会来函':'密卷追查',k==='church'?'sun':'mask')+item('原著背景',row[1])+item('调查开端 · 同人',row[3])+item('机缘 · '+row[9],desc(perks[row[10]]),'主动追索时可获得，暴露 +2。也可以选择保护证人。')+
+  group('<button class="lineBtn" data-tab="'+k+'">查看全部</button>',on?'<button class="gold" data-lock="'+n+'">确认选择</button>':action('close','关闭'))+(on?'<p>确认后，本局沿该支线调查。教会和隐秘组织分别选择。</p>':''));
+}
+function worldDesk(){
+ const id=p.id,key=id.startsWith('church')?'church':id.startsWith('circle')?'circle':null;
+ if(key){
+  const row=affiliation(s,key);
+  return row?lineSeal(row[0],row[2],key==='church'?'sun':'mask')+item('背景记录',row[1])+stamp('联络记录',bonus(s,key).length+' / 3')+item('已知机缘 · '+row[9],desc(perks[row[10]])):
+   lineSeal(key==='church'?'七神教会':'隐秘组织','选择后先看档案，再确认','book')+item('支线进度',key==='church'?'第 3、15、23 章收到教会来信。':'第 7、19、27 章继续调查密卷。','每局各有一条教会线和一条组织线。');
+ }
+ if(id==='trade')return '<div class="tarot-art">'+['sun','moon','star'].map(x=>'<div>'+icon(x)+'</div>').join('')+'</div>'+lineSeal('灰雾之上的委托','周一　/　下午三点','cards')+stamp('信誉',s.trust)+stamp('暴露',s.trail+' / 12')+item('长桌之外','信誉可在危机时换取接应。保留六点信誉，即可在终局接到最后一笔委托。');
+ if(id==='find')return findSheet(s.path);
+ if(id==='witness'){
+  const recent=s.letters.at(-1);
+  return lineSeal('印刷学徒的信','卷'+numeral[vIndex(s)]+'　/　时代见证','feather')+item('上一封来信',recent?recent.label+'。'+era[recent.v][5+recent.j]:'一只沾满墨水的手将信塞进门缝。接下来的日子，你会一次次认出那行歪斜的小字。')+stamp('决定寻人',s.letters.filter(x=>x.j===0).length+' 次')+stamp('决定留证',s.letters.filter(x=>x.j===1).length+' 次');
+ }
+ return '';
+}
+function worldPanel(id){
+ if(id==='circlePick'||id==='churchPick')return '<small>轻触下方档案查看背景与收益，再确认本局选择。</small>';
+ const tag=(id==='trade'||id==='settle')?'信誉 '+s.trust+'　线索 '+s.clue+'　金镑 '+s.coin:
+ (id==='find'||id==='treasure')?'藏品 '+s.finds.length+'/3　线索 '+s.clue+'　污染 '+s.cor+'%':
+ id==='witness'?'灵性 '+s.sp+'　牵挂 '+s.bond:'污染 '+s.cor+'%　灵性 '+s.sp;
+ return '<button class="pills" data-do="people"><b>暴露 '+s.trail+'/12</b>'+tag+'　›</button>';
+}
+
+
+const by=id=>document.getElementById(id),modal=by('dialog'),legacyKey='crimson.post.v1',savedKey='crimson.post.v2',settingsKey=legacyKey+'.options';
+const numeral='一二三四五六七八',pad=n=>('0'+n).slice(-2);
+const fresh=()=>({seed:globalThis.crypto?.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*4294967296),log:[]});
+const el=(id,t)=>by(id).textContent=t;
+const stamp=(t,x='')=>'<div class="pair"><b>'+t+'</b><span>'+x+'</span></div>';
+const item=(t,x='',small='')=>'<div class="note"><b>'+t+'</b><p>'+x+'</p>'+(small?'<small>'+small+'</small>':'')+'</div>';
+const action=(k,x,css='lineBtn')=>'<button class="'+css+'" data-do="'+k+'">'+x+'</button>';
+const group=(...kids)=>'<div class="btnRow">'+kids.join('')+'</div>';
+const compact=x=>'<div class="tagline">'+x+'</div>';
+let rec,s,hist,p,drawing=-1,busy=false,quick=false,large=false,imported=null,protectSave=false,achievements=[];
+function install(r){
+ const restored=replay(r);
+ rec={seed:r.seed,join:restored.s.join,log:[...r.log]};s=restored.s;hist=restored.history;p=s.ending?null:draw(s);
+}
+function save(){
+ if(protectSave){el('saveLabel','旧存档受保护，本局请手动导出');return}
+ try{
+  localStorage.setItem(savedKey,JSON.stringify(rec));localStorage.setItem(settingsKey,JSON.stringify({quick,large,achievements}));
+  el('saveLabel','已自动保存');
+ }catch{el('saveLabel','请在设置中导出进度')}
+}
+function show(title,html){
+ el('heading',title);by('inside').innerHTML=html;
+ if(!modal.open)modal.showModal();by('inside').scrollTop=0;
+}
+function restart(){install(fresh());protectSave=false;modal.close();render()}
+function getOdds(){
+ show(p.title+' · 轮盘概率','<p>扇区按实际权重绘制，数字为四舍五入后的显示值。窄扇区请按顺序查看下表。</p>'+p.items.map((x,i)=>
+  '<div class="prob"><b><i style="background:'+palette[i]+'"></i>'+pad(i+1)+'　'+x.label+'</b><em>'+pct(p,x)+'</em></div>'+
+  '<p class="dim">'+[p.id==='probe'&&!x.fatal?'':x.note,desc(x.dx)].filter(Boolean).join(' · ')+'</p>').join(''));
+}
+function stat(iconName,key,value,shade=''){
+ return '<div class="stat '+shade+'">'+icon(iconName)+'<div><small>'+key+'</small><strong>'+value+'</strong></div></div>';
+}
+function header(){
+ const early=s.origin<0,who=rank(s);
+ by('hud').innerHTML=stat('person','身份',early?'待揭晓':origins[s.origin][0])+stat('cards','非凡序列',who)+
+ stat('star','灵性',s.sp+' / 12')+stat('moon','污染',s.cor+'%',s.cor>39?'bad':'')+
+ stat('coin','金镑',s.coin)+stat('search','线索',s.clue);
+ const prev=hist.at(-1);
+ by('last').hidden=!prev||!!s.ending;
+ if(prev&&!s.ending)by('last').innerHTML='<button data-do="lastPage"><span>上一步</span><b>'+prev.label+'</b><em>'+[prev.fx,prev.note].filter(Boolean).join('　·　')+'</em><i>›</i></button>';
+ el('pace',quick?'快速':'常速');by('speed').setAttribute('aria-pressed',quick);
+ document.body.classList.toggle('large',large);
+}
+function volName(v){return '卷'+numeral[v]+' · '+volumes[v].name}
+function proof(v){
+ return volumes[v].scenes.map((t,j)=>{
+  const known=s.verdicts[v*4+j];
+  return item(pad(j+1)+'　'+(known==null?'尚未调查':t.name),known?t.clue:known===false?'证词缺失':'—');
+ }).join('');
+}
+function dossier(){
+ const v=vIndex(s);
+ show('案件档案','<p>已破解 '+s.pass+' / 8 卷　·　收集证词 '+s.verdicts.filter(Boolean).length+' / 32</p>'+
+ volumes.slice(0,v+1).map((b,i)=>'<details '+(i===v?'open':'')+'><summary>'+volName(i)+'　'+(i<s.solved.length?(s.solved[i]?'已破解':'有遗漏'):'调查中')+'</summary>'+proof(i)+(i<s.solved.length?item('卷末真相 · '+b.answer,b.good):'')+'</details>').reverse().join('')+
+ group(action('log','人生记录'),action('people','人物属性')));
+}
+function journal(x){
+ return [x.scene,x.note].filter(Boolean).join('　');
+}
+function recordLog(){
+ show('人生记录',group(action('exportStory','导出手记'),action('archive','案件档案'))+(hist.length?hist.map((x,i)=>item('第 '+(i+1)+' 步 · '+x.title+'　'+x.label,journal(x),x.fx)).reverse().join(''):'<p>转动命轮后，在这里回看每一段经历。</p>'));
+}
+function stats(){
+ const path=pathOf(s);
+ show('人物档案',compact('第五纪　/　'+volumes[vIndex(s)].place+'　/　第 '+s.n+' 步')+
+ '<h3>'+rank(s)+'</h3>'+stamp('出身',origins[s.origin]?.[0]||'未揭晓')+stamp('天赋',gifts[s.gift]?.slice(0,2).join(' · ')||'未揭晓')+
+ stamp('所属',agents[s.group]?.[0]||'尚未加入')+stamp('调查进度',s.seq>9?'序章':(s.c+1)+' / 32 章')+
+ stamp('灵性',s.sp+' / 12')+stamp('污染',s.cor+' / 100')+stamp('金镑',s.coin+' 镑')+stamp('牵挂',s.bond+' 点')+
+ stamp('暴露',s.trail+' / 12')+stamp('塔罗会交易信誉',s.trust+' / 16')+
+ stamp('庇护信物',s.shield+' / 2')+stamp('已脱险',s.safe+' 次')+
+ '<h3>消化与晋升</h3>'+stamp('魔药消化',s.dig+'%')+stamp('配方线索',s.clue)+stamp('主材',s.mat+' 份')+stamp('仪式筹备',s.rite+' 份')+
+ (s.seq<=4?stamp('高阶特性',s.essence?'已找到':'未持有'):'')+
+ (path?item(path.seq[9]+'途径 · '+path.power,path.rule+'。每卷调查可用一次，'+(s.usedAt===vIndex(s)?'本卷已用。':'本卷可用。'),desc(skillCost(s)))+item(s.seq===10?'即将服用 · '+path.seq[9]:'下一阶 · '+(path.seq[s.seq-1]||'已到顶点'),requirements(s),s.seq>1&&s.seq<=9?'当前服药基准成功率 '+promotion(s)+'%':''):'')+
+ '<h3>世界往来</h3>'+stamp('时代来信',s.letters.length+' / 8')+stamp('教会通信',patrons[s.church]?.[0]||'待第 3 章选择')+stamp('追查组织',circles[s.circle]?.[0]||'待第 7 章选择')+group(action('world','世界档案'))+(path?findSheet(s.path):'')+
+ '<h3>封印物 · '+s.seals.length+' / 8</h3>'+(s.seals.length?s.seals.map(i=>item(volumes[i].seal+'　'+(s.expended.includes(i)?'已用':'可用'),relics[i][0]+' · '+relics[i][1],desc(relics[i][2]))).join(''):'<p>街巷机缘可发现封印物，休整时能够使用。</p>')+
+ (s.side.length?item('途径私案 · '+path.item,s.side.join(' → ')):'')+
+ (s.jobs?.length?item('机构委托',s.jobs.join(' → ')):'')+
+ group(action('codex','途径图鉴'),action('archive','案件档案')));
+}
+function catalog(choose=false){
+ show(choose?'改选途径':'二十二条途径','<p>'+(choose?'选中后可以先查看详情。改选不消耗金钱，但不获赠主材。':'以序列 9 的魔药名为起点，点开可查完整序列与游戏内私案。')+'</p><div class="catalog">'+paths.map((x,n)=>
+ '<button data-path="'+n+'" data-pick="'+Number(choose)+'" class="'+(s.path===n||s.offer===n&&choose?'current':'')+'"><b>'+x.seq[9]+'</b><small>→ '+x.seq[0]+'</small></button>').join('')+'</div>');
+}
+function pathInfo(n,pick){
+ const h=paths[n];
+ show(h.seq[9]+' · '+h.seq[0],item('途径私案 · '+h.item,h.episodes[0])+item('专长 · '+h.power,h.rule+'。每卷限用一次，需至少 2 灵性。',desc(add({sp:-2},effects[n])))+
+ (pick?group(action('catalogPick','返回选途径'),'<button class="gold" data-accept="'+n+'">'+(s.offer===n?'接受邀约':'选择'+h.seq[9])+'</button>'):'')+
+ '<h3>序列一览</h3>'+h.seq.map((name,i)=>stamp('序列 '+i+(i===0?'　真神':i<=2?'　天使':i<=4?'　圣者':''),name)).reverse().join('')+
+ findSheet(n)+'<p>本作单途径推进。私案与数值为同人设计，职业名称采用常用译名。</p>'+group(action(pick?'catalogPick':'codex','返回途径表')));
+}
+function help(){
+ show('玩法与取材',item('一　接过退信','你是一名普通的鲁恩居民。从廷根启程，在八卷三十二章中查明一批退信的来历。掷出身和天赋，先抽到邀约，再自由选择 22 条途径之一。')+
+ item('二　调查与推理','转盘决定机缘。每章选一次调查方式，卷末根据证词亲自推理。证词缺失可在本章休整时补查。犯错将增加污染，但仍能继续。')+
+ item('三　扮演与消化','扮演积攒消化，达到 100% 并满足章节、配方线索与材料要求时，可以尝试晋升。序列 5 起以一份筹备代表相应仪式。序列 3 起还要寻得高阶特性。配方消耗、章数与数值均为游戏简化。')+
+ item('四　失控与庇护','每卷末都要直面低语。从第二卷起，第三章污染至少 35、灵性不超过 2 或证词缺失也会遇险。牵挂代表人际联系，游戏中兼作稳定自我的锚。危机前可用金镑、灵性或庇护降低风险。只有生死命轮和特殊终局会终止人生。')+
+ item('五　专属私案','每条途径有一桩贯穿三次抉择的私案。完成主案后选择「留下自己的私案」，三次选择中占多数的倾向会决定后日谈。每卷会出现一种封印物，收藏后可在休整中启用一次。已使用的仍计入收藏。')+
+ item('六　时代与组织','每卷开篇处理时代来信，第二章可接塔罗会转委托。第 3 章选择教会，第 7 章选择追查的隐秘组织。点击顶部「世界」查进度。教会通信和调查密卷与常驻机构独立。')+
+ item('七　暴露与信誉','行动引起注意会增加暴露，生死命轮的基础风险随之提高。休整时用 3 线索重排联络地址，或者与中间人暂时断联。危机中还可以花 4 点交易信誉请求接应。')+
+ item('八　专属机缘','第 4、16、28 章会遇上途径藏品。两件增强每卷一次的专长，三件开放收藏结局。旧版进度在下一章开始扩展，已经经过的章节不补发机缘。')+
+ '<details><summary>隐藏结局的条件 · 含剧透</summary><p>全对八卷，集齐至少四件封印物，可寄出第九封信。序列 1 消化完毕、答对至少七卷、牵挂至少 14、污染不高于 42 且完成三次私案，可进入神位空缺的架空历史。只有该分支假设已备齐三份序列 1 特性和唯一性，尝试成神。</p></details>'+
+ '<h3>设定出处</h3><p>本作是《诡秘之主》背景下的同人文字游戏。调查员、退信谜案、组织支线、封印物与结局均为原创，不复述原著人物经历。</p><p><a target="_blank" rel="noopener noreferrer" href="https://h5.if.qidian.com/h5/workSet/main?albumId=131&bookId=1010868264&catelogId=69153">起点 · 作品设定集</a>　<a target="_blank" rel="noopener noreferrer" href="https://lordofthemysteries.fandom.com/zh/wiki/%E9%9D%9E%E5%87%A1%E9%80%94%E5%BE%84">途径资料</a>　<a target="_blank" rel="noopener noreferrer" href="https://c.klqsh.com/news/view/251184">序列名录对照</a></p><p><a target="_blank" rel="noopener noreferrer" href="https://moegirl.uk/诡秘之主/隐秘组织">隐秘组织</a>　<a target="_blank" rel="noopener noreferrer" href="https://lordofthemysteries.fandom.com/zh/wiki/塔罗会">塔罗会</a>　<a target="_blank" rel="noopener noreferrer" href="https://lordofthemysteries.fandom.com/zh/wiki/时间线">时代背景</a></p><p>游戏无需联网。仅打开资料链接时需要网络。</p>');
+}
+function settings(){
+ show('设置与存档',group(action('speed','轮盘 · '+(quick?'快速':'常速')),action('font','字号 · '+(large?'大字':'标准')))+
+ item('当前人生 · 第 '+s.n+' 步',rank(s)+'　'+(s.ending||'调查中'),'本浏览器自动存档，转移设备或移动文件前请先导出。')+
+ group(action('exportSave','导出存档'),action('importSave','导入存档'))+group(action('restart','重新开始'),action('help','玩法说明'))+
+ '<h3>历世结局 · '+achievements.length+'</h3>'+(achievements.length?'<div id="badges"></div>':'<p>抵达终局后，会在这里留下记录。</p>'));
+ if(achievements.length)el('badges',achievements.join('　 ·　 '));
+}
+function desk(){
+ const v=vIndex(s),path=pathOf(s),book=volumes[v];
+ let notes='';
+ if(extraTypes.has(p?.id))notes=worldDesk();
+ else if(p?.id==='solve')notes='<h3>本卷证词</h3>'+proof(v);
+ else if(p?.id==='choose')notes='<h3>最初的邀约</h3>'+item(paths[s.offer].seq[9]+' · '+paths[s.offer].item,paths[s.offer].episodes[0])+item('给调查员的信','魔药会改变你。无论走上哪一条路，都要记得，你随时可以翻开途径图鉴，认清下一步要付出的代价。');
+ else if(s.ending)notes='<h3>此生记录</h3>'+stamp('最终身份',rank(s))+stamp('经历',s.n+' 步')+stamp('破解谜案',s.pass+' / 8')+stamp('收藏封印物',s.seals.length+' / 8')+stamp('脱险次数',s.safe)+stamp('牵挂',s.bond);
+ else if(path)notes='<h3>'+rank(s)+'</h3>'+stamp('消化进度',s.dig+'%')+'<div class="meter"><i style="width:'+s.dig+'%"></i></div>'+
+ stamp('配方线索 / 主材 / 仪式',[s.clue,s.mat,s.rite].join('　/　'))+stamp('牵挂 / 庇护',s.bond+'　/　'+s.shield)+
+ item('途径私案 · '+path.item,s.side.at(-1)||path.rule)+item('当前目标',requirements(s)||'完成这份档案');
+ by('desk').innerHTML=compact('调查手记　 /　'+(s.seq>9?'序章':book.place))+notes;
+}
+function extraPanel(){
+ const id=p.id;
+ if(extraTypes.has(id))return worldPanel(id);
+ if(id==='solve')return '<details class="field-notes"><summary>查看已收集的证词</summary>'+proof(vIndex(s))+'</details>';
+ if(id==='choose')return '';
+ if(id==='prep'&&s.seq===1)return '<button class="pills" data-do="people"><b>消化 '+s.dig+'%</b>牵挂 '+s.bond+'　污染 '+s.cor+'%　›</button>';
+ if(id==='advance')return '<small>晋升成功 '+s.pct+'%　·　暂时排斥 '+(100-s.pct)+'%</small>';
+ if(id==='prep'||id==='promote'||id==='act')return '<button class="pills" data-do="people"><b>消化 '+s.dig+'%</b>线索 '+s.clue+'　主材 '+s.mat+'　仪式 '+s.rite+'　›</button>';
+ if(id==='guard')return '<small>一旦失控，本局将在这里结束。暴露 '+s.trail+'/12　信誉 '+s.trust+'</small><button class="pills" data-do="people"><b>污染 '+s.cor+'%</b>灵性 '+s.sp+'　金镑 '+s.coin+'　牵挂 '+s.bond+'　›</button>';
+ if(id==='lead'&&s.usedAt===vIndex(s))return '<small>本卷已使用「'+pathOf(s).power+'」，下卷恢复。</small>';
+ if(id==='lead'&&s.sp<2)return '<small>灵性不足 2，暂时无法使用专长。</small>';
+ return '';
+}
+function render(){
+ const v=vIndex(s),book=volumes[v],decision=!!p?.manual||!!s.ending;
+ document.body.dataset.event=p?.id||'end';document.body.classList.toggle('choosing',decision);document.body.classList.toggle('opened',s.n>0);
+ document.body.classList.toggle('danger',['guard','peril'].includes(s.step)||s.dead);
+ header();
+ if(drawing!==v){engrave(by('town'),v);drawing=v}
+ document.querySelector('.place').innerHTML=icon('pin')+(v===0?'廷根市':book.place);
+ by('map').innerHTML=volumes.map((x,i)=>'<i class="'+(i<v?'past':i===v?'here':'')+'"></i>').join('');
+ el('vol',s.ending?'终局 · '+(s.dead?'档案封存':'收件人已签收'):s.seq>9?p.type:extraTypes.has(p.id)?'卷'+numeral[v]+'　/　'+p.type:'卷'+numeral[v]+'　'+book.name+'　/　'+(p.id==='solve'?'合卷':p.id==='guard'?'失控危机':p.type));
+ el('step',s.ending?'完':s.seq>9?'Nº '+String(s.n+1).padStart(3,'0'):'第 '+pad(s.c+1)+' / 32 章');
+ el('title',s.ending||p.title);el('prompt',s.ending?s.epitaph:p.txt);
+ by('dial').hidden=decision;by('desk').hidden=!decision;by('commands').hidden=decision;
+ by('extra').innerHTML=s.ending?'<p class="summaryline">'+rank(s)+'　·　共 '+s.n+' 步　·　破案 '+s.pass+'/8</p>':extraPanel();
+ by('choices').innerHTML='';
+ if(decision){
+  desk();
+  if(s.ending)by('choices').innerHTML=group(action('log','回看人生'),action('restart','重启人生','gold'));
+  else{
+   if(p.id==='churchPick'||p.id==='circlePick'){
+    const k=p.id==='churchPick'?'church':'circle';
+    by('choices').innerHTML='<div class="contacts">'+p.items.map((x,n)=>'<button data-contact="'+k+'" data-n="'+n+'"><b>'+x.label+'</b><small>'+affiliationLabel(k,n)+'</small></button>').join('')+'</div>';
+   }else{
+   let opts=p.id==='choose'?p.items.slice(0,1):p.items;
+   by('choices').innerHTML=opts.map((x,i)=>'<button class="pick" data-opt="'+i+'"><b>'+x.label+(x.risk!==undefined?'<em class="'+(x.risk===0?'safe':'')+'">失控 '+x.risk+'%</em>':'')+'</b>'+(x.note||desc(x.dx)?'<small>'+[x.note,desc(x.dx)].filter(Boolean).join(' · ')+'</small>':'')+'</button>').join('')+
+    (p.id==='choose'?action('catalogPick','查看全部 22 条途径并改选'):'');
+   }
+  }
+ }else{
+  dial(p);
+  by('segments').innerHTML='<span></span>命运轮盘　·　'+pad(p.items.length)+' 项<span></span>';
+  by('go').querySelector('span').textContent=({settle:'收取回执',treasure:'探寻机缘',peril:'直面低语',advance:'尝试晋升',hunt:'寻找特性',birth:'转动命轮',act:'开始扮演',divine:'举行仪式'})[p.id]||'转动命轮';
+ }
+ save();
+}
+function proceed(index){
+ const step=p;
+ hist.push(commit(s,step,index));rec.log.push(index);p=s.ending?null:draw(s);
+ if(s.ending&&!achievements.includes(s.ending))achievements.push(s.ending);
+ render();window.scrollTo(0,0);
+}
+function spin(){
+ if(busy||modal.open||!p||p.manual)return;
+ const j=land(s,p),part=segments(p)[j],node=by('spinning'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ busy=true;document.body.classList.add('rolling');
+ const duration=reduce?0:quick?360:1580,turns=quick?1:4;
+ const end=(turns+1)*360-part.mid;
+ const finish=()=>{
+  dial(p,j);el('title',p.items[j].label);by('go').querySelector('span').textContent='命中 '+pct(p,p.items[j]);
+  setTimeout(()=>{busy=false;document.body.classList.remove('rolling');proceed(j)},quick?100:420);
+ };
+ if(!duration||!node.animate)return finish();
+ const a=node.animate([{transform:'rotate(0deg)'},{transform:'rotate('+end+'deg)'}],{duration,easing:'cubic-bezier(.14,.65,.15,1)',fill:'forwards'});
+ a.onfinish=finish;
+}
+function download(content,name,type='application/json'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+async function readUpload(){
+ const file=by('upload').files[0];if(!file)return;
+ by('upload').value='';
+ try{
+  if(file.size>48000)throw Error();
+  const obj=JSON.parse(await file.text());if(obj.type==='moon-1')obj.join=obj.log.length;else if(obj.type!=='moon-2')throw Error();
+  const temp=replay(obj).s;
+  if(!modal.open)return;
+  imported={seed:temp.seed,join:temp.join,log:obj.log};show('确认导入',item(rank(temp),'第 '+temp.n+' 步 · '+(temp.ending||'调查中'),'确认后会替换当前人生。')+group(action('setup','取消'),action('useSave','确认导入','gold')));
+ }catch{show('导入失败','<p>请选择本游戏导出的有效 JSON 文件。当前进度没有变化。</p>'+action('setup','返回'))}
+}
+const affiliationLabel=(k,n)=>(k==='church'?patrons:circles)[n][2];
+const actions={
+ world:()=>worldBook(),
+ wheel:spin,go:spin,archive:dossier,people:stats,hud:stats,help,log:recordLog,setup:settings,
+ odds:getOdds,codex:()=>catalog(false),catalogPick:()=>catalog(true),
+ close:()=>modal.close(),speed:()=>{quick=!quick;header();save();if(modal.open)settings()},
+ font:()=>{large=!large;header();save();settings()},
+ restart:()=>show('开始新的人生？','<p>当前进度会被覆盖，已收集的结局会保留。</p>'+group(action('close','返回'),action('exportSave','先导出'),action('renew','确认重开','gold'))),
+ renew:restart,exportSave:()=>download(JSON.stringify({type:'moon-2',...rec}),'绯月档案-第'+s.n+'步.json'),
+ importSave:()=>by('upload').click(),useSave:()=>{if(imported){install(imported);imported=null;protectSave=false;modal.close();render()}},
+ exportStory:()=>download('\uFEFF绯月档案　'+rank(s)+'　'+s.ending+'\n'+hist.map((e,i)=>'\n'+(i+1)+'　'+e.title+' · '+e.label+'\n'+[journal(e),e.fx].filter(Boolean).join('　')).join('\n')+'\n'+s.epitaph,'绯月档案-调查手记.txt','text/plain;charset=utf-8'),
+ lastPage:()=>{const h=hist.at(-1);show('上一步',item(h.title+' · '+h.label,journal(h),h.fx)+action('log','完整记录'))}
+};
+document.addEventListener('click',ev=>{
+ if(busy)return;
+ const b=ev.target.closest('button');
+ if(!b){if(ev.target===modal){
+  const r=modal.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)modal.close()
+ }return}
+ const d=b.dataset;
+ if(d.tab)return worldBook(d.tab);
+ if(d.contact)return contactInfo(d.contact,+d.n);
+ if(d.lock!=null&&['churchPick','circlePick'].includes(p?.id)){modal.close();return proceed(+d.lock)}
+ if(d.path!=null)return pathInfo(+d.path,d.pick==='1');
+ if(d.accept!=null&&p?.id==='choose'){modal.close();return proceed(p.items.findIndex(o=>o.idx===+d.accept))}
+ if(d.opt!=null&&p?.manual){
+  const j=+d.opt;if(p.id==='final')return show('确认选择',item(p.items[j].label,p.items[j].note,'这是本局最后一次抉择。')+group(action('close','返回'),'<button class="gold" data-end="'+j+'">确认</button>'));
+  return proceed(j);
+ }
+ if(d.end!=null&&p?.id==='final'){modal.close();return proceed(+d.end)}
+ actions[d.do||b.id]?.();
+});
+document.addEventListener('keydown',e=>{
+ if(!modal.open&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key===' '&&!e.target.closest('button,summary')){e.preventDefault();spin()}
+});
+by('upload').addEventListener('change',readUpload);
+document.querySelectorAll('i[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon));
+try{const opt=JSON.parse(localStorage.getItem(settingsKey)||'{}');quick=!!opt.quick;large=!!opt.large;
+ if(Array.isArray(opt.achievements))achievements=opt.achievements.filter(x=>typeof x==='string').slice(0,240)}catch{}
+let old,former;
+try{old=localStorage.getItem(savedKey);if(!old)former=localStorage.getItem(legacyKey)}catch{}
+try{const r=old||former?JSON.parse(old||former):fresh();if(former)r.join=r.log.length;install(r)}catch{protectSave=true;install(fresh())}
+render();
+
+
+})();</script>
+</body></html>
