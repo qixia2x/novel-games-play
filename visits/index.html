@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://*.supabase.co; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>访客簿 · 三卷游记</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183f3a;--pine:#145d52;--gold:#ab7021;--line:#dde6df;--muted:#526962;--paper:#fffefa}
+body{margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:#f3f5ef;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+button,select,input{color:inherit;font:inherit;background:var(--paper);border:1px solid #c8d6ce;padding:8px 14px;border-radius:9px;min-height:42px}
+button,select{cursor:pointer}
+button:disabled{cursor:default;opacity:.48}
+button:hover:enabled{border-color:var(--pine)}
+:focus-visible{outline:3px solid #cb9037;outline-offset:3px}
+body>header{background:#103e39;color:#f7f2df;border-bottom:3px solid #be9356}
+main,.top{width:min(1120px,92vw);margin:auto}
+.top,.row,.tools,.title,.filters,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.row,.title{justify-content:space-between}
+.top{padding:16px 0}
+.brand{display:flex;align-items:center;font:600 20px/1.5 STSong,SimSun,serif;letter-spacing:.12em;gap:15px}
+.brand svg{width:38px;height:38px}
+.brand small{font:14px system-ui;color:#ecce96;letter-spacing:.08em;border-left:1px solid #adc1ad88;padding-left:15px}
+.top button{background:#ffffff0e;border-color:#bfdfd47d;padding:7px 13px}
+.top button:hover:enabled{border-color:#fff}
+main{padding:32px 0}
+h1,h2,p{margin:0}
+h1{font:700 32px/1.3 STSong,"Songti SC",SimSun,serif;letter-spacing:.06em}
+h2{font-size:17px;font-weight:650}
+p,.muted{color:var(--muted);font-size:14px}
+.title p{margin-top:6px}
+.panel,.cards article{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 3px 9px #1b433408}
+#login{margin:clamp(18px,11vh,120px) auto;width:min(440px,100%);padding:36px}
+#login svg{width:100%;margin-bottom:24px;display:block}
+#login p{margin:10px 0}
+#login label{display:block;margin:24px 0 8px}
+#login input,#login button{width:100%;height:48px}
+#login button,.period button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+#login button{margin-top:16px}
+#login input{font-family:monospace}
+.notice{color:#97421d;background:#fff0d8;border-radius:10px;margin:14px 0;padding:10px 14px}
+.notice:empty{display:none}
+.period{display:flex;gap:4px;padding:4px;background:#e2eae3;border-radius:12px}
+.period button{border:0;background:none;min-height:36px;font-size:14px;padding:5px 13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.cards label{display:block;font-size:14px;color:var(--muted)}
+.cards strong{font-size:33px;font-weight:600;display:block;line-height:1.35;margin-top:5px}
+.cards article:first-child{background:var(--pine);color:#fffcf2;border-color:transparent}
+.cards article:first-child label{color:#dbefe9}
+.charts{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;margin:18px 0}
+.legend{font-size:13px;color:var(--muted)}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pine);margin-right:5px}
+.legend span+span:before{background:#d6ab62}
+#plot{height:190px;display:flex;align-items:end;justify-content:space-around;gap:2px;margin-top:18px;position:relative;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 25%)}
+#plot>div{display:flex;height:100%;flex:1;align-items:end;justify-content:center;gap:1px}
+#plot>div:hover{background:#8eac9b19}
+#plot b{width:min(44%,21px);border-radius:3px 3px 0 0;background:var(--pine);height:var(--v)}
+#plot b+b{background:#d6ab62}
+#axis{color:var(--muted);display:flex;justify-content:space-between;margin-top:6px;font-size:12px}
+#rank .row{margin-top:10px;font-size:14px;line-height:1.5}
+#rank b{font-weight:600}
+#rank i{display:block;background:#eaf0e9;height:5px;border-radius:6px;margin-top:3px}
+#rank i:after{content:'';display:block;height:100%;background:#478672;width:var(--v);border-radius:6px}
+#rank p,.empty{text-align:center;padding:36px 0}
+.records .row:last-child{margin-top:14px}
+#scope{color:var(--pine);border-color:#a9d0ba}
+table{border-collapse:collapse;width:100%;text-align:left;margin-top:14px;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px}
+th{color:var(--muted);font-weight:500;font-size:14px;background:#f2f5ed}
+td button{padding:2px 0;font:600 14px ui-monospace,monospace;min-height:32px;background:none;border:none;letter-spacing:.03em;color:var(--pine);text-decoration:underline;text-underline-offset:4px}
+td span{font-size:12px;color:var(--pine);background:#e6f1e8;padding:4px 10px;border-radius:6px}
+td span.back{color:#83531a;background:#f7ecd7}
+footer{font-size:13px;color:var(--muted);padding:16px 4px}
+@media(max-width:800px){
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .charts{grid-template-columns:1fr;gap:12px;margin:12px 0}
+  main{padding-top:22px}
+  .panel,.cards article{padding:16px}
+  .period{flex:1}
+  .period button{flex:1;padding:6px 4px;white-space:nowrap}
+  .brand small{display:none}
+  h1{font-size:28px}
+  .cards strong{font-size:27px}
+  .top{padding:12px 0}
+  .tools,.filters{gap:6px}
+  .records{padding:12px}
+  td,th{font-size:13px;padding:10px 3px;white-space:normal}
+  td button{font-size:12px;word-break:break-all;max-width:9ch;text-align:left}
+  td span{padding:3px 5px;white-space:nowrap}
+  td time{display:block}
+  .records button,.records select{font-size:13px}
+  .records button{padding:6px}
+  #login{padding:25px}
+}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#e8c887"/><circle cx="25" cy="13" r="4" fill="#e8c887"/><path d="m4 25 10-11 10 11m-7 3 10-9 9 7M10 30h20" stroke="#fff4d3" stroke-width="2" fill="none"/></svg>三卷游记<small>站长专用</small></div>
+<div class="tools" id="actions" hidden><button id="refresh">刷新</button><button id="exit">退出</button></div>
+</div></header>
+<main>
+<section id="login" class="panel">
+<svg viewBox="0 0 360 84" aria-hidden="true"><circle cx="251" cy="28" r="23" fill="#f5cb85"/><path d="m0 75 48-20 31 8 75-54 72 55 72-26 62 32v14H0" fill="#d8e8df"/><path d="m0 66 77-40 71 43 26-11 28 10 42-24 46 18 45-25 25 16v31H0" fill="#85b0a0"/><path d="M0 38Q130 93 180 74T360 55V84H0" fill="#236858"/><path d="M187 18l8 3 6-6m-37 12 7 3 6-5" stroke="#183f3a" stroke-width="2" fill="none"/></svg>
+<h1>访客簿</h1>
+<p>查看游戏站的匿名访问记录与回访情况。</p>
+<form id="unlock" method="post" autocomplete="off">
+<label for="code">站长访问码</label>
+<input id="code" type="password" autocomplete="off" required spellcheck="false" maxlength="64" placeholder="输入专属访问码">
+<button type="submit">查看统计</button>
+</form>
+<p id="loginError" role="alert" class="notice"></p>
+<p>此页不会保存访问码。闲置 15 分钟后自动退出。</p>
+</section>
+<section id="report" hidden>
+<div class="title"><div><h1>访问概览</h1><p id="updated" aria-live="polite"></p></div>
+<div class="period"><button data-days="1">今天</button><button data-days="7" aria-pressed="true">近 7 天</button><button data-days="30">近 30 天</button><button data-days="90">近 90 天</button></div></div>
+<div class="notice" role="alert" id="error"></div>
+<div class="cards"><article><label>访客数</label><strong id="browsers"></strong></article><article><label>回访访客</label><strong id="returning"></strong></article><article><label>访问次数</label><strong id="views"></strong></article><article><label>今日访问次数</label><strong id="today"></strong></article></div>
+<div class="charts">
+<section class="panel"><div class="row"><h2>访问趋势</h2><div class="legend"><span>访客</span><span>访问次数</span></div></div>
+<div id="plot" role="img" aria-label="每日访客与访问次数"></div><div id="axis"></div><p id="detail" aria-live="polite"></p></section>
+<section class="panel"><div class="row"><h2>页面排行</h2><span class="muted">按访问次数</span></div><div id="rank"></div></section>
+</div>
+<section class="panel records">
+<div class="row"><h2>访问记录</h2><div class="filters"><button id="scope" hidden></button>
+<select id="filter" aria-label="筛选页面"><option value="">全部页面</option></select></div></div>
+<table><thead><tr><th>访问时间</th><th>访客编号</th><th>访问页面</th><th>访客类型</th></tr></thead><tbody id="log"></tbody></table>
+<p class="empty" id="empty" hidden>这个范围内还没有访问记录。</p>
+<div class="row"><span id="total" class="muted"></span><div class="tools"><button id="prev">上一页</button><button id="next">下一页</button></div></div>
+</section>
+<footer>按北京时间统计，保留 90 天。只统计已同意的浏览器。同一编号间隔至少 30 分钟再访问算回访。点访客编号可查看该浏览器的记录。筛选条件适用于全页。</footer>
+</section>
+</main>
+<script>
+(()=>{
+  'use strict';
+  const config={"ref":"gozxzgltkgovlpghjbey","key":"sb_publishable_caRMDYm5Xlkck9OfR_m6aQ_IAmfLflM"};
+  const $=id=>document.getElementById(id);
+  const names={home:'游戏总入口',gu:'蛊真人',sky:'斗破苍穹',crimson:'诡秘之主',puzzle:'谜境小筑',survival:'末日七十二小时'};
+  for(const [id,name] of Object.entries(names)) $('filter').add(new Option(name,id));
+  const fmt=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const number=n=>Number(n).toLocaleString('zh-CN');
+  const el=(type,text)=>{
+    const node=document.createElement(type);
+    if(text!==undefined) node.textContent=text;
+    return node;
+  };
+  let passcode='',idle,request,tag='',skip=0,days=7;
+  function lock() {
+    clearTimeout(idle);
+    if(request) request.abort();
+    request=null;passcode='';tag='';skip=0;days=7;
+    $('login').hidden=false;$('unlock').reset();$('filter').value='';
+    $('report').hidden=$('actions').hidden=true;
+    for(const id of ['loginError','error','log','plot','rank','total','updated','axis','detail','scope','today','views','browsers','returning'])
+      $(id).replaceChildren();
+    $('unlock').querySelector('button').disabled=!config;
+  }
+  function active() {
+    if(!passcode) return;
+    clearTimeout(idle);idle=setTimeout(lock,900000);
+  }
+  for(const event of ['pointerdown','keydown','scroll']) window.addEventListener(event,active,{passive:true});
+  window.addEventListener('pagehide',lock);
+  function draw(data) {
+    const {daily,ranking,recent,views}=data;
+    $('report').hidden=$('actions').hidden=false;$('login').hidden=true;
+    $('updated').textContent='北京时间 '+fmt.format(new Date())+' 更新';
+    for(const btn of document.querySelectorAll('[data-days]')) btn.setAttribute('aria-pressed',String(+btn.dataset.days===days));
+    for(const id of ['browsers','returning','today','views']) $(id).textContent=number(data[id]);
+    const max=Math.max(1,...daily.map(d=>d.views));
+    $('plot').replaceChildren();$('axis').replaceChildren();
+    const detail=d=>{$('detail').textContent=d.day.slice(5)+'　'+number(d.browsers)+' 位访客 · '+number(d.views)+' 次访问';};
+    daily.forEach((d,i)=>{
+      const bar=el('div');
+      for(const v of [d.browsers,d.views]) {
+        const rect=el('b');
+        rect.style.setProperty('--v',v/max*100+'%');
+        bar.append(rect);
+      }
+      bar.onpointerenter=bar.onclick=()=>detail(d);
+      $('plot').append(bar);
+      if(i===0 || i===daily.length-1 || i===Math.floor(daily.length/2))
+        $('axis').append(el('span',d.day.slice(5)));
+    });
+    detail(daily.at(-1));
+    $('rank').replaceChildren();
+    for(const row of ranking){
+      const desc=el('div');desc.className='row';
+      desc.append(el('span',names[row.page]),el('b',number(row.views)));
+      const meter=el('i');
+      meter.style.setProperty('--v',100*row.views/ranking[0].views+'%');
+      $('rank').append(desc,meter);
+    }
+    if(!ranking.length) $('rank').append(el('p','暂无访问'));
+    $('log').replaceChildren();
+    for(const r of recent) {
+      const row=el('tr'),when=el('td'),who=el('td'),kind=el('td');
+      const [date,time]=fmt.format(new Date(r.stamp)).split(' ');
+      when.append(date+' ',el('time',time));
+      const visitor=el('button',r.tag.toUpperCase());
+      visitor.onclick=()=>{tag=r.tag;skip=0;load();};
+      who.append(visitor);
+      const badge=el('span',r.returning_browser?'回访':'新访');
+      if(r.returning_browser) badge.className='back';
+      kind.append(badge);
+      row.append(when,who,el('td',names[r.page]),kind);
+      $('log').append(row);
+    }
+    $('scope').hidden=!tag;
+    $('scope').textContent=tag.toUpperCase()+' ×';
+    $('total').textContent='共 '+number(views)+' 条 · 第 '+(1+skip/30)+' 页';
+    $('empty').hidden=recent.length!==0;
+    $('prev').disabled=!skip;
+    $('next').disabled=skip+30>=views;
+  }
+  async function load() {
+    if(!config || !passcode) return;
+    active();
+    if(request) request.abort();
+    const current=request=new AbortController();
+    const timeout=setTimeout(()=>current.abort(),15000);
+    $('error').textContent=$('loginError').textContent='';
+    $('unlock').querySelector('button').disabled=true;
+    $('updated').textContent='正在更新…';
+    try{
+      const resp=await fetch('https://'+config.ref+'.supabase.co/rest/v1/rpc/novel_report',{
+        method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',
+        headers:{apikey:config.key,'Content-Type':'application/json'},
+        signal:current.signal,
+        body:JSON.stringify({passcode,days,page_id:$('filter').value,browser_tag:tag,skip_rows:skip})
+      });
+      if(request!==current) return;
+      if(resp.status===403 || resp.status===401){
+        lock();$('loginError').textContent='未获授权，请检查站长访问码。';return;
+      }
+      if(!resp.ok) throw Error('request');
+      const data=await resp.json();
+      if(request===current) draw(data);
+    } catch {
+      if(request!==current) return;
+      $('updated').textContent='未更新';
+      $($('login').hidden?'error':'loginError').textContent='暂时无法读取记录，请检查连接后重试。';
+    } finally {
+      clearTimeout(timeout);
+      if(request===current) {$('unlock').querySelector('button').disabled=false;request=null;}
+    }
+  }
+  $('unlock').onsubmit=e=>{
+    e.preventDefault();
+    const input=$('code').value.trim();
+    if(!/^[0-9a-f]{64}$/.test(input)) {$('loginError').textContent='请填写完整的站长访问码。';return;}
+    passcode=input;$('code').value='';load();
+  };
+  $('refresh').onclick=()=>load();
+  $('exit').onclick=lock;
+  $('prev').onclick=()=>{skip=Math.max(0,skip-30);load();};
+  $('next').onclick=()=>{skip+=30;load();};
+  $('scope').onclick=()=>{tag='';skip=0;load();};
+  $('filter').onchange=()=>{skip=0;load();};
+  for(const btn of document.querySelectorAll('[data-days]')) btn.onclick=()=>{days=+btn.dataset.days;skip=0;load();};
+  if(!config) {
+    $('loginError').textContent='尚未连接统计数据库。';
+    $('unlock').hidden=true;
+  }
+})();
+</script>
+</body>
+</html>

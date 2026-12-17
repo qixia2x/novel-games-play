@@ -4594,5 +4594,77 @@ if(preferSolo||location.hash==='#daqian')enter(true);else library();
 
 
 })();
-</script></body>
+</script><script>(function countVisits(config,page) {
+  'use strict';
+  const {ref,key}=config;
+  if(location.origin!=='https://qixia2x.github.io' || !location.pathname.startsWith('/novel-games-play/') ||
+    window.top!==window.self || !window.crypto?.randomUUID) return;
+  const preference='novel-games:statistics-v1';
+  const blocked=navigator.globalPrivacyControl===true || navigator.doNotTrack==='1';
+  let saved;
+  try {
+    if(blocked) localStorage.removeItem(preference);
+    saved=JSON.parse(localStorage.getItem(preference)||'null');
+  } catch { return; }
+
+  const valid=()=>typeof saved?.id==='string' &&
+    /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(saved.id) && saved.until>Date.now();
+  let sent=false;
+  function send() {
+    if(sent || blocked || !valid() || document.visibilityState!=='visible') return;
+    sent=true;
+    fetch('https://'+ref+'.supabase.co/rest/v1/rpc/novel_log',{
+      method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true,
+      headers:{apikey:key,'Content-Type':'application/json'},
+      body:JSON.stringify({browser_id:saved.id,page_id:page})
+    }).catch(()=>{}); // No game action depends on analytics being available.
+  }
+
+  let panel;
+  function settings() {
+    if(panel) return;
+    panel=document.createElement('aside');
+    panel.setAttribute('aria-label','匿名访问统计设置');
+    const root=panel.attachShadow({mode:'open'});
+    root.innerHTML='<style>'+
+      ':host{all:initial;position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);'+
+      'width:min(92vw,560px);z-index:10010;font:14px/1.6 system-ui,sans-serif;color:#fff8ea}'+
+      'section{padding:13px 17px;border-radius:15px;border:1px solid #c4ae7b;background:#132a2efc;box-shadow:0 6px 28px #02161e40}'+
+      'b{color:#f4d199;font-size:15px}p{margin:3px 0 10px}div{display:flex;justify-content:flex-end;gap:10px}'+
+      'button{cursor:pointer;border:1px solid #9caeaa;background:transparent;color:white;font:inherit;padding:7px 15px;border-radius:8px}'+
+      'button+button{background:#f6dcad;color:#173032;border-color:#f6dcad;font-weight:bold}</style>'+
+      '<section><b>允许匿名访问统计吗？</b>'+
+      '<p>仅站长可查看。我们会用随机编号识别回访，在 Supabase 保存页面和访问时间 90 天。可在总入口底部关闭，不影响游戏或存档。</p>'+
+      '<div><button>不统计</button><button>允许统计</button></div></section>';
+    const choose=allow=>{
+      saved=allow?(valid()?saved:{id:crypto.randomUUID(),until:Date.now()+90*86400000}):{off:true};
+      panel.remove();panel=null;
+      try {localStorage.setItem(preference,JSON.stringify(saved));} catch {saved=null;return;}
+      send();
+    };
+    root.querySelector('button').onclick=()=>choose(false);
+    root.querySelector('button+button').onclick=()=>choose(true);
+    document.body.append(panel);
+  }
+  if(page==='home') {
+    const button=document.createElement('button');
+    button.type='button';button.textContent=blocked?'浏览器已限制统计':'匿名统计设置';
+    button.style.cssText='display:block;margin:10px auto 0;font:inherit;color:#e3be82;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px';
+    button.disabled=blocked;
+    button.onclick=settings;
+    document.querySelector('footer')?.append(button);
+  }
+  if(blocked) return;
+  window.addEventListener('storage',e=>{
+    if(e.key!==null && e.key!==preference) return;
+    try {saved=JSON.parse(localStorage.getItem(preference)||'null');} catch {saved=null;}
+    panel?.remove();panel=null;
+  });
+  if(saved?.off) return;
+  if(!valid()) {settings();return;}
+  document.addEventListener('visibilitychange',send);
+  send();
+}
+)({"ref":"gozxzgltkgovlpghjbey","key":"sb_publishable_caRMDYm5Xlkck9OfR_m6aQ_IAmfLflM"},"sky")</script>
+</body>
 </html>
