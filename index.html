@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d171b">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
-<title>三卷游记 · 人生轮盘</title>
+<title>三卷游记 · 人生轮盘与谜境小筑</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;align-items:center;background:radial-gradient(ellipse at top,#20363b,transparent 64%),#0c151a;color:#fff3d8;font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}
@@ -23,7 +23,7 @@ a:focus-visible{outline:3px solid white;outline-offset:5px}
 a:after{content:"";position:absolute;inset:6px;border:1px solid #fff7db1f;border-radius:9px;pointer-events:none}
 a:nth-child(1){--rim:#618879;--sky:#24524e;--low:#112d2b;--accent:#b4e6cf}
 a:nth-child(2){--rim:#ab6942;--sky:#773520;--low:#321b18;--accent:#ffd08a}
-a:nth-child(3){--rim:#916b87;--sky:#482b4e;--low:#201d36;--accent:#ffb6bd}
+nav a:nth-child(3){--rim:#916b87;--sky:#482b4e;--low:#201d36;--accent:#ffb6bd}
 .art{width:100%;display:block;aspect-ratio:16/10;color:var(--accent)}
 .mark{position:absolute;top:19px;left:23px;letter-spacing:.14em;color:var(--accent);font-size:14px}
 .copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:4px 27px 23px}
@@ -33,6 +33,12 @@ p{margin:14px 0 26px;color:#eee8d8;font-size:16px;flex:1}
 .enter{display:flex;align-items:center;width:100%;justify-content:space-between;color:var(--accent);border-top:1px solid var(--rim);padding-top:14px;letter-spacing:.06em;font-weight:600}
 .enter b{font:24px/1 Georgia}
 footer{color:#b6c7c9;font-size:15px;margin:26px auto 0}
+.puzzles{--rim:#879f82;--sky:#31574d;--low:#1c3635;--accent:#ffe0a1;
+  display:flex;flex-direction:row;align-items:center;gap:24px;padding:18px 28px;margin-top:22px}
+.puzzles svg{width:96px;color:var(--accent);flex:none}
+.puzzles h2{font-size:28px}
+.puzzles p{margin:0;text-align:center;text-wrap:balance}
+.puzzles .enter{width:auto;gap:18px;padding:0;border:0}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){a:hover{transform:translateY(-5px);border-color:var(--accent)}}
 @media(max-width:790px){
  main{max-width:530px;padding:28px 0}nav{grid-template-columns:1fr;gap:14px}h1{margin-bottom:22px}
@@ -43,6 +49,10 @@ footer{color:#b6c7c9;font-size:15px;margin:26px auto 0}
  .subtitle{font-size:15px}p{font-size:15px;line-height:1.55;margin:6px 0 10px}
  .enter{font-size:15px;padding-top:6px}
  footer{font-size:14px;text-wrap:balance;margin-top:20px}
+ .puzzles{margin-top:14px;display:grid;grid-template-columns:34% minmax(0,1fr);padding:16px 18px 16px 0;gap:0 8px}
+ .puzzles svg{grid-row:1/4;justify-self:center;width:83%}
+ .puzzles p{text-align:left;margin:6px 0 10px;text-wrap:wrap}
+ .puzzles .enter{border-top:1px solid var(--rim);padding-top:6px}
 }
 </style>
 </head>
@@ -84,6 +94,19 @@ footer{color:#b6c7c9;font-size:15px;margin:26px auto 0}
 </svg>
 <div class="copy"><h2>诡秘之主</h2><span class="subtitle">绯月档案</span><p>循着退信追查旧案，在非凡途径与秘密结社间做出选择。</p><span class="enter">翻开档案<b>→</b></span></div></a>
 </nav>
+<a class="puzzles" href="./puzzle/">
+<svg viewBox="0 0 100 78" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+<g transform="rotate(-7 50 39)">
+<rect x="17" y="6" width="66" height="66" rx="5" fill="#1e403b"/>
+<path d="M39 6v66M61 6v66M17 28h66M17 50h66"/>
+<path d="M40 29h20v20H40Z" fill="#ffe0a1" stroke="none"/>
+<g stroke="none" fill="currentColor" font-family="Georgia,serif" font-size="17" text-anchor="middle">
+<text x="28" y="23">1</text><text x="72" y="23">3</text><text x="50" y="45" fill="#1e403b">5</text>
+<text x="28" y="67">7</text><text x="72" y="67">9</text></g></g>
+</svg>
+<div><h2>谜境小筑</h2><span class="subtitle">逻辑解谜合集</span></div>
+<p>数独、数织、密锁、花灯、引泉、证词，六种玩法共 144 关。</p>
+<span class="enter">进入小筑<b>→</b></span></a>
 <footer>游戏进度保存在当前浏览器。换设备或清除网站数据前，请留意存档。</footer>
 </main>
 </body>
