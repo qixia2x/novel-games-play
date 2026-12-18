@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#131719">
 <link rel="icon" href="data:,">
-<title>末日七十二小时 · 60 秒家庭搜救</title>
+<title>末日七十二小时 · 三天备灾与 60 秒家庭搜救</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#111517;--box:#202628;--rim:#3b4344;--muted:#abb3b2;--amber:#ffbd51;--mint:#81e7bd;--cream:#f3f0e5;font:16px/1.5 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;color:var(--cream);background:#111517}
 body{margin:0;min-height:100svh;background:linear-gradient(90deg,#fff2c303 1px,transparent 1px) 0 0/38px 38px,linear-gradient(#fff2c303 1px,transparent 1px) 0 0/38px 38px,radial-gradient(ellipse at 40% 25%,#292c2b,transparent 72%),var(--bg)}
 button{font:inherit;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;background:none;cursor:pointer;border:none;touch-action:manipulation;transition:filter .15s,background-color .15s,border-color .15s}
+button{-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default;opacity:.52}
 button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 button:not(:disabled):active{filter:brightness(.84)}
@@ -221,7 +222,7 @@ dialog::backdrop{background:#050709c9;backdrop-filter:blur(4px)}
   .scavenge,.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .hud{display:contents}
   #timer,.field,.broadcast,.hud .vault,#main-action{grid-column:1/-1}
-  #timer{grid-row:1;display:flex;justify-content:space-between;gap:10px;padding:3px 4px}
+  #timer{grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 4px}
   .timer-label{width:auto;white-space:nowrap;font-size:14px}
   .timer-label i{display:none}
   #digits{height:36px;gap:4px}#digits b{width:6px;margin:0}
@@ -335,6 +336,102 @@ dialog::backdrop{background:#050709c9;backdrop-filter:blur(4px)}
   .rush .slot .sprite{width:28px;height:28px}
   .rush .hud h3{font-size:12px}
 }
+/* 采购用游戏内的小时数，进入住宅搜救后再切换到分秒。 */
+.ready #digits strong{font-size:21px;align-self:end;letter-spacing:.08em;margin-left:5px}
+.departures{font-size:14px;line-height:1;color:var(--cream);letter-spacing:.07em}
+#map.night:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#18176652,#2c356a29 55%,#110b4b66);mix-blend-mode:multiply}
+.timetable,.timetable>div>div,.tally,.outlook>div,.outlook span,.shop-guide{display:flex;align-items:center}
+.timetable{gap:10px;margin-top:4px}
+.timetable>div{flex:1;text-align:center;min-width:0}
+.timetable>div>div{gap:3px;margin-top:4px}
+.timetable span{display:grid;place-items:center;flex:1;background:#141919;border:1px solid #3f4849;border-radius:4px;height:37px;color:#879498}
+.timetable .ico{font-size:13px}
+.timetable .now{border-color:#ca9644;color:var(--amber);background:#463a24}
+.timetable .filled{background:#1c332b;border-color:#456857}
+.timetable .sprite{font-size:28px}
+.ready button[data-action="shop"]{padding:0 15px;letter-spacing:.02em}
+.ready button[data-action="shop"] b{margin-left:auto;font:700 16px Consolas,monospace;white-space:nowrap}
+.ready button[data-action="shop"] .ico:first-child{fill:none}
+.ready button[data-action="start"] .ico{fill:currentColor;width:17px}
+#main-action button[data-action="home"]{letter-spacing:0;font-size:16px;gap:6px}
+#main-action button[data-action="home"] .ico{fill:none}
+#estimate{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.primary.late{background:#ff865e;border-color:#ffbd91;box-shadow:inset 0 -3px #cb5030}
+.pickup[data-step]:after{content:attr(data-step);position:absolute;right:1%;top:0;background:#8effcc;color:#0f2a20;border:1.5px solid #113321;border-radius:50%;box-shadow:0 2px 3px #1b140a99;font:bold clamp(11px,2cqw,18px)/1.45 Arial;width:1.45em}
+.pickup[data-step] .sprite{filter:drop-shadow(0 0 3px #4affe0) drop-shadow(1px 1px 0 #fff)}
+#auto-return{display:block;color:var(--muted);font-size:13px;min-height:29px;margin:3px 0 -5px;width:100%;border:1px solid var(--rim);border-radius:4px}
+#auto-return[aria-pressed=true]{background:#213830;color:var(--mint);border-color:#38574e}
+.bulletin{background:#312e24;color:#e8dbc3;border-left:3px solid var(--amber);padding:10px 13px;font-size:15px}
+.bulletin b,.shop-guide button,.tally b{color:var(--amber)}
+.shop-guide{font-size:14px;justify-content:space-between;min-height:46px;color:var(--muted);gap:5px}
+.shop-guide button{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:40px;white-space:nowrap}
+.store .catalog{max-height:min(415px,calc(90svh - 363px));min-height:100px}
+.tally{gap:8px;justify-content:space-between;font-size:14px;margin:12px 0;padding:11px 8px;background:#171e20;border-radius:5px}
+.tally b{font-size:17px}
+.household .outlook{margin:12px 18px 0}
+.outlook{background:#161d1f;border-radius:5px;padding:9px 10px;color:#e5e7e0;font-size:14px}
+.outlook>div{gap:10px;flex-wrap:wrap}
+.outlook b{font-weight:500;color:#c7cdcd;margin-right:auto}
+.outlook span{gap:3px;font-variant-numeric:tabular-nums}
+.outlook .sprite{font-size:23px}
+.outlook .ico{color:#ffcd78}
+.outlook strong{display:block;color:#ff9b7a;margin-top:3px;font-size:13px}
+.choices .outlook{margin-top:7px;padding:5px 7px;font-size:13px}
+.member.critical{box-shadow:inset 3px 0 #fe8769}
+.stats b{flex:1}
+.gauge{display:block;margin-top:6px;height:4px;background:linear-gradient(90deg,var(--mint) var(--value),#414b4b var(--value))}
+.stats b+b .gauge{background:linear-gradient(90deg,var(--amber) var(--value),#414b4b var(--value));mask:repeating-linear-gradient(to right,black 0 calc(16.6667% - 3px),transparent 0 16.6667%)}
+@media(max-width:1130px),(max-height:845px){
+  .ready #timer{gap:8px}
+  .timetable{gap:6px}
+  .timetable span{height:32px}
+  .rush #pack .slot{height:39px}
+  .rush #pack .sprite{max-width:36px;max-height:36px}
+}
+@media(max-width:860px){
+  .ready #digits strong{font-size:15px;margin-left:2px}
+  .departures{font-size:13px;letter-spacing:0}
+  .ready .timer-label{letter-spacing:0}
+  .ready #main-action{flex-direction:row}
+  .ready #main-action button[data-action="start"]{order:1}
+  .ready #main-action button[data-action="shop"]{order:0}
+  .timetable span{height:35px}
+  .ready .timetable>div>div{gap:2px}
+  .timetable .sprite{font-size:25px}
+}
+@media(max-width:580px){
+  .timetable{gap:4px}
+  .timetable span{height:27px;min-width:0}
+  .timetable .sprite{font-size:min(5.1vw,25px)}
+  .timetable .ico{font-size:11px}
+  .timetable small{font-size:11px}
+  .ready #main-action button,.rush #main-action button[data-action="home"]{font-size:14px;padding:0 5px;gap:4px;letter-spacing:0}
+  #main-action .primary .ico{width:16px}
+  .ready #main-action button[data-action="shop"] b{font-size:13px;margin:0}
+  #main-action .primary b{font-size:12px}
+  .household .outlook{margin:6px 6px 0}
+  .outlook{padding:6px;font-size:13px}
+  .outlook>div{gap:6px}
+  .outlook .sprite{font-size:20px}
+  .shop-guide,.shop-guide button{font-size:12px}
+  .bulletin{font-size:14px}
+  .store .catalog{max-height:min(42svh,calc(90svh - 324px))}
+}
+@media(max-width:375px){
+  #main-action button[data-action="home"] .ico{display:none}
+  .ready .timer-label .ico{display:none}
+  .ready #digits{height:30px}
+  .ready #main-action button[data-action="shop"] b{display:block}
+  .ready #main-action button[data-action="shop"] .ico{display:none}
+  .shop-guide{flex-wrap:wrap;gap:0}
+  .tally{font-size:12px}
+  .outlook>div{gap:4px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  #main-action button[data-action="home"]{font-size:13px;gap:5px}
+  #auto-return{min-height:23px;margin-bottom:1px;font-size:12px}
+  .rush #pack .slot{height:28px}
+}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
 
 </style>
@@ -394,6 +491,17 @@ const Supplies = (() => {
     ['永夜降临','正午的太阳正在变暗。全城路灯同时亮起。','太阳能停用。每夜需要手电、1 电或 1 燃料，否则全员失去 8 生命。','黑暗中的货架','过道的尽头有双眼睛一闪而过。货架上还有罐头。','light',{food:9}],
     ['外星入侵','三道青色亮光悬在城市上空，所有频道都出现了杂音。','每三夜无人机扫描。有电会遭到 30 点打击，断电或值守可避开。','坠落的光球','金属外壳不断变换颜色。收音机里传出与它同步的节拍。','radio',{power:4,signal:1}],
     ['诡异复苏','电话又响了。这一次，听筒里的人用你的声音叫你开门。','每个奇数夜都有敲门声。用收音机辨别、值守或失去 14 生命。','多出来的楼层','向下的台阶出现了熟悉的门牌。屋里有人把食物推出来。','radio',{water:5,food:5}]
+  ];
+  // 第一份通报保留在 disasters；后两份逐步透露可用装备，直至关门才公布灾种。
+  const bulletins=[
+    ['医院把候诊椅堆在了门后。五金店的木板快卖光了。','街口一有响动，人群就扑向卷帘门。外出带上防护面罩。'],
+    ['桥面整夜结冰，供暖站的油罐车还堵在城外。','室内水杯也冻裂了。防寒服能省下每晚的取暖燃料。'],
+    ['商店把冰柜都搬进了地下室。瓶装水开始限购。','屋顶晒得发烫。用太阳能板给风机供电，可以少喝一半水。'],
+    ['工业区的灰落到了窗台上。清扫车司机都换上了面罩。','监测站每三天会发一次警报。留电给过滤器，外出戴好面罩。'],
+    ['河水漫过了沿街台阶。地下车库开始给水泵接备用电源。','堤坝只剩最后一道闸。给排水泵备电，或者轮流看守进水口。'],
+    ['街灯亮了整整一天，屋顶的太阳能板没充进一格电。','日出时间已过，天还是黑的。找一支手电，夜里就不用烧油了。'],
+    ['光束只在有电的街区停留。邻居纷纷拉下电闸。','第三次扫描快来了。电量用不完就安排值守，别让灯光暴露位置。'],
+    ['门外有人一遍遍叫你的名字。电台里却说走廊空无一人。','录音里每隔一夜就多出一阵敲门声。留一台收音机核对声音。']
   ];
   // 选项内容、即时变化、需要持有但不消耗的物品。负数为开销。
   const stories=[
@@ -455,7 +563,7 @@ const Supplies = (() => {
   const knock=['第十七夜的敲门声','一位受伤的母亲抱着孩子，恳求你让他们进门。门外还有谁？',
     ['接纳母子，安顿在隔间',{guests:1,signal:2}],['提供水和食物',{water:-2,food:-2,signal:1}],
     ['先从门镜观察',{watch:1}],['拒绝开门',{}]];
-  return {family,items,disasters,stories,followups,knock};
+  return {family,items,disasters,bulletins,stories,followups,knock};
 })();
 if(typeof module!=='undefined')module.exports=Supplies;
 
@@ -469,7 +577,7 @@ const House = (() => {
     [460,291,540,343], [998,291,1078,343], [460,759,550,812], [985,759,1070,812],
     [241,470,305,759], [725,469,808,565], [1246,469,1302,732]
   ];
-  const hatch = {x:768,y:830};
+  const hatch = {x:768,y:830},radius=90,speed=.233;
   const positions = [
     [165,320,'water'], [322,320,'food'], [425,445,'food'], [195,455,2],
     [611,366,'radio'], [786,340,'water'], [939,424,'food'],
@@ -534,9 +642,19 @@ const House = (() => {
     for(let i=finish;i>=0;i=prev[i])path.unshift(nodes[i]);
     return path;
   }
+  // 与实际寻路共享门洞、步速和卸货半径，估算跑到入口而非正中心的时间。
+  function homeTime(p) {
+    const path=route(p,hatch);
+    let length=0;
+    for(const next of path){
+      length+=distance(p,next);
+      p=next;
+    }
+    return Math.max(0,length-radius)/speed;
+  }
   function walk(s,ms,dx,dy) {
     const p=s.hero;
-    let range=ms*.233;
+    let range=ms*speed;
     if(dx||dy) {
       s.path=[];s.target=null;
       const scale=range/Math.hypot(dx,dy);
@@ -551,21 +669,21 @@ const House = (() => {
       Object.assign(p,dest);s.path.shift();range-=d;
     }
   }
-  return {positions,inside,hatch,route,walk,distance,visible,person,size,used,home:s=>distance(s.hero,hatch)<=90};
+  return {positions,inside,hatch,route,walk,distance,visible,person,size,used,homeTime,home:s=>distance(s.hero,hatch)<=radius};
 })();
 if(typeof module!=='undefined')module.exports=House;
 
 'use strict';
 const Survival = ((map,data)=>{
   const {family,items,disasters,stories,knock}=data;
-  const RUSH=60000, DAYS=30, COST=10000;
+  const RUSH=60000, DAYS=30, COST=10000, HOURS=72, TRIP=12, SLOTS=HOURS/TRIP;
   function create(rand=Math.random) {
     const pool=stories.map((_,i)=>i);
     for(let i=pool.length-1;i>0;i--){
       const j=Math.floor(rand()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];
     }
     const deck=Array.from({length:DAYS},(_,i)=>i===16?'knock':[3,10,24].includes(i+1)?'local':pool.pop());
-    const s={version:1,phase:'ready',ms:RUSH,hero:{x:768,y:660},bag:[],path:[],target:null,
+    const s={version:1,phase:'ready',ms:RUSH,hero:{x:768,y:660},bag:[],path:[],target:null,queue:[],autoReturn:true,
       loot:map.positions.map(([x,y,kind],id)=>({x,y,kind,id})),saved:[],orders:[],
       stock:Object.fromEntries(Object.keys(items).map(k=>[k,0])),type:Math.floor(rand()*disasters.length),
       deck,day:0,wall:100,signal:0,people:[],built:[],guests:0,log:[],trips:0,done:false,watched:false};
@@ -578,6 +696,11 @@ const Survival = ((map,data)=>{
     return s;
   }
   const cash=s=>COST-s.orders.reduce((n,k)=>n+items[k][2]*items[k][3],0);
+  function preparation(s){
+    const trips=s.orders.length,hours=HOURS-trips*TRIP,day=Math.min(3,1+Math.floor(trips/2));
+    const reports=[disasters[s.type][1],...data.bulletins[s.type]];
+    return {hours,day,remaining:SLOTS-trips,report:reports[day-1],period:trips%2?'夜晚':'白天'};
+  }
   const capacity=s=>s.stock.bag?5:4;
   const alive=s=>s.people.filter(p=>p.hp>0);
   const has=(s,id)=>alive(s).some(p=>p.id===id);
@@ -587,7 +710,7 @@ const Survival = ((map,data)=>{
     const obj=items[k];
     if(s.phase!=='ready'||!obj?.[3])return false;
     if(add){
-      if(s.orders.length>=6||cash(s)<obj[2]*obj[3]||s.orders.includes(k))return false;
+      if(s.orders.length>=SLOTS||cash(s)<obj[2]*obj[3]||s.orders.includes(k))return false;
       s.orders.push(k);s.stock[k]+=obj[3];
     }else{
       if(!s.orders.includes(k))return false;
@@ -600,14 +723,41 @@ const Survival = ((map,data)=>{
   }
   function aim(s,dest,id=null) {
     if(s.phase!=='rush')return;
-    s.path=map.route(s.hero,dest);s.target=id;
+    s.path=map.route(s.hero,dest);s.target=id;s.queue=[];
+  }
+  const itinerary=s=>s.target==null?[]:[s.target,...(s.queue||[])];
+  function follow(s,ids){
+    const [id,...rest]=ids.filter(n=>s.loot.some(p=>p.id===n));
+    const next=s.loot.find(p=>p.id===id);
+    s.target=next?.id??null;
+    s.path=next?map.route(s.hero,next):[];
+    s.queue=rest;
+  }
+  function schedule(s,id){
+    if(s.phase!=='rush'||!s.loot.some(p=>p.id===id))return;
+    const ids=itinerary(s);
+    if(ids.includes(id)){
+      follow(s,ids.filter(n=>n!==id));
+      return '已取消这个目标';
+    }
+    const planned=s.loot.filter(p=>ids.includes(p.id)||p.id===id);
+    if(map.used(s)+planned.reduce((n,p)=>n+map.size(p),0)>capacity(s))
+      return '这趟装不下了，点已选目标可以取消';
+    if(ids.length)s.queue=[...ids.slice(1),id];
+    else aim(s,s.loot.find(p=>p.id===id),id);
   }
   function pickup(s,id) {
     const item=s.loot.find(i=>i.id===id);
     if(s.phase!=='rush'||!item||map.distance(item,s.hero)>88||!map.visible(item,s.hero))return;
     if(map.size(item)+map.used(s)>capacity(s))return '背包空间不足，先回避难所卸下物资';
     s.bag.push(item);s.loot.splice(s.loot.indexOf(item),1);
-    return map.person(item)?'带上了'+family[item.kind].role:items[item.kind][0]+' ×'+items[item.kind][4];
+    const msg=map.person(item)?'带上了'+family[item.kind].role:items[item.kind][0]+' ×'+items[item.kind][4];
+    if(s.autoReturn&&map.used(s)===capacity(s)){
+      aim(s,map.hatch);
+      return msg+' · 满载，正在回舱';
+    }
+    if(itinerary(s).includes(id))follow(s,itinerary(s).filter(n=>n!==id));
+    return msg;
   }
   function unload(s) {
     if(!map.home(s)||!s.bag.length)return;
@@ -615,19 +765,23 @@ const Survival = ((map,data)=>{
       if(map.person(p))s.saved.push(p.kind);
       else s.stock[p.kind]+=items[p.kind][4];
     }
-    const count=s.bag.length;
+    const rescued=s.bag.filter(map.person).map(p=>family[p.kind].role);
+    const batches=s.bag.length-rescued.length;
     s.bag=[];s.trips++;
-    return '已送达避难所 · '+count+' 件';
+    return [rescued.length?rescued.join('、')+'已入舱':'',batches?batches+' 批物资已入库':''].filter(Boolean).join(' · ');
   }
   function tick(s,ms,dx=0,dy=0) {
     if(s.phase!=='rush')return;
     let left=Math.min(ms,s.ms),message;
+    if(dx||dy)s.queue=[];
     s.ms=Math.max(0,s.ms-ms);
     while(left>0) {
       const step=Math.min(left,32);
       map.walk(s,step,dx,dy);left-=step;
       if(!s.path.length&&s.target!==null) {
-        message=pickup(s,s.target);s.target=null;
+        const id=s.target;
+        message=pickup(s,id);
+        if(s.target===id)follow(s,[]);
       }
       message=unload(s)||message;
     }
@@ -641,11 +795,13 @@ const Survival = ((map,data)=>{
     if(s.phase!=='rush'||(!map.home(s)&&s.ms>0))return false;
     unload(s);
     if(map.home(s))s.saved.unshift(0);
-    s.path=[];s.target=null;
+    s.path=[];s.target=null;s.queue=[];
     s.lost=s.bag.length;s.bag=[];
+    s.recovered=map.positions.length-s.loot.length-s.lost-s.saved.filter(id=>id!==0).length;
     s.people=s.saved.sort().map(id=>({id,hp:100,water:2,food:3,auto:true}));
     if(!s.people.length){end(s,'舱门关闭时，避难所里空无一人。最后几秒记得返回绿色入口。');return true;}
     s.phase='base';s.day=1;
+    s.log.push('灾前 '+HOURS+' 小时　'+(s.orders.length?'采购了'+s.orders.map(k=>items[k][0]).join('、'):'没有采购')+'。搜救往返 '+s.trips+' 趟，搬回 '+s.recovered+' 批物资。');
     record(s,'警报响起。'+s.saved.map(id=>family[id].name).join('、')+'躲进了地下。');
     dawn(s);return true;
   }
@@ -788,20 +944,39 @@ const Survival = ((map,data)=>{
       if(!fed.every(Boolean)){s.guests=0;record(s,'食物或水不够，母子俩投奔了别处。');}
     }
   }
-  function commit(s,index,id,rand=Math.random) {
-    if(s.phase!=='base'||!s.done)return false;
-    const act=actions(s)[index],traveler=alive(s).find(p=>p.id===id);
-    if(!act?.ok||(act.trip&&!traveler))return false;
+  function perform(s,act,traveler,rand){
     if(act.build)s.built.push(act.build);
     if(act.trip){
       let hit=rand()<(s.stock.light ? .1 : .3)?15:0;
       if((s.type===3||s.type===0)&&!s.stock.mask)hit+=12;
-      if(hit)record(s,family[id].name+'外出受伤，生命 −'+hit+'。');
+      if(hit)record(s,family[traveler.id].name+'外出受伤，生命 −'+hit+'。');
       damage(s,traveler,hit);
     }
     apply(s,act.effect);
     record(s,act.label+'。'+describe(act.effect));
     night(s,act.guard);
+  }
+  // 预报和实际结算共用一套规则。只模拟确定的损耗，不替真实外出抽取伤害。
+  function forecast(s,act,id){
+    const copy={...s,people:s.people.map(p=>({...p})),stock:{...s.stock},built:[...s.built],log:[]};
+    if(act)perform(copy,act,copy.people.find(p=>p.id===id),()=>1);
+    else night(copy,false);
+    const warnings=[];
+    if(!copy.wall)warnings.push('结构将归零');
+    if(s.guests&&!copy.guests)warnings.push('母子将离开');
+    const loss=s.people.map((p,i)=>p.hp-copy.people[i].hp);
+    if(loss[0]>0&&loss.every((v,i)=>v===loss[0]&&copy.people[i].hp))
+      warnings.push('全员生命 −'+loss[0]);
+    else loss.forEach((n,i)=>{
+      if(n>0)warnings.push(family[s.people[i].id].name+(copy.people[i].hp?' −'+n+' 生命':'将离世'));
+    });
+    return {wall:copy.wall,stock:copy.stock,warnings};
+  }
+  function commit(s,index,id,rand=Math.random) {
+    if(s.phase!=='base'||!s.done)return false;
+    const act=actions(s)[index],traveler=alive(s).find(p=>p.id===id);
+    if(!act?.ok||(act.trip&&!traveler))return false;
+    perform(s,act,traveler,rand);
     if(check(s))return true;
     s.nights=s.day;
     if(s.signal>=6&&s.day>=12)end(s,'救援车队收到了你们的坐标。舱门外，熟悉的呼号终于响起。',true);
@@ -813,8 +988,12 @@ const Survival = ((map,data)=>{
     if(s.phase!=='base'||!s.stock.generator||!s.stock.fuel)return false;
     s.stock.fuel--;s.stock.power+=4;record(s,'启动发电机，1 份燃料转为 4 电力。');return true;
   }
-  return {RUSH,DAYS,COST,create,cash,capacity,order,start,aim,tick,pickup,enter,event,describe,
-    alive,has,pay,feed,decide,actions,commit,generate};
+  function discharge(s) {
+    if(s.phase!=='base'||s.type!==6||!s.stock.power)return false;
+    s.stock.power=0;record(s,'断开电源，放空储电，避开无人机扫描。');return true;
+  }
+  return {RUSH,DAYS,COST,HOURS,TRIP,SLOTS,preparation,create,cash,capacity,order,start,aim,schedule,itinerary,tick,pickup,enter,event,describe,
+    alive,has,pay,feed,decide,actions,forecast,commit,generate,discharge};
 })(typeof module!=='undefined'?require('./house.js'):House,typeof module!=='undefined'?require('./data.js'):Supplies);
 if(typeof module!=='undefined')module.exports=Survival;
 
@@ -833,6 +1012,8 @@ try {
   }
 } catch { $('warning').hidden=false; }
 s ||= G.create();
+s.queue??=[];
+s.autoReturn??=true;
 function save(){
   try { localStorage.setItem(key,JSON.stringify({run:s,muted,best,wins})); }
   catch { $('warning').hidden=false; }
@@ -850,6 +1031,8 @@ function tone(freq=550,duration=.09,final=freq*.75) {
   } catch { /* 音频不可用时保留所有视觉提示。 */ }
 }
 const paths={
+  sun:'M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5',
+  moon:'M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z',
   book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
   sound:'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 4Q27 12 19 20',
   mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M16 15L22 9',
@@ -909,7 +1092,19 @@ function digit(n){
   const lit=['012345','12','01643','01623','5612','05623','056234','012','0123456','012356'][n];
   return `<svg viewBox="0 0 39 70" aria-hidden="true">${bars.map((d,i)=>`<path opacity="${lit.includes(i)?1:.074}" d="${d}"/>`).join('')}</svg>`;
 }
-let lastTick;
+let lastTick,lastEstimate;
+function prepClock(){
+  const prep=G.preparation(s);
+  return `<div class="timer-label"><i></i>${icon('clock')}距灾难爆发<i></i></div>
+    <div id="digits" aria-label="剩余 ${prep.hours} 小时">${Array.from(String(prep.hours).padStart(2,'0'),digit).join('')}<strong>小时</strong></div>
+    <div class="departures">${prep.remaining?'还可出门 '+prep.remaining+' 趟':'备灾结束'}</div>`;
+}
+function timetable(){
+  return `<div class="timetable">${[0,1,2].map(d=>`<div><small>第 ${d+1} 天</small><div>${[d*2,d*2+1].map(i=>{
+    const item=s.orders[i],when=i%2?'夜晚':'白天';
+    return `<span class="${item?'filled':i===s.orders.length?'now':''}" title="第 ${d+1} 天${when} · ${item?items[item][0]:'可采购'}">${item?obj(item):icon(i%2?'moon':'sun')}</span>`;
+  }).join('')}</div></div>`).join('')}</div>`;
+}
 function clock(){
   const t=Math.ceil(s.ms/1000);
   if(lastTick===t)return;
@@ -919,12 +1114,7 @@ function clock(){
   $('digits').setAttribute('aria-label',num);
   $('timer').classList.toggle('danger',t<=10);
   $('map').classList.toggle('urgent',t<=10);
-  if(t<=10){
-    const msg=H.home(s)?'已到入口，留在舱口即可避难':'警报即将结束，快回绿色舱门！';
-    game.querySelector('.objective').textContent=msg;
-    game.querySelector('.controls small').textContent=msg;
-  }
-  $('barfill').style.width=t/60*100+'%';
+  $('barfill').style.width=s.ms/G.RUSH*100+'%';
   if(t<=10&&t>0)tone(800);
 }
 function familyRow(){
@@ -942,21 +1132,33 @@ function backpack(){
   return cells.join('')+'<div class="slot free"></div>'.repeat(G.capacity(s)-H.used(s));
 }
 function meters() {
-  $('family').innerHTML=familyRow();$('safe').textContent=s.saved.length+' / 4';
-  $('pack').innerHTML=backpack();$('count').textContent=H.used(s)+' / '+G.capacity(s);
+  $('family').innerHTML=familyRow();
   $('cache').innerHTML=['water','food','med','wood'].map(k=>`<span title="${items[k][0]}">${obj(k)}${s.stock[k]}</span>`).join('')+icon('next');
-  if(s.phase==='rush')$('main-action').innerHTML=btn('home',icon('vault')+' 返回避难所','primary')+btn('seal','提前关门','secondary');
+  if(s.phase!=='rush')return;
+  $('safe').textContent=s.saved.length+' / 3';
+  $('pack').innerHTML=backpack();$('count').textContent=H.used(s)+' / '+G.capacity(s);
+  $('auto-return').setAttribute('aria-pressed',s.autoReturn);
+  $('auto-return').textContent='满载自动回舱 '+(s.autoReturn?'开':'关');
+  const ids=G.itinerary(s);
+  game.querySelectorAll('.pickup').forEach(el=>{
+    const n=ids.indexOf(Number(el.id.slice(5)));
+    if(n<0)delete el.dataset.step;
+    else el.dataset.step=n+1;
+    el.setAttribute('aria-pressed',n>=0);
+  });
 }
 function layout(){
-  const ready=s.phase==='ready';
-  const hint=ready?'点击家人或物资，再点绿色舱门送回避难所。':'每人占 2 格，物资占 1 格。关门前记得自己也要回去！';
+  const ready=s.phase==='ready',prep=G.preparation(s);
+  const hint=ready?'灾前有三天，每趟采购用 12 小时。也可直接搜救。':'连点目标按顺序拾取，再点取消。点舱门立即返回。';
+  const shopButton=btn('shop',icon('cart')+(prep.remaining?'灾前采购':'修改采购')+' <b>¥ '+G.cash(s).toLocaleString('en-US')+'</b>',prep.remaining?'primary':'secondary');
+  const startButton=btn('start',icon('play')+'开始 60 秒搜救',prep.remaining?'secondary':'primary');
   game.className='wrap scavenge '+s.phase;
   game.innerHTML=`
     <section class="field">
-      <div class="field-head"><h2>${icon('pin')}住宅搜救</h2><span class="mode ${ready?'':'live'}"><i></i>${ready?'准备中':'搜救中'}</span>
-      <span class="objective">${ready?'救出家人，带上物资，及时返回避难所':'家人占两格，物资占一格，点绿色入口卸下'}</span></div>
-      <div class="frame"><div id="map" class="${ready?'ready':''}" role="group" aria-label="六间屋子的住宅地图">
-        <svg id="line" viewBox="0 0 1536 1024" aria-hidden="true"></svg>
+      <div class="field-head"><h2>${icon('pin')}${ready?'灾前准备':'住宅搜救'}</h2><span class="mode ${ready?'':'live'}"><i></i>${ready?(prep.hours?'第 '+prep.day+' 天 · '+prep.period:'警报将至'):'搜救中'}</span>
+      <span class="objective">${ready?'三天六趟，每趟采购用 12 小时':'家人占两格，物资占一格，点绿色入口卸下'}</span></div>
+      <div class="frame"><div id="map" class="${ready?'ready '+(s.orders.length%2?'night':''):''}" role="group" aria-label="六间屋子的住宅地图">
+        <svg id="line" viewBox="0 0 1536 1024" aria-hidden="true"><polyline/><circle r="15"/></svg>
         ${btn('home',`<span>${icon('down')}</span><strong>避难所</strong>`,'hatch','aria-label="返回避难所，自动卸下背包"')}
         ${s.loot.map(p=>{
           const guy=H.person(p),k=p.kind,name=guy?family[k].role+' · 2 格':items[k][0]+' ×'+items[k][4];
@@ -966,35 +1168,56 @@ function layout(){
         <div id="hero">${art(0)}<b>你</b></div>
         <div id="flash" role="status"></div>
       </div></div>
-      <div class="controls">${icon('mouse')}<span>点击移动 / 拾取</span><i></i>${icon('keyboard')}<span><kbd>WASD</kbd> 移动　<kbd>空格</kbd> 拾取　<kbd>Esc</kbd> 暂停</span><small>${hint}</small></div>
+      <div class="controls">${ready?icon('mouse')+'<span>点家人或物资查看详情</span><i></i>'+icon('clock')+'<span>开始搜救后才会倒计时 60 秒</span>':
+        icon('mouse')+'<span>连续点选，再点取消</span><i></i>'+icon('keyboard')+'<span><kbd>WASD</kbd> 移动　<kbd>空格</kbd> 拾取　<kbd>E</kbd> 回舱　<kbd>Esc</kbd> 暂停</span>'}<small>${hint}</small></div>
     </section>
     <aside class="hud">
-      <div id="timer">
-        <div class="timer-label"><i></i>${icon('clock')}警报倒计时<i></i></div>
+      <div id="timer">${ready?prepClock():`
+        <div class="timer-label"><i></i>${icon('clock')}距舱门关闭<i></i></div>
         <div id="digits" role="timer"></div><div class="bar"><div id="barfill"></div></div>
-        ${ready?'':btn('pause',icon('pause'),'pause','aria-label="暂停游戏"')}
+        ${btn('pause',icon('pause'),'pause','aria-label="暂停游戏"')}`}
       </div>
-      <section><h3>${icon('users')}家庭成员 <small>已入舱</small><b id="safe"></b></h3><div id="family"></div></section>
-      <section><h3>${icon('bag')}随身背包<b id="count"></b></h3><div id="pack"></div></section>
+      <section><h3>${icon('users')}${ready?'家庭成员':'家人入舱'}<b id="safe"></b></h3><div id="family"></div></section>
+      ${ready?`<section class="agenda"><h3>${icon('cart')}采购计划<b>${s.orders.length} / ${G.SLOTS}</b></h3>${timetable()}</section>`:
+        `<section><h3>${icon('bag')}随身背包<b id="count"></b></h3><div id="pack"></div>${btn('auto','','','id="auto-return"')}</section>`}
       <section class="vault"><h3>${icon('vault')}避难所物资</h3>${btn('stock','','','id="cache" aria-label="查看全部避难所物资"')}</section>
-      <div id="main-action">${ready?btn('start',icon('play')+'开始搜救'+icon('fast'),'primary')+btn('shop',icon('cart')+'灾前采购 <b>¥ '+G.cash(s).toLocaleString('en-US')+'</b>','secondary'):''}</div>
+      <div id="main-action">${ready?(prep.remaining?shopButton+startButton:startButton+shopButton):
+      btn('home',icon('vault')+'<span>返回避难所</span><b id="estimate"></b>','primary')+btn('seal','提前关门','secondary')}</div>
     </aside>
-    <div class="broadcast"><strong>${icon('radio')}紧急广播</strong><span>${disasters[s.type][1]}</span><div class="wave" aria-hidden="true">${Array.from({length:30},(_,i)=>`<i style="height:${4+Math.floor(Math.abs(Math.sin(i*7)*Math.cos(i/4))*22)}px"></i>`).join('')}</div></div>`;
-  lastTick=null;clock();meters();position();
+    <div class="broadcast"><strong>${icon('radio')}${ready?'第 '+prep.day+' 天广播':'避难广播'}</strong><span>${ready?prep.report:'绿色舱门可以多次往返。时间归零时，林川也要在入口！'}</span><div class="wave" aria-hidden="true">${Array.from({length:30},(_,i)=>`<i style="height:${4+Math.floor(Math.abs(Math.sin(i*7)*Math.cos(i/4))*22)}px"></i>`).join('')}</div></div>`;
+  lastTick=null;lastEstimate=Infinity;
+  if(!ready)clock();
+  meters();position();
 }
 function position(){
   const hero=$('hero');
-  if(hero.classList.contains('inside')!==H.home(s)){
+  const homeChanged=hero.classList.contains('inside')!==H.home(s);
+  if(homeChanged){
     hero.classList.toggle('inside',H.home(s));
     hero.querySelector('b').textContent=H.home(s)?'已到入口':'你';
+  }
+  if(s.phase==='rush'&&(homeChanged||lastEstimate-s.ms>=200)){
+    lastEstimate=s.ms;
+    const ETA=H.homeTime(s.hero),late=ETA+1600>=s.ms&&!H.home(s);
+    const estimate=$('estimate');
+    estimate.textContent=H.home(s)?'已抵达':'约 '+(Math.ceil(ETA/100)/10).toFixed(1)+' 秒';
+    estimate.parentElement.classList.toggle('late',late);
+    if(s.ms<=10000){
+      const msg=H.home(s)?'已到入口，留在舱口即可避难':late?'马上回舱！':'警报即将结束，记得返回绿色舱门！';
+      game.querySelector('.objective').textContent=msg;
+      game.querySelector('.controls small').textContent=msg;
+    }
   }
   hero.style.left=s.hero.x/15.36+'%';hero.style.top=s.hero.y/10.24+'%';
   hero.classList.toggle('moving',!!s.path.length||!!keys.size);
   const line=$('line');
+  line.style.visibility=s.path.length?'visible':'hidden';
   if(s.path.length){
     const p=s.path[s.path.length-1];
-    line.innerHTML=`<polyline points="${[s.hero,...s.path].map(k=>k.x+','+k.y).join(' ')}"/><circle cx="${p.x}" cy="${p.y}" r="15"/>`;
-  }else if(line.childElementCount)line.replaceChildren();
+    line.firstElementChild.setAttribute('points',[s.hero,...s.path].map(k=>k.x+','+k.y).join(' '));
+    line.lastElementChild.setAttribute('cx',p.x);
+    line.lastElementChild.setAttribute('cy',p.y);
+  }
 }
 let flashTimer;
 function flash(txt){
@@ -1012,10 +1235,12 @@ function sync(message) {
 function frame(now) {
   if(paused||s.phase!=='rush')return;
   const axis=(a,b)=>Number(keys.has(a)||keys.has(b));
+  const target=s.target;
   const msg=G.tick(s,Math.max(0,now-then),axis('KeyD','ArrowRight')-axis('KeyA','ArrowLeft'),axis('KeyS','ArrowDown')-axis('KeyW','ArrowUp'));
   then=now;
   if(s.phase!=='rush'){arrival();return;}
   if(msg)sync(msg);
+  else if(s.target!==target)meters();
   clock();position();
   if(now-lastSave>=500){lastSave=now;save();}
   raf=requestAnimationFrame(frame);
@@ -1037,7 +1262,8 @@ function arrival() {
   render();
   if(s.phase==='base')modal('舱门已关闭',`<div class="splash"></div>
     <h3>灾难揭晓 · ${disasters[s.type][0]}</h3><p>${disasters[s.type][2]}</p>
-    <p>${s.saved.map(i=>family[i].name).join('、')}安全入舱。${s.lost?'留在屋里的 '+s.lost+' 个目标未能送达。':''}${s.saved.includes(0)?'':'林川没赶上关门，家人会继续生存。'}</p>
+    <div class="tally"><span>采购 <b>${s.orders.length}</b> 批</span><span>往返 <b>${s.trips}</b> 趟</span><span>搬回 <b>${s.recovered}</b> 批</span></div>
+    <p>${s.saved.map(i=>family[i].name).join('、')}安全入舱。${s.saved.length===4?'一家人都到齐了。':family.filter((_,i)=>!s.saved.includes(i)).map(p=>p.name).join('、')+'没能赶上关门。'}</p>
     <p>守过 30 夜，或收集 6 格信号，最早在第 12 夜撤离。</p>`+btn('close','进入避难所 '+icon('next'),'primary'));
   window.scrollTo(0,0);
 }
@@ -1049,25 +1275,33 @@ function stockView() {
 function stock() {
   modal('避难所物资',stockView()+(s.phase==='base'&&s.stock.generator?
     btn('power','启动发电机 · 消耗 1 燃料换 4 电力','primary',s.stock.fuel?'':'disabled'):'')+
+    (s.phase==='base'&&s.type===6&&s.stock.power?btn('drain','断电避开扫描 · 放弃 '+s.stock.power+' 电力','secondary'):'')+
     btn('close','返回','secondary'),true,'wide');
 }
+const basics=['water','food','med'];
 function shop() {
-  const budget=G.cash(s);
+  const budget=G.cash(s),prep=G.preparation(s);
+  const basicPrice=basics.reduce((n,k)=>n+items[k][2]*items[k][3],0);
   const scroll=panel.querySelector('.catalog')?.scrollTop||0;
+  const active=document.activeElement?.dataset.action;
   modal('灾前 72 小时 · 采购',`
-    <p class="compact">每趟采购用时 12 小时，每种限购一批，直接送进避难所。也可以跳过采购，直接搜救。</p>
-    <div class="budget"><b>剩余 ${72-s.orders.length*12} 小时</b><b>¥ ${budget.toLocaleString('en-US')}</b></div>
+    <div class="budget"><b>剩 ${prep.hours} 小时 · ${prep.remaining} 趟</b><b>¥ ${budget.toLocaleString('en-US')}</b></div>
+    <div class="bulletin" role="status"><b>${icon('radio')} 第 ${prep.day} 天</b>　${prep.report}</div>
+    <div class="shop-guide"><span>${!s.orders.length?'每趟 12 小时':prep.remaining?'物资直送舱内，可点已购退回':'六趟已满，点已购物资可退回'}</span>
+      ${s.orders.length?'':btn('basic','水、食物和药 · 3 趟 ¥'+basicPrice)}</div>
     <div class="catalog">${Object.entries(items).filter(([,v])=>v[3]).map(([k,v])=>{
       const on=s.orders.includes(k),total=v[2]*v[3];
-      return btn('order:'+k,obj(k)+`<span>${v[0]} ×${v[3]} <small>${v[5]}</small></span><b>${on?'已购 · 退回':'¥ '+total}<small>单价 ¥${v[2]}</small></b>`,on?'ordered':'',!on&&(budget<total||s.orders.length>=6)?'disabled':'');
+      return btn('order:'+k,obj(k)+`<span>${v[0]} ×${v[3]} <small>${v[5]}</small></span><b>${on?'已购 · 退回':'¥ '+total}<small>${!on&&budget<total?'余额不足':'单价 ¥'+v[2]}</small></b>`,on?'ordered':'',!on&&(budget<total||!prep.remaining)?'disabled':'');
     }).join('')}</div>`+btn('close','完成采购 · 返回住宅','primary'),true,'wide store');
   panel.querySelector('.catalog').scrollTop=scroll;
+  if(active?.startsWith('order:'))panel.querySelector('[data-action="'+active+'"]')?.focus({preventScroll:true});
 }
 function help() {
   modal('生存手册',`
-    <h3>01　灾前采购</h3><p>八种灾难随机发生，留意紧急广播。用 10,000 元和 72 小时选购最多六批物资，也可以空手挑战。点击「开始搜救」后才会计时。</p>
+    <h3>01　灾前 72 小时</h3><p>第一次预警比灾难早了三天。每天白天、夜晚各能出门一趟，每趟占用 12 小时。用 10,000 元采购最多六批不同的物资。每过一天，广播就会透露新线索。搜救前可以退回物资重排计划，也可以跳过采购。</p>
     <h3>02　60 秒搜救</h3><p>点击家人或物资，林川会绕过墙壁，走到目标跟前拾取。点绿色舱门自动送回。背包共四格，每人占两格，每件物资占一格。登山包送达后增加一格。</p>
-    <p>键盘可用 WASD 或方向键移动，空格捡起最近目标，E 返回入口，Esc 暂停。时间归零时，没进舱的人和随身物资会留在外面。提前回舱可以直接关门。</p>
+    <p>只有点击「开始 60 秒搜救」才会实时计时。按顺序点多个目标，再点一次可取消。背包装满后自动返回，可在背包处关闭。回舱时间按当前位置估算，不包括未拾取的目标。</p>
+    <p>键盘可用 WASD 或方向键移动，空格捡起最近目标，E 返回入口，Esc 暂停。点空地、手动移动或立即回舱都会取消剩余路线。时间归零时，没进舱的人和随身物资会留在外面。提前回舱可以直接关门。</p>
     <h3>03　地下生活</h3><p>每天先处理突发事件，再选一项行动过夜。结构每夜自然损耗 5 点，结构或全员生命降到零即失败。守过 30 夜即可通关，集满 6 格信号可在第 12 夜起提前撤离。</p>
     <p>每人通常每夜消耗 1 点饮水、1 点饱食。自动配给开启时，储备不够当晚消耗才会从仓库补满。也可单独点图标喂食。断水扣 24 生命，断粮扣 15。发电机可在物资页手动启动。</p>
     <h3>家庭成员</h3>${family.map((p,i)=>`<p class="manual">${art(i)}<strong>${p.name}</strong>${p.skill}</p>`).join('')}
@@ -1078,7 +1312,7 @@ function ration(p) {
   if(!p.hp)return `<div class="member dead">${art(p.id)}${f.name} · 已离世</div>`;
   const portion=(k,n)=>btn('feed:'+p.id+':'+k,obj(k)+(n?p[k]+'/'+n:'治疗'),'portion',
     `title="${items[k][5]}" aria-label="给${f.name}使用${items[k][0]}" ${(!s.stock[k]||(n?p[k]===n:p.hp===100))?'disabled':''}`);
-  return `<div class="member">${art(p.id)}<div class="member-info"><b>${f.name} <small>${f.role}</small></b>
+  return `<div class="member ${p.hp<40?'critical':''}">${art(p.id)}<div class="member-info"><b>${f.name} <small>${f.role}</small></b>
     <span class="life ${p.hp<40?'low':''}">${icon('heart')}${p.hp}</span></div>
     <div class="portions">${portion('water',2)}${portion('food',3)}${portion('med')}</div>
     ${btn('feed:'+p.id+':auto',p.auto?'自动配给':'手动配给','toggle '+(p.auto?'auto':''),`aria-pressed="${p.auto}"`)}</div>`;
@@ -1091,6 +1325,13 @@ function incident() {
   return `<h3>安排今天的行动</h3><p>每天选择一项行动。处理完配给后，确认行动过夜。</p>
     <div class="groups">${groups.map((g,i)=>btn('group:'+g,icon(['pin','vault','heart','cart','radio','shield'][i])+g)).join('')}</div>`;
 }
+function outlook(act) {
+  const {wall,stock,warnings}=G.forecast(s,act,traveler);
+  const figures=`<span>${icon('shield')}${wall}%</span>`+['water','food','power'].map(k=>
+    `<span title="${items[k][0]}">${obj(k)}${stock[k]}</span>`).join('');
+  return `<div class="outlook"><div><b>${act?'过夜后':'按当前状态过夜'}</b>${figures}</div>
+    ${warnings.length?`<strong>${warnings.join(' · ')}</strong>`:''}</div>`;
+}
 function bunker(){
   game.className='wrap base';
   game.innerHTML=`<div class="day-title"><h2>第 <em>${s.day}</em> 天 <span>/ 30</span></h2>
@@ -1099,11 +1340,12 @@ function bunker(){
       <div class="splash">${G.alive(s).map(p=>art(p.id)).join('')}</div>
       <div class="storage">${['water','food','med','wood','fuel','power'].map(k=>`<span title="${items[k][0]}">${obj(k)}${s.stock[k]}</span>`).join('')+btn('stock','全部物资'+icon('next'))}</div>
       <div class="roster">${s.people.map(ration).join('')}</div>
-      <p class="note">饮水、饱食显示个人储备。自动配给会在当晚不足时补满。${s.guests?'母子俩每天另需 1 水、1 食物。':''}</p>
+      ${outlook()}
+      <p class="note">夜间结算后、次日补给前的预计库存。自动配给只在个人储备不足时使用。${s.guests?'母子俩每天另需 1 水、1 食物。':''}</p>
     </section>
     <section class="planning">
-      <div class="stats"><b>${icon('shield')}结构 ${s.wall}%</b><b>${icon('radio')}信号 ${s.signal} / 6</b></div>
-      <div class="hazard">${disasters[s.type][2]}<br>守过 30 夜即可通关。集满信号，最快第 12 夜撤离。${s.built.length?'<br>已建成 '+s.built.join('、'):''}</div>
+      <div class="stats"><b>${icon('shield')}结构 ${s.wall}%<i class="gauge" style="--value:${s.wall}%"></i></b><b>${icon('radio')}信号 ${s.signal} / 6<i class="gauge" style="--value:${s.signal/6*100}%"></i></b></div>
+      <div class="hazard">${disasters[s.type][2]}<br>${s.signal===6?(s.day>=12?'信号已满，守过今晚即可撤离。':'信号已满，再守 '+(13-s.day)+' 夜即可撤离。'):'守满 30 夜，或集满信号从第 12 夜起撤离。'}${s.built.length?'<br>已建成 '+s.built.join('、'):''}</div>
       <div class="incident">${incident()}</div>
       <div class="note">${s.log.slice(0,3).map(txt=>`<div>${txt}</div>`).join('')}</div>
     </section></div>`;
@@ -1113,17 +1355,19 @@ function group(name) {
   const actions=G.actions(s);
   const pick=name==='探索'?`<p>选择外出成员</p><div class="travel">${G.alive(s).map(p=>
     btn('travel:'+p.id,art(p.id)+family[p.id].name+' · '+p.hp,p.id===traveler?'selected':'')).join('')}</div>`:'';
-  modal(name+' · 第 '+s.day+' 天',pick+`<p>选择下列行动后自动过夜。${s.stock.generator&&s.stock.fuel?'可先去物资页启动发电机。':''}</p><div class="choices">`+
-    actions.map((a,i)=>a.group!==name?'':btn('act:'+i,a.label+`<small>${a.build&&s.built.includes(a.build)?'已经建成':[G.describe(a.effect),a.note].filter(Boolean).join(' · ')}</small>`,'',a.ok?'':'disabled')).join('')+'</div>'+btn('close','返回','secondary'));
+  modal(name+' · 第 '+s.day+' 天',pick+`<p>点选后立即过夜。${name==='探索'?'预估不含随机受伤。':''}${s.stock.generator&&s.stock.fuel?'可先去物资页发电。':''}</p><div class="choices">`+
+    actions.map((a,i)=>a.group!==name?'':btn('act:'+i,a.label+`<small>${a.build&&s.built.includes(a.build)?'已经建成':[G.describe(a.effect),a.note].filter(Boolean).join(' · ')}</small>`+(a.ok?outlook(a):''),'',a.ok?'':'disabled')).join('')+'</div>'+btn('close','返回','secondary'));
 }
 function ending() {
   if(!s.counted){s.counted=true;if(s.win)wins++;}
   game.className='wrap final';
-  const left=G.alive(s);
+  const left=s.wall?G.alive(s):[];
   game.innerHTML=`<section class="planning"><div class="splash">${left.map(p=>art(p.id)).join('')}</div>
     <div class="incident"><h2>${s.win?(s.signal>=6?'成功撤离':'长夜尽头'):'幸存记录'}</h2>
-      <p>${disasters[s.type][0]}　·　第 ${s.day} 天　·　幸存 ${left.length} / 4 人</p>
-      <p>${s.reason}</p><p>${s.win&&s.guests?'母子俩也和你们一起走出了避难所。':''}</p>
+      <p>${disasters[s.type][0]}　·　${s.day?'第 '+s.day+' 天':'未能入舱'}　·　幸存 ${left.length} / 4 人</p>
+      <p>${s.reason}</p>${s.win&&left.length===4?'<p>四个人围坐在台阶上。小满翻出出发前拟好的备灾计划，在背面写下「全家到齐」。</p>':''}
+      <p>${s.win&&s.guests?'母子俩也和你们一起走出了避难所。':''}</p>
+      <div class="tally"><span>采购 <b>${s.orders.length}</b> 批</span><span>往返 <b>${s.trips}</b> 趟</span><span>守住 <b>${s.nights||0}</b> 夜</span></div>
       <div class="stats"><span>最佳生存 ${best} 夜</span><span>累计通关 ${wins} 次</span></div>
       ${btn('new','再来一局 '+icon('fast'),'primary')+btn('log','查看生存日志','secondary')}</div></section>`;
 }
@@ -1142,13 +1386,14 @@ function go(p) {
     const detail=person?family[p.kind].name+' · '+family[p.kind].skill:items[p.kind][0]+' ×'+items[p.kind][4]+' · '+items[p.kind][5];
     flash(detail);return;
   }
-  if(H.used(s)+H.size(p)>G.capacity(s)){flash('空间不足，先点绿色舱门卸下背包');return;}
-  G.aim(s,p,p.id);
+  const msg=G.schedule(s,p.id);
+  if(msg)flash(msg);
+  meters();save();
 }
 function home(){
   if(s.phase==='ready'){flash('搜救开始后，点这里送回家人和物资');return;}
   if(H.home(s)&&!s.bag.length)flash('已在入口，可以提前关门');
-  G.aim(s,H.hatch);
+  G.aim(s,H.hatch);meters();
 }
 function activate(command) {
   const [cmd,arg,k]=command.split(':');
@@ -1173,6 +1418,11 @@ function activate(command) {
   if(cmd==='pause'){pause();return;}
   if(cmd==='resume'){panel.close();run();return;}
   if(cmd==='go'){go(s.loot.find(p=>p.id===+arg));return;}
+  if(cmd==='auto'){
+    s.autoReturn=!s.autoReturn;
+    if(s.autoReturn&&H.used(s)===G.capacity(s))home();
+    meters();save();return;
+  }
   if(cmd==='home'){home();return;}
   if(cmd==='seal'){
     if(!H.home(s)){flash('先点绿色入口返回避难所');home();return;}
@@ -1180,7 +1430,12 @@ function activate(command) {
   }
   if(cmd==='enter'){if(G.enter(s))arrival();return;}
   if(cmd==='shop'){shop();return;}
+  if(cmd==='basic'&&!s.orders.length){
+    for(const k of basics)G.order(s,k,true);
+    tone();save();layout();shop();return;
+  }
   if(cmd==='order'){if(G.order(s,arg,!s.orders.includes(arg))){tone();save();layout();shop();}return;}
+  if(cmd==='drain'){if(G.discharge(s)){render();stock();}return;}
   if(cmd==='power'){if(G.generate(s)){render();stock();}return;}
   if(cmd==='log'){modal('生存日志',s.log.map(line=>`<p>${line}</p>`).join('')||'<p>没有人到达避难所。</p>');return;}
   if(cmd==='feed'){if(G.feed(s,+arg,k)){tone();render();}return;}
@@ -1197,7 +1452,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='map'){
     if(s.phase==='ready'){flash('先点「开始搜救」，再点选目标');return;}
     const r=e.target.getBoundingClientRect();
-    G.aim(s,{x:(e.clientX-r.left)*1536/r.width,y:(e.clientY-r.top)*1024/r.height});
+    G.aim(s,{x:(e.clientX-r.left)*1536/r.width,y:(e.clientY-r.top)*1024/r.height});meters();
   }
 });
 panel.addEventListener('cancel',e=>{e.preventDefault();if(panel.querySelector('[data-action="close"]'))close();});
